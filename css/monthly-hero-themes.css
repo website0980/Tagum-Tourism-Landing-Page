@@ -1,0 +1,1931 @@
+/* Fixed month-to-theme mapping is owned by hero_month_profiles.php.
+   October's Indayog art direction is isolated from the generic Kabibo/Kadsag themes. */
+.festival-hero.theme-indayog {
+    --indayog-blush: #fff5fc;
+    --indayog-pink: #d51a83;
+    --indayog-magenta: #e72d91;
+    --indayog-purple: #4d168d;
+    --indayog-deep: #321064;
+    --festival-shell-bg: #fff7fc;
+    --festival-shell-border: rgba(213, 26, 131, 0.32);
+    --festival-green-deep: #4d168d;
+    --festival-green-mid: #6d28a8;
+    --festival-green-soft: #9b62c7;
+    --festival-green-text: #39106f;
+    --festival-gold: #e72d91;
+    --festival-gold-deep: #b90e70;
+    --festival-gold-soft: #f37ab7;
+    --festival-cream: #fff7fc;
+    --festival-muted: #4e3470;
+    background-color: #fff5fc;
+    background-image: radial-gradient(ellipse at 15% 78%, rgba(235, 103, 180, 0.12), transparent 29%), radial-gradient(ellipse at 88% 75%, rgba(102, 48, 169, 0.11), transparent 31%);
+}
+
+body:has(.festival-hero.theme-indayog) .navbar {
+    background-color: #fff6fc;
+    box-shadow: 0 2px 12px rgba(77, 22, 141, 0.08);
+}
+
+body:has(.festival-hero.theme-indayog) .navbar .nav-link { color: #4d168d; }
+body:has(.festival-hero.theme-indayog) .navbar .nav-link:hover { color: #d51a83; }
+
+.festival-hero.theme-indayog .hero-shell {
+    overflow: visible;
+    border-radius: 42px 42px 34px 34px;
+    background: linear-gradient(135deg, #fff7fc 0%, #fffafd 52%, #f8f0ff 100%);
+    border-color: rgba(213, 26, 131, 0.34);
+    box-shadow: 0 0 0 0.75px rgba(213, 26, 131, 0.09), 0 10px 24px rgba(77, 22, 141, 0.08);
+}
+
+.festival-hero.theme-indayog .hero-shell::before,
+.festival-hero.theme-indayog .hero-shell::after {
+    z-index: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at center, rgba(231, 45, 145, 0.12) 0%, rgba(106, 49, 171, 0.09) 42%, transparent 72%);
+}
+
+.festival-hero.theme-indayog .hero-shell::before {
+    top: auto;
+    right: auto;
+    bottom: -48px;
+    left: -65px;
+    width: 350px;
+    height: 240px;
+    opacity: 0.92;
+    transform: none;
+    background: url("../images/indayog-floral-corner.svg") left bottom / 350px 240px no-repeat;
+}
+
+.festival-hero.theme-indayog .hero-shell::after {
+    top: auto;
+    right: -130px;
+    bottom: -112px;
+    left: auto;
+    width: 285px;
+    height: 205px;
+    opacity: 0.72;
+    transform: scaleX(-1);
+    background: url("../images/indayog-floral-corner.svg") right bottom / contain no-repeat;
+}
+
+.festival-hero.theme-indayog .hero-decor-leaves {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.festival-hero.theme-indayog .hero-decor-leaves .leaf {
+    position: absolute;
+    width: 1.6rem;
+    height: 4rem;
+    border-radius: 100% 0 100% 0;
+    opacity: 0.12;
+    background: linear-gradient(145deg, #dc78b9, #6530a5);
+    box-shadow: inset -4px -3px 0 rgba(255, 247, 252, 0.3);
+}
+
+.festival-hero.theme-indayog .hero-decor-leaves .leaf-1 { bottom: 5%; left: 1%; transform: rotate(-44deg) scale(1.7); }
+.festival-hero.theme-indayog .hero-decor-leaves .leaf-2 { bottom: 1%; left: 6%; transform: rotate(-24deg) scale(1.4); }
+.festival-hero.theme-indayog .hero-decor-leaves .leaf-3 { bottom: 4%; left: 11%; transform: rotate(18deg) scale(1.25); }
+.festival-hero.theme-indayog .hero-decor-leaves .leaf-4 { top: 10%; left: 1%; transform: rotate(-55deg) scale(1.05); }
+.festival-hero.theme-indayog .hero-decor-leaves .leaf-5 { top: 22%; right: 1%; transform: rotate(42deg) scale(1.05); }
+.festival-hero.theme-indayog .hero-decor-leaves .leaf-6 { bottom: 10%; right: 2%; transform: rotate(36deg) scale(1.2); }
+.festival-hero.theme-indayog .hero-decor-leaves .leaf-7 { bottom: 5%; right: 7%; transform: rotate(58deg) scale(1); }
+
+.festival-hero.theme-indayog .hero-shell > .hero-inner,
+.festival-hero.theme-indayog .hero-shell > .hero-features,
+.festival-hero.theme-indayog .hero-shell > .hero-month-strip {
+    position: relative;
+    z-index: 1;
+}
+
+.festival-hero.theme-indayog .hero-month-accent {
+    position: absolute !important;
+    z-index: 2 !important;
+    top: auto;
+    right: 1.2rem;
+    bottom: 5.1rem;
+    width: 12rem;
+    height: 6.4rem;
+    display: grid;
+    place-items: end;
+    color: #4d168d;
+    opacity: 0.9;
+    font: 700 0.55rem/1.2 'Segoe UI', Tahoma, sans-serif;
+    letter-spacing: 0.1em;
+    text-align: center;
+    text-shadow: 0 1px #fff7fc;
+}
+
+.festival-hero.theme-indayog .hero-month-accent::before {
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: auto;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 0;
+    background: url("../images/flores-city-silhouette.svg") center bottom / contain no-repeat;
+    content: "";
+    opacity: 0.74;
+    filter: brightness(0) saturate(100%) invert(18%) sepia(74%) saturate(2264%) hue-rotate(254deg) brightness(82%) contrast(96%);
+}
+
+.festival-hero.theme-indayog .hero-month-accent::after {
+    top: auto;
+    right: 1rem;
+    bottom: -0.2rem;
+    left: auto;
+    display: grid;
+    width: 100%;
+    height: 1.1rem;
+    border: 0;
+    border-radius: 0;
+    content: "DISCOVER TAGUM";
+    font: italic 600 0.95rem/1 Georgia, 'Times New Roman', serif;
+    letter-spacing: 0.04em;
+    opacity: 0.9;
+}
+
+.festival-hero.theme-indayog .hero-badge {
+    min-width: auto;
+    padding: 0.55rem 1.15rem;
+    border-radius: 999px;
+    background: linear-gradient(105deg, #d51a83, #ef4c9e);
+    color: #ffffff;
+    font-size: 0.95rem;
+    box-shadow: 0 5px 13px rgba(185, 14, 112, 0.18);
+}
+
+.festival-hero.theme-indayog .hero-copy h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(3.2rem, 6vw, 5.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    background: linear-gradient(105deg, #321064 0%, #4d168d 62%, #7a31b5 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.festival-hero.theme-indayog .hero-script {
+    position: relative;
+    display: inline-block;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: clamp(1.35rem, 2vw, 1.75rem);
+    background: linear-gradient(100deg, #d51a83 0%, #8626aa 55%, #4d168d 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+}
+
+.festival-hero.theme-indayog .hero-script::after {
+    position: absolute;
+    right: -0.08em;
+    bottom: -0.3em;
+    left: 0.08em;
+    height: 0.16em;
+    border-radius: 55% 40% 60% 35%;
+    background: linear-gradient(90deg, #d51a83, #f06baa 48%, #6730a9 100%);
+    clip-path: polygon(0 35%, 16% 58%, 32% 20%, 52% 65%, 72% 26%, 100% 42%, 98% 82%, 75% 66%, 52% 94%, 31% 60%, 12% 86%, 2% 72%);
+    content: "";
+    pointer-events: none;
+}
+
+.festival-hero.theme-indayog .hero-meta { color: #4d168d; font-weight: 700; }
+.festival-hero.theme-indayog .hero-meta [data-meta="1"] { color: #c41679; }
+.festival-hero.theme-indayog .hero-meta [data-meta="2"] { color: #55208e; }
+.festival-hero.theme-indayog .hero-meta [data-meta="3"] { color: #ad2584; }
+.festival-hero.theme-indayog .meta-separator { color: #e72d91; }
+.festival-hero.theme-indayog .hero-description { color: #47305f; max-width: 520px; }
+.festival-hero.theme-indayog .hero-month-event { color: #b90e70; }
+.festival-hero.theme-indayog .hero-cta {
+    background: linear-gradient(105deg, #c9167c 0%, #e52c91 55%, #bc1684 100%);
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    color: #ffffff;
+    letter-spacing: 0.06em;
+    font-weight: 800;
+    box-shadow: 0 10px 22px rgba(185, 14, 112, 0.2);
+}
+.festival-hero.theme-indayog .hero-cta:hover { background: linear-gradient(110deg, #ae0c69, #6a239f); color: #ffffff; }
+.festival-hero.theme-indayog .hero-cta span { color: inherit; }
+.festival-hero.theme-indayog .hero-main-image,
+.festival-hero.theme-indayog .hero-side-card { border-color: rgba(213, 26, 131, 0.52); }
+.festival-hero.theme-indayog .feature-icon-pink { background: rgba(231, 45, 145, 0.15); color: #c41679; }
+.festival-hero.theme-indayog .feature-icon-mint { background: rgba(102, 49, 171, 0.13); color: #55208e; }
+.festival-hero.theme-indayog .feature-icon-gold { background: rgba(237, 103, 180, 0.15); color: #a51c75; }
+.festival-hero.theme-indayog .feature-copy h3 { color: #4d168d; }
+.festival-hero.theme-indayog .feature-copy p { color: rgba(78, 52, 112, 0.92); }
+.festival-hero.theme-indayog .hero-features { border-top-color: rgba(213, 26, 131, 0.2); }
+
+.festival-hero.theme-indayog .hero-month-strip {
+    position: relative;
+    margin-inline: -2.1rem;
+    background: linear-gradient(105deg, #321064 0%, #4d168d 55%, #60209b 100%);
+    border-top: 1px solid rgba(239, 76, 158, 0.75);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.festival-hero.theme-indayog .hero-month-strip::before {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #d51a83 0%, #f06baa 35%, #f8c4e0 50%, #aa42be 72%, #4d168d 100%);
+    content: "";
+    pointer-events: none;
+}
+.festival-hero.theme-indayog .hero-month-strip::after {
+    position: absolute;
+    z-index: 0;
+    right: -1.5rem;
+    bottom: -0.4rem;
+    left: -1.5rem;
+    height: 2.3rem;
+    border-radius: 0 0 34px 34px;
+    background: linear-gradient(90deg, #d51a83 0%, #e72d91 20%, #6530a5 50%, #e72d91 80%, #d51a83 100%), url("../images/indayog-floral-corner.svg") left bottom / 10rem auto no-repeat, url("../images/indayog-floral-corner.svg") right bottom / 10rem auto no-repeat;
+    clip-path: polygon(0 25%, 8% 52%, 16% 78%, 28% 100%, 50% 92%, 72% 100%, 84% 78%, 92% 52%, 100% 25%, 100% 100%, 0 100%);
+    content: "";
+    pointer-events: none;
+}
+.festival-hero.theme-indayog .month-list,
+.festival-hero.theme-indayog .month-nav-btn { position: relative; z-index: 1; }
+.festival-hero.theme-indayog .month-list { flex: 1; color: #ffffff; }
+.festival-hero.theme-indayog .month-item:hover,
+.festival-hero.theme-indayog .month-item:focus-visible { color: #ffb5d8; }
+.festival-hero.theme-indayog .month-nav-btn {
+    border-color: rgba(255, 181, 216, 0.86);
+    background: rgba(255, 255, 255, 0.05);
+    color: #ffb5d8;
+}
+.festival-hero.theme-indayog .month-nav-btn:hover,
+.festival-hero.theme-indayog .month-nav-btn:focus-visible { background: #ed4c9d; color: #ffffff; transform: translateY(-1px); }
+
+body:has(.festival-hero.theme-indayog) .navbar {
+    background-color: #fff6fc;
+    box-shadow: 0 2px 12px rgba(77, 22, 141, 0.08);
+}
+body:has(.festival-hero.theme-indayog) .navbar .nav-link { color: #4d168d; }
+body:has(.festival-hero.theme-indayog) .navbar .nav-link:hover { color: #d51a83; }
+body:has(.festival-hero.theme-indayog) .hero-shell { overflow: visible; border-radius: 42px 42px 34px 34px; }
+body:has(.festival-hero.theme-indayog) .hero-inner,
+body:has(.festival-hero.theme-indayog) .hero-features { position: relative; z-index: 1; }
+body:has(.festival-hero.theme-indayog) .hero-month-strip { position: relative; z-index: 2; overflow: visible; border-radius: 0 0 34px 34px; }
+
+@media (max-width: 768px) {
+    .festival-hero.theme-indayog .hero-shell::before { bottom: -45px; left: -28px; width: 230px; height: 160px; background-size: 230px 160px; }
+    .festival-hero.theme-indayog .hero-shell::after,
+    .festival-hero.theme-indayog .hero-decor-leaves { display: none; }
+    .festival-hero.theme-indayog .hero-month-accent { right: 0.55rem; bottom: 4.5rem; width: 7rem; height: 4.5rem; font-size: 0.42rem; }
+    body:has(.festival-hero.theme-indayog) .hero-shell { overflow: hidden; }
+}
+
+@media (max-width: 991px) {
+    body:has(.festival-hero.theme-indayog) .nav-menu { background: rgba(255, 246, 252, 0.98) !important; }
+    body:has(.festival-hero.theme-indayog) .nav-menu .nav-link { color: #4d168d !important; }
+    body:has(.festival-hero.theme-indayog) .nav-menu .nav-link:hover,
+    body:has(.festival-hero.theme-indayog) .nav-menu .nav-link:active { background: #fbe5f2 !important; color: #b90e70 !important; }
+    body:has(.festival-hero.theme-indayog) .hamburger span { background: #4d168d !important; }
+}
+
+/* Kabibo Festival & Fireworks — night life theme */
+.festival-hero.theme-kabibo {
+    --festival-shell-bg: #0a1628;
+    --festival-shell-border: rgba(255, 165, 0, 0.5);
+    --festival-green-deep: #1e3a5f;
+    --festival-green-mid: #2d4a6f;
+    --festival-green-soft: #4a5f7f;
+    --festival-green-text: #ffffff;
+    --festival-gold: #ffa500;
+    --festival-gold-deep: #ff8c00;
+    --festival-gold-soft: #ffcc33;
+    --festival-cream: #1a2f4a;
+    --festival-muted: #4a5f7f;
+}
+.theme-kabibo .hero-shell { background: linear-gradient(135deg, #0a1628 0%, #1a2f4a 55%, #2d4a6f 100%); border-color: rgba(255,165,0,.4); box-shadow: 0 0 0 .75px rgba(255,165,0,.12), 0 10px 24px rgba(30,58,95,.1); }
+.theme-kabibo .hero-shell::before,.theme-kabibo .hero-shell::after { background: radial-gradient(circle at center,rgba(255,165,0,.15) 0%,rgba(255,204,51,.1) 45%,transparent 72%); }
+.theme-kabibo .hero-shell::before { top:-30px;right:auto;bottom:auto;left:-65px;width:180px;height:180px;opacity:1;transform:none; }
+.theme-kabibo .hero-shell::after { top:auto;right:-52px;bottom:-52px;left:auto;width:180px;height:180px;opacity:1;transform:none; }
+.theme-kabibo .hero-badge { min-width:auto;padding:.55rem 1.15rem;border-radius:999px;background:linear-gradient(135deg,#1e3a5f,#2d4a6f);color:#fff;font-size:.95rem; }
+.theme-kabibo .hero-copy h1 { font-size:clamp(3.2rem,6vw,5.5rem);line-height:.95;letter-spacing:-.03em;background:linear-gradient(105deg,#1e3a5f 0%,#2d4a6f 48%,#ffa500 100%);background-clip:text;-webkit-background-clip:text;color:transparent; }
+.theme-kabibo .hero-script { font-size:clamp(1.35rem,2vw,1.75rem);color:#ffa500;background:none;-webkit-background-clip:unset; }
+.theme-kabibo .hero-meta { color:#4a5f7f;font-weight:700; }
+.theme-kabibo .meta-separator { color:#ff8c00; }
+.theme-kabibo .hero-description { color:#e0e0e0;max-width:520px; }
+.theme-kabibo .hero-month-event { color:#ffa500; }
+.theme-kabibo .hero-cta { background:linear-gradient(110deg,#1e3a5f 0%,#2d4a6f 100%);border:1px solid rgba(255,255,255,.3);color:#fff;letter-spacing:.06em;font-weight:800;box-shadow:0 10px 22px rgba(30,58,95,.22); }
+.theme-kabibo .hero-cta:hover { background:linear-gradient(110deg,#2d4a6f,#ffa500);color:#0a1628;box-shadow:0 12px 24px rgba(45,79,111,.3); }
+.theme-kabibo .hero-cta span { color:inherit; }
+.theme-kabibo .hero-main-image,.theme-kabibo .hero-side-card { border-color:rgba(45,79,111,.38); }
+.theme-kabibo .feature-icon-pink { background:rgba(74,95,127,.16);color:#2d4a6f; }
+.theme-kabibo .feature-icon-mint { background:rgba(255,140,0,.14);color:#ff8c00; }
+.theme-kabibo .feature-icon-gold { background:rgba(255,204,51,.24);color:#1e3a5f; }
+.theme-kabibo .feature-copy h3 { color:#fff; }
+.theme-kabibo .feature-copy p { color:rgba(224,224,224,.9); }
+.theme-kabibo .hero-features { border-top-color:rgba(45,79,111,.24); }
+.theme-kabibo .hero-month-strip { margin-inline:-2.1rem;background:linear-gradient(110deg,#1e3a5f 0%,#2d4a6f 55%,#ffa500 100%);border-top:1px solid rgba(255,165,0,.55); }
+.theme-kabibo .month-list { color:#fff; }
+.theme-kabibo .month-item:hover,.theme-kabibo .month-item:focus-visible { color:#ffcc33; }
+.theme-kabibo .month-nav-btn { border-color:rgba(255,204,51,.8);background:rgba(255,255,255,.05);color:#ffa500; }
+.theme-kabibo .month-nav-btn:hover,.theme-kabibo .month-nav-btn:focus-visible { background:#ffa500;color:#0a1628;transform:translateY(-1px); }
+
+/* Kadsag Festival — warm earth tones and terracotta */
+.festival-hero.theme-kadsag {
+    --festival-shell-bg: #fdf5e6;
+    --festival-shell-border: rgba(160, 82, 45, 0.5);
+    --festival-green-deep: #8b4513;
+    --festival-green-mid: #a0522d;
+    --festival-green-soft: #cd853f;
+    --festival-green-text: #654321;
+    --festival-gold: #d2691e;
+    --festival-gold-deep: #8b4513;
+    --festival-gold-soft: #deb887;
+    --festival-cream: #faf8f0;
+    --festival-muted: #8b7355;
+}
+.theme-kadsag .hero-shell { background: linear-gradient(135deg,#faf8f0 0%,#fdf5e6 55%,#f5e6d3 100%);border-color:rgba(160,82,45,.4);box-shadow:0 0 0 .75px rgba(160,82,45,.12),0 10px 24px rgba(139,69,19,.1); }
+.theme-kadsag .hero-shell::before,.theme-kadsag .hero-shell::after { background: radial-gradient(circle at center,rgba(205,133,63,.15) 0%,rgba(210,105,30,.1) 45%,transparent 72%); }
+.theme-kadsag .hero-shell::before { top:-30px;right:auto;bottom:auto;left:-65px;width:180px;height:180px;opacity:1;transform:none; }
+.theme-kadsag .hero-shell::after { top:auto;right:-52px;bottom:-52px;left:auto;width:180px;height:180px;opacity:1;transform:none; }
+.theme-kadsag .hero-badge { min-width:auto;padding:.55rem 1.15rem;border-radius:999px;background:linear-gradient(135deg,#8b4513,#a0522d);color:#fff;font-size:.95rem; }
+.theme-kadsag .hero-copy h1 { font-size:clamp(3.2rem,6vw,5.5rem);line-height:.95;letter-spacing:-.03em;background:linear-gradient(105deg,#8b4513 0%,#a0522d 48%,#d2691e 100%);background-clip:text;-webkit-background-clip:text;color:transparent; }
+.theme-kadsag .hero-script { font-size:clamp(1.35rem,2vw,1.75rem);color:#8b4513;background:none;-webkit-background-clip:unset; }
+.theme-kadsag .hero-meta { color:#a0522d;font-weight:700; }
+.theme-kadsag .meta-separator { color:#cd853f; }
+.theme-kadsag .hero-description { color:#8b7355;max-width:520px; }
+.theme-kadsag .hero-month-event { color:#8b4513; }
+.theme-kadsag .hero-cta { background:linear-gradient(110deg,#8b4513 0%,#a0522d 100%);border:1px solid rgba(255,255,255,.3);color:#fff;letter-spacing:.06em;font-weight:800;box-shadow:0 10px 22px rgba(139,69,19,.22); }
+.theme-kadsag .hero-cta:hover { background:linear-gradient(110deg,#a0522d,#d2691e);color:#fff;box-shadow:0 12px 24px rgba(160,82,45,.3); }
+.theme-kadsag .hero-main-image,.theme-kadsag .hero-side-card { border-color:rgba(160,82,45,.38); }
+.theme-kadsag .feature-icon-pink { background:rgba(205,133,63,.16);color:#a0522d; }
+.theme-kadsag .feature-icon-mint { background:rgba(210,105,30,.14);color:#8b4513; }
+.theme-kadsag .feature-icon-gold { background:rgba(222,184,135,.24);color:#654321; }
+.theme-kadsag .feature-copy h3 { color:#8b4513; }
+.theme-kadsag .feature-copy p { color:rgba(139,115,85,.9); }
+.theme-kadsag .hero-features { border-top-color:rgba(160,82,45,.24); }
+
+.theme-indayog .hero-shell { background: linear-gradient(135deg,#fff7fc 0%,#fffafd 52%,#f8f0ff 100%);border-color:rgba(213,26,131,.34);box-shadow:0 0 0 .75px rgba(213,26,131,.09),0 10px 24px rgba(77,22,141,.08); }
+.festival-hero.theme-indayog { --festival-shell-bg:#fff7fc;--festival-shell-border:rgba(213,26,131,.32);--festival-green-deep:#4d168d;--festival-green-mid:#6d28a8;--festival-green-soft:#9b62c7;--festival-green-text:#39106f;--festival-gold:#e72d91;--festival-gold-deep:#b90e70;--festival-gold-soft:#f37ab7;--festival-cream:#fff7fc;--festival-muted:#4e3470;background-color:#fff5fc;background-image:radial-gradient(ellipse at 15% 78%,rgba(235,103,180,.12),transparent 29%),radial-gradient(ellipse at 88% 75%,rgba(102,48,169,.11),transparent 31%); }
+.theme-indayog .hero-shell::before,.theme-indayog .hero-shell::after { background: radial-gradient(circle at center,rgba(231,45,145,.12) 0%,rgba(106,49,171,.09) 42%,transparent 72%); }
+.theme-indayog .hero-badge { min-width:auto;padding:.55rem 1.15rem;border-radius:999px;background:linear-gradient(105deg,#d51a83,#ef4c9e);color:#fff;font-size:.95rem; }
+.theme-indayog .hero-copy h1 { font-family:Georgia,'Times New Roman',serif;font-size:clamp(3.2rem,6vw,5.5rem);line-height:.95;letter-spacing:-.03em;text-transform:uppercase;background:linear-gradient(105deg,#321064 0%,#4d168d 62%,#7a31b5 100%);background-clip:text;-webkit-background-clip:text;color:transparent; }
+.theme-indayog .hero-script { position:relative;display:inline-block;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:600;font-size:clamp(1.35rem,2vw,1.75rem);background:linear-gradient(100deg,#d51a83 0%,#8626aa 55%,#4d168d 100%);background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent; }
+.theme-indayog .hero-script::after { position:absolute;right:-.08em;bottom:-.3em;left:.08em;height:.16em;border-radius:55% 40% 60% 35%;background:linear-gradient(90deg,#d51a83,#f06baa 48%,#6730a9 100%);clip-path:polygon(0 35%,16% 58%,32% 20%,52% 65%,72% 26%,100% 42%,98% 82%,75% 66%,52% 94%,31% 60%,12% 86%,2% 72%);content:"";pointer-events:none; }
+.theme-indayog .hero-meta { color:#4d168d;font-weight:700; }
+.theme-indayog .hero-meta [data-meta="1"] { color:#c41679; }
+.theme-indayog .hero-meta [data-meta="2"] { color:#55208e; }
+.theme-indayog .hero-meta [data-meta="3"] { color:#ad2584; }
+.theme-indayog .meta-separator { color:#e72d91; }
+.theme-indayog .hero-description { color:#47305f;max-width:520px; }
+.theme-indayog .hero-month-event { color:#b90e70; }
+.theme-indayog .hero-cta { background:linear-gradient(105deg,#c9167c 0%,#e52c91 55%,#bc1684 100%);border:1px solid rgba(255,255,255,.72);color:#fff;letter-spacing:.06em;font-weight:800;box-shadow:0 10px 22px rgba(185,14,112,.2); }
+.theme-indayog .hero-cta:hover { background:linear-gradient(110deg,#ae0c69,#6a239f);color:#fff; }
+.theme-indayog .hero-main-image,.theme-indayog .hero-side-card { border-color:rgba(213,26,131,.52); }
+.theme-indayog .feature-icon-pink { background:rgba(231,45,145,.15);color:#c41679; }
+.theme-indayog .feature-icon-mint { background:rgba(102,49,171,.13);color:#55208e; }
+.theme-indayog .feature-icon-gold { background:rgba(237,103,180,.15);color:#a51c75; }
+.theme-indayog .feature-copy h3 { color:#4d168d; }
+.theme-indayog .feature-copy p { color:rgba(78,52,112,.92); }
+.theme-indayog .hero-features { border-top-color:rgba(213,26,131,.2); }
+.theme-indayog .hero-month-strip { position:relative;margin-inline:-2.1rem;background:linear-gradient(105deg,#321064 0%,#4d168d 55%,#60209b 100%);border-top:1px solid rgba(239,76,158,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.12); }
+.theme-indayog .hero-month-strip::before { position:absolute;top:0;right:0;left:0;height:5px;background:linear-gradient(90deg,#d51a83 0%,#f06baa 35%,#f8c4e0 50%,#aa42be 72%,#4d168d 100%);content:"";pointer-events:none; }
+.theme-indayog .hero-month-strip::after { position:absolute;z-index:0;right:-1.5rem;bottom:-.4rem;left:-1.5rem;height:2.3rem;border-radius:0 0 34px 34px;background:linear-gradient(90deg,#d51a83 0%,#e72d91 20%,#6530a5 50%,#e72d91 80%,#d51a83 100%),url("../images/indayog-floral-corner.svg") left bottom / 10rem auto no-repeat,url("../images/indayog-floral-corner.svg") right bottom / 10rem auto no-repeat;clip-path:polygon(0 25%,8% 52%,16% 78%,28% 100%,50% 92%,72% 100%,84% 78%,92% 52%,100% 25%,100% 100%,0 100%);content:"";pointer-events:none; }
+.theme-indayog .month-list,.theme-indayog .month-nav-btn { position:relative;z-index:1; }
+.theme-indayog .month-list { flex:1;color:#fff; }
+.theme-indayog .month-item:hover,.theme-indayog .month-item:focus-visible { color:#ffb5d8; }
+.theme-indayog .month-nav-btn { border-color:rgba(255,181,216,.86);background:rgba(255,255,255,.05);color:#ffb5d8; }
+.theme-indayog .month-nav-btn:hover,.theme-indayog .month-nav-btn:focus-visible { background:#ed4c9d;color:#fff;transform:translateY(-1px); }
+body:has(.festival-hero.theme-indayog) .navbar { background-color:#fff6fc;box-shadow:0 2px 12px rgba(77,22,141,.08); }
+body:has(.festival-hero.theme-indayog) .navbar .nav-link { color:#4d168d; }
+body:has(.festival-hero.theme-indayog) .navbar .nav-link:hover { color:#d51a83; }
+body:has(.festival-hero.theme-indayog) .hero-shell { overflow:visible;border-radius:42px 42px 34px 34px; }
+body:has(.festival-hero.theme-indayog) .hero-inner,body:has(.festival-hero.theme-indayog) .hero-features { position:relative;z-index:1; }
+body:has(.festival-hero.theme-indayog) .hero-month-strip { position:relative;z-index:2;overflow:visible;border-radius:0 0 34px 34px; }
+@media (max-width:768px) {
+    .theme-indayog .hero-shell::before { bottom:-45px;left:-28px;width:230px;height:160px;background-size:230px 160px; }
+    .theme-indayog .hero-shell::after,.theme-indayog .hero-decor-leaves { display:none; }
+    .theme-indayog .hero-month-accent { right:.55rem;bottom:4.5rem;width:7rem;height:4.5rem;font-size:.42rem; }
+    body:has(.festival-hero.theme-indayog) .hero-shell { overflow:hidden; }
+}
+@media (max-width:991px) {
+    body:has(.festival-hero.theme-indayog) .nav-menu { background:rgba(255,246,252,.98)!important; }
+    body:has(.festival-hero.theme-indayog) .nav-menu .nav-link { color:#4d168d!important; }
+    body:has(.festival-hero.theme-indayog) .nav-menu .nav-link:hover,body:has(.festival-hero.theme-indayog) .nav-menu .nav-link:active { background:#fbe5f2!important;color:#b90e70!important; }
+    body:has(.festival-hero.theme-indayog) .hamburger span { background:#4d168d!important; }
+}
+    body:has(.festival-hero.theme-kabibo) .nav-menu { background:rgba(255,255,255,.98)!important; }
+    body:has(.festival-hero.theme-kabibo) .nav-menu .nav-link { color:var(--dark-gray)!important; }
+    body:has(.festival-hero.theme-kabibo) .nav-menu .nav-link:hover,
+    body:has(.festival-hero.theme-kabibo) .nav-menu .nav-link:active { background:#eef6f1!important;color:var(--dark-green)!important; }
+    body:has(.festival-hero.theme-kabibo) .hamburger span { background:var(--dark-green)!important; }
+    body:has(.festival-hero.theme-kadsag) .nav-menu { background:rgba(255,255,255,.98)!important; }
+@media (max-width:991px) {
+    body:has(.festival-hero.theme-kabibo) .nav-menu { background:rgba(255,255,255,.98)!important; }
+    body:has(.festival-hero.theme-kadsag) .nav-menu .nav-link:hover,
+    body:has(.festival-hero.theme-kadsag) .nav-menu .nav-link:active { background:#eef6f1!important;color:var(--dark-green)!important; }
+    body:has(.festival-hero.theme-kadsag) .hamburger span { background:var(--dark-green)!important; }
+
+/* Indayog ornamental accents, isolated from the general Kabibo and Kadsag themes. */
+.theme-indayog .hero-shell::before {
+    top: auto;
+    right: auto;
+    bottom: -48px;
+    left: -65px;
+    width: 350px;
+    height: 240px;
+    opacity: 0.92;
+    transform: none;
+    background: url("../images/indayog-floral-corner.svg") left bottom / 350px 240px no-repeat;
+}
+
+.theme-indayog .hero-shell::after {
+    top: auto;
+    right: -130px;
+    bottom: -112px;
+    left: auto;
+    width: 285px;
+    height: 205px;
+    opacity: 0.72;
+    transform: scaleX(-1);
+    background: url("../images/indayog-floral-corner.svg") right bottom / contain no-repeat;
+}
+
+.theme-indayog .hero-decor-leaves {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.theme-indayog .hero-decor-leaves .leaf {
+    position: absolute;
+    width: 1.6rem;
+    height: 4rem;
+    border-radius: 100% 0 100% 0;
+    opacity: 0.12;
+    background: linear-gradient(145deg, #dc78b9, #6530a5);
+    box-shadow: inset -4px -3px 0 rgba(255, 247, 252, 0.3);
+}
+
+.theme-indayog .hero-decor-leaves .leaf-1 { bottom: 5%; left: 1%; transform: rotate(-44deg) scale(1.7); }
+.theme-indayog .hero-decor-leaves .leaf-2 { bottom: 1%; left: 6%; transform: rotate(-24deg) scale(1.4); }
+.theme-indayog .hero-decor-leaves .leaf-3 { bottom: 4%; left: 11%; transform: rotate(18deg) scale(1.25); }
+.theme-indayog .hero-decor-leaves .leaf-4 { top: 10%; left: 1%; transform: rotate(-55deg) scale(1.05); }
+.theme-indayog .hero-decor-leaves .leaf-5 { top: 22%; right: 1%; transform: rotate(42deg) scale(1.05); }
+.theme-indayog .hero-decor-leaves .leaf-6 { bottom: 10%; right: 2%; transform: rotate(36deg) scale(1.2); }
+.theme-indayog .hero-decor-leaves .leaf-7 { bottom: 5%; right: 7%; transform: rotate(58deg) scale(1); }
+
+.theme-indayog .hero-month-accent {
+    position: absolute !important;
+    z-index: 2 !important;
+    top: auto;
+    right: 1.2rem;
+    bottom: 5.1rem;
+    width: 12rem;
+    height: 6.4rem;
+    display: grid;
+    place-items: end;
+    color: #4d168d;
+    opacity: 0.9;
+    font: 700 0.55rem/1.2 'Segoe UI', Tahoma, sans-serif;
+    letter-spacing: 0.1em;
+    text-align: center;
+    text-shadow: 0 1px #fff7fc;
+}
+
+.theme-indayog .hero-month-accent::before {
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: auto;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 0;
+    background: url("../images/flores-city-silhouette.svg") center bottom / contain no-repeat;
+    content: "";
+    opacity: 0.74;
+    filter: brightness(0) saturate(100%) invert(18%) sepia(74%) saturate(2264%) hue-rotate(254deg) brightness(82%) contrast(96%);
+}
+
+.theme-indayog .hero-month-accent::after {
+    top: auto;
+    right: 1rem;
+    bottom: -0.2rem;
+    left: auto;
+    display: grid;
+    width: 100%;
+    height: 1.1rem;
+    border: 0;
+    border-radius: 0;
+    content: "DISCOVER TAGUM";
+    font: italic 600 0.95rem/1 Georgia, 'Times New Roman', serif;
+    letter-spacing: 0.04em;
+    opacity: 0.9;
+}
+
+.theme-indayog .hero-badge::before { content: "OCTOBER / "; margin-right: 0.28em; }
+
+/* Keep October-only Indayog artwork from affecting other Kabibo/Kadsag profiles. */
+.theme-kabibo .hero-month-accent,
+.theme-kadsag .hero-month-accent { display: none !important; }
+.theme-kabibo .hero-decor-leaves,
+.theme-kadsag .hero-decor-leaves { display: none !important; }
+.theme-kabibo .hero-shell::before,
+.theme-kabibo .hero-shell::after,
+.theme-kadsag .hero-shell::before,
+.theme-kadsag .hero-shell::after {
+    top: auto;
+    right: -52px;
+    bottom: -52px;
+    left: auto;
+    width: 180px;
+    height: 180px;
+    opacity: 1;
+    transform: none;
+    background: radial-gradient(circle at center, rgba(91, 146, 109, 0.18) 0%, rgba(91, 146, 109, 0.14) 35%, rgba(91, 146, 109, 0.04) 70%, transparent 100%);
+}
+.theme-kabibo .hero-shell::before,
+.theme-kadsag .hero-shell::before { top: -30px; right: auto; bottom: auto; left: -65px; }
+.theme-kabibo .hero-badge::before,
+.theme-kadsag .hero-badge::before { content: none !important; }
+
+/* Restore the original independent dark-night Kabibo palette. */
+.theme-kabibo {
+    --festival-shell-bg: #0a1628;
+    --festival-shell-border: rgba(255, 165, 0, 0.5);
+    --festival-green-deep: #1e3a5f;
+    --festival-green-mid: #2d4a6f;
+    --festival-green-soft: #4a5f7f;
+    --festival-green-text: #ffffff;
+    --festival-gold: #ffa500;
+    --festival-gold-deep: #ff8c00;
+    --festival-gold-soft: #ffcc33;
+    --festival-cream: #1a2f4a;
+    --festival-muted: #4a5f7f;
+}
+.theme-kabibo .hero-shell { background: linear-gradient(135deg, #0a1628 0%, #1a2f4a 55%, #2d4a6f 100%); border-color: rgba(255,165,0,.4); box-shadow: 0 0 0 .75px rgba(255,165,0,.12), 0 10px 24px rgba(30,58,95,.1); }
+.theme-kabibo .hero-shell::before,.theme-kabibo .hero-shell::after { background: radial-gradient(circle at center,rgba(255,165,0,.15) 0%,rgba(255,204,51,.1) 45%,transparent 72%); }
+.theme-kabibo .hero-badge { background: linear-gradient(135deg,#1e3a5f,#2d4a6f); color:#fff; }
+.theme-kabibo .hero-copy h1 { font-family: inherit; text-transform:none; background:linear-gradient(105deg,#1e3a5f 0%,#2d4a6f 48%,#ffa500 100%);background-clip:text;-webkit-background-clip:text;color:transparent; }
+.theme-kabibo .hero-script { color:#ffa500;background:none;-webkit-text-fill-color:currentColor; }
+.theme-kabibo .hero-script::after { display:none; }
+.theme-kabibo .hero-meta { color:#4a5f7f; }
+.theme-kabibo .hero-meta [data-meta] { color:inherit; }
+.theme-kabibo .meta-separator { color:#ff8c00; }
+.theme-kabibo .hero-description,.theme-kabibo .feature-copy p { color:#e0e0e0; }
+.theme-kabibo .hero-month-event { color:#ffa500; }
+.theme-kabibo .hero-cta { background:linear-gradient(110deg,#1e3a5f 0%,#2d4a6f 100%);color:#fff;box-shadow:0 10px 22px rgba(30,58,95,.22); }
+.theme-kabibo .hero-cta:hover { background:linear-gradient(110deg,#2d4a6f,#ffa500);color:#0a1628; }
+.theme-kabibo .hero-main-image,.theme-kabibo .hero-side-card { border-color:rgba(45,79,111,.38); }
+.theme-kabibo .feature-icon-pink { background:rgba(74,95,127,.16);color:#2d4a6f; }
+.theme-kabibo .feature-icon-mint { background:rgba(255,140,0,.14);color:#ff8c00; }
+.theme-kabibo .feature-icon-gold { background:rgba(255,204,51,.24);color:#1e3a5f; }
+.theme-kabibo .feature-copy h3 { color:#fff; }
+.theme-kabibo .hero-features { border-top-color:rgba(45,79,111,.24); }
+.theme-kabibo .hero-month-strip { background:linear-gradient(110deg,#1e3a5f 0%,#2d4a6f 55%,#ffa500 100%);border-top:1px solid rgba(255,165,0,.55); }
+.theme-kabibo .hero-month-strip::before,.theme-kabibo .hero-month-strip::after { display:none !important; }
+.theme-kabibo .hero-month-strip::before,.theme-kabibo .hero-month-strip::after { display:none; }
+.theme-kabibo .month-list { color:#fff; }
+.theme-kabibo .month-item:hover,.theme-kabibo .month-item:focus-visible { color:#ffcc33; }
+.theme-kabibo .month-nav-btn { border-color:rgba(255,204,51,.8);color:#ffa500; }
+.theme-kabibo .month-nav-btn:hover,.theme-kabibo .month-nav-btn:focus-visible { background:#ffa500;color:#0a1628; }
+body:has(.festival-hero.theme-kabibo) .navbar { background:#fff; }
+body:has(.festival-hero.theme-kabibo) .navbar .nav-link { color:var(--dark-gray); }
+body:has(.festival-hero.theme-kabibo) .navbar .nav-link:hover { color:var(--dark-green); }
+
+/* Kadsag remains its original independent terracotta festival identity. */
+.festival-hero.theme-kadsag {
+    --festival-shell-bg: #fdf5e6;
+    --festival-shell-border: rgba(160, 82, 45, 0.5);
+    --festival-green-deep: #8b4513;
+    --festival-green-mid: #a0522d;
+    --festival-green-soft: #cd853f;
+    --festival-green-text: #654321;
+    --festival-gold: #d2691e;
+    --festival-gold-deep: #8b4513;
+    --festival-gold-soft: #deb887;
+    --festival-cream: #faf8f0;
+    --festival-muted: #8b7355;
+    background: none;
+}
+.theme-kadsag .hero-badge::before { content: none !important; }
+.theme-kadsag .hero-shell { background:linear-gradient(135deg,#faf8f0 0%,#fdf5e6 55%,#f5e6d3 100%);border-color:rgba(160,82,45,.4);box-shadow:0 0 0 .75px rgba(160,82,45,.12),0 10px 24px rgba(139,69,19,.1); }
+.theme-kadsag .hero-badge { background:linear-gradient(135deg,#8b4513,#a0522d);color:#fff; }
+.theme-kadsag .hero-copy h1 { font-family:inherit;text-transform:none;background:linear-gradient(105deg,#8b4513 0%,#a0522d 48%,#d2691e 100%);background-clip:text;-webkit-background-clip:text;color:transparent; }
+.theme-kadsag .hero-script { color:#8b4513;background:none;-webkit-text-fill-color:currentColor; }
+.theme-kadsag .hero-script::after { display:none; }
+.theme-kadsag .hero-meta { color:#a0522d; }
+.theme-kadsag .hero-meta [data-meta] { color:inherit; }
+.theme-kadsag .hero-description,.theme-kadsag .feature-copy p { color:#8b7355; }
+.theme-kadsag .hero-month-event { color:#8b4513; }
+.theme-kadsag .hero-cta { background:linear-gradient(110deg,#8b4513 0%,#a0522d 100%);color:#fff;box-shadow:0 10px 22px rgba(139,69,19,.22); }
+.theme-kadsag .hero-cta:hover { background:linear-gradient(110deg,#a0522d,#d2691e);color:#fff; }
+.theme-kadsag .hero-main-image,.theme-kadsag .hero-side-card { border-color:rgba(160,82,45,.38); }
+.theme-kadsag .feature-icon-pink { background:rgba(205,133,63,.16);color:#a0522d; }
+.theme-kadsag .feature-icon-mint { background:rgba(210,105,30,.14);color:#8b4513; }
+.theme-kadsag .feature-icon-gold { background:rgba(222,184,135,.24);color:#654321; }
+.theme-kadsag .feature-copy h3 { color:#8b4513; }
+.theme-kadsag .hero-features { border-top-color:rgba(160,82,45,.24); }
+.theme-kadsag .hero-month-strip { background:linear-gradient(110deg,#8b4513 0%,#a0522d 55%,#cd853f 100%);border-top:1px solid rgba(222,184,135,.55); }
+.theme-kadsag .month-list { color:#fff; }
+.theme-kadsag .hero-month-strip::before,.theme-kadsag .hero-month-strip::after { display:none; }
+.theme-kadsag .month-item:hover,.theme-kadsag .month-item:focus-visible { color:#deb887; }
+.theme-kadsag .month-nav-btn { border-color:rgba(222,184,135,.8);color:#deb887; }
+.theme-kadsag .month-nav-btn:hover,.theme-kadsag .month-nav-btn:focus-visible { background:#deb887;color:#654321; }
+body:has(.festival-hero.theme-kadsag) .navbar { background:#fff; }
+body:has(.festival-hero.theme-kadsag) .navbar .nav-link { color:var(--dark-gray); }
+body:has(.festival-hero.theme-kadsag) .navbar .nav-link:hover { color:var(--dark-green); }
+
+@media (max-width: 768px) {
+    .theme-indayog .hero-shell::before { bottom:-45px;left:-28px;width:230px;height:160px;background-size:230px 160px; }
+    .theme-indayog .hero-shell::after,.theme-indayog .hero-decor-leaves { display:none; }
+    .theme-indayog .hero-month-accent { right:.55rem;bottom:4.5rem;width:7rem;height:4.5rem;font-size:.42rem; }
+    body:has(.festival-hero.theme-indayog) .hero-shell { overflow:hidden; }
+    body:has(.festival-hero.theme-kabibo) .hero-shell,
+    body:has(.festival-hero.theme-kadsag) .hero-shell { overflow:hidden; }
+}
+
+@media (max-width: 991px) {
+    body:has(.festival-hero.theme-indayog) .nav-menu { background:rgba(255,246,252,.98)!important; }
+    body:has(.festival-hero.theme-indayog) .nav-menu .nav-link { color:#4d168d!important; }
+    body:has(.festival-hero.theme-indayog) .nav-menu .nav-link:hover,
+    body:has(.festival-hero.theme-indayog) .nav-menu .nav-link:active { background:#fbe5f2!important;color:#b90e70!important; }
+    body:has(.festival-hero.theme-indayog) .hamburger span { background:#4d168d!important; }
+}
+
+/* Kabibo Festival & Fireworks — night life theme */
+.festival-hero.theme-kabibo {
+    --festival-shell-bg: #0a1628;
+    --festival-shell-border: rgba(255, 165, 0, 0.5);
+    --festival-green-deep: #1e3a5f;
+    --festival-green-mid: #2d4a6f;
+    --festival-green-soft: #4a5f7f;
+    --festival-green-text: #ffffff;
+    --festival-gold: #ffa500;
+    --festival-gold-deep: #ff8c00;
+    --festival-gold-soft: #ffcc33;
+    --festival-cream: #1a2f4a;
+    --festival-muted: #4a5f7f;
+}
+.theme-kabibo .hero-shell { background: linear-gradient(135deg, #0a1628 0%, #1a2f4a 55%, #2d4a6f 100%); border-color: rgba(255,165,0,.4); box-shadow: 0 0 0 .75px rgba(255,165,0,.12), 0 10px 24px rgba(30,58,95,.1); }
+.theme-kabibo .hero-shell::before,.theme-kabibo .hero-shell::after { background: radial-gradient(circle at center,rgba(255,165,0,.15) 0%,rgba(255,204,51,.1) 45%,transparent 72%); }
+.theme-kabibo .hero-badge { min-width:auto;padding:.55rem 1.15rem;border-radius:999px;background:linear-gradient(135deg,#1e3a5f,#2d4a6f);color:#fff;font-size:.95rem; }
+.theme-kabibo .hero-copy h1 { font-size:clamp(3.2rem,6vw,5.5rem);line-height:.95;letter-spacing:-.03em;background:linear-gradient(105deg,#1e3a5f 0%,#2d4a6f 48%,#ffa500 100%);background-clip:text;-webkit-background-clip:text;color:transparent; }
+.theme-kabibo .hero-script { font-size:clamp(1.35rem,2vw,1.75rem);color:#ffa500;background:none;-webkit-background-clip:unset; }
+.theme-kabibo .hero-meta { color:#4a5f7f;font-weight:700; }
+.theme-kabibo .meta-separator { color:#ff8c00; }
+.theme-kabibo .hero-description { color:#e0e0e0;max-width:520px; }
+.theme-kabibo .hero-month-event { color:#ffa500; }
+.theme-kabibo .hero-cta { background:linear-gradient(110deg,#1e3a5f 0%,#2d4a6f 100%);border:1px solid rgba(255,255,255,.3);color:#fff;letter-spacing:.06em;font-weight:800;box-shadow:0 10px 22px rgba(30,58,95,.22); }
+.theme-kabibo .hero-cta:hover { background:linear-gradient(110deg,#2d4a6f,#ffa500);color:#0a1628;box-shadow:0 12px 24px rgba(45,79,111,.3); }
+.theme-kabibo .hero-main-image,.theme-kabibo .hero-side-card { border-color:rgba(45,79,111,.38); }
+.theme-kabibo .feature-icon-pink { background:rgba(74,95,127,.16);color:#2d4a6f; }
+.theme-kabibo .feature-icon-mint { background:rgba(255,140,0,.14);color:#ff8c00; }
+.theme-kabibo .feature-icon-gold { background:rgba(255,204,51,.24);color:#1e3a5f; }
+.theme-kabibo .feature-copy h3 { color:#fff; }
+.theme-kabibo .feature-copy p { color:rgba(224,224,224,.9); }
+.theme-kabibo .hero-features { border-top-color:rgba(45,79,111,.24); }
+.theme-kabibo .hero-month-strip { margin-inline:-2.1rem;background:linear-gradient(110deg,#1e3a5f 0%,#2d4a6f 55%,#ffa500 100%);border-top:1px solid rgba(255,165,0,.55); }
+.theme-kabibo .month-list { color:#fff; }
+.theme-kabibo .month-item:hover,.theme-kabibo .month-item:focus-visible { color:#ffcc33; }
+.theme-kabibo .month-nav-btn { border-color:rgba(255,204,51,.8);background:rgba(255,255,255,.05);color:#ffa500; }
+.theme-kabibo .month-nav-btn:hover,.theme-kabibo .month-nav-btn:focus-visible { background:#ffa500;color:#0a1628;transform:translateY(-1px); }
+
+/* Kadsag Festival — warm earth tones and terracotta */
+.festival-hero.theme-kadsag {
+    --festival-shell-bg: #fdf5e6;
+    --festival-shell-border: rgba(160, 82, 45, 0.5);
+    --festival-green-deep: #8b4513;
+    --festival-green-mid: #a0522d;
+    --festival-green-soft: #cd853f;
+    --festival-green-text: #654321;
+    --festival-gold: #d2691e;
+    --festival-gold-deep: #8b4513;
+    --festival-gold-soft: #deb887;
+    --festival-cream: #faf8f0;
+    --festival-muted: #8b7355;
+}
+.theme-kadsag .hero-shell { background: linear-gradient(135deg,#faf8f0 0%,#fdf5e6 55%,#f5e6d3 100%);border-color:rgba(160,82,45,.4);box-shadow:0 0 0 .75px rgba(160,82,45,.12),0 10px 24px rgba(139,69,19,.1); }
+.theme-kadsag .hero-shell::before,.theme-kadsag .hero-shell::after { background: radial-gradient(circle at center,rgba(205,133,63,.15) 0%,rgba(210,105,30,.1) 45%,transparent 72%); }
+.theme-kadsag .hero-badge { background:linear-gradient(135deg,#8b4513,#a0522d);color:#fff; }
+.theme-kadsag .hero-copy h1 { font-family:inherit;text-transform:none;background:linear-gradient(105deg,#8b4513 0%,#a0522d 48%,#d2691e 100%);background-clip:text;-webkit-background-clip:text;color:transparent; }
+.theme-kadsag .hero-script { color:#8b4513;background:none;-webkit-text-fill-color:currentColor; }
+.theme-kadsag .hero-script::after { display:none; }
+.theme-kadsag .hero-meta { color:#a0522d; }
+.theme-kadsag .hero-meta [data-meta] { color:inherit; }
+.theme-kadsag .hero-description,.theme-kadsag .feature-copy p { color:#8b7355; }
+.theme-kadsag .hero-month-event { color:#8b4513; }
+.theme-kadsag .hero-cta { background:linear-gradient(110deg,#8b4513 0%,#a0522d 100%);color:#fff;box-shadow:0 10px 22px rgba(139,69,19,.22); }
+.theme-kadsag .hero-cta:hover { background:linear-gradient(110deg,#a0522d,#d2691e);color:#fff; }
+.theme-kadsag .hero-main-image,.theme-kadsag .hero-side-card { border-color:rgba(160,82,45,.38); }
+.theme-kadsag .feature-icon-pink { background:rgba(205,133,63,.16);color:#a0522d; }
+.theme-kadsag .feature-icon-mint { background:rgba(210,105,30,.14);color:#8b4513; }
+.theme-kadsag .feature-icon-gold { background:rgba(222,184,135,.24);color:#654321; }
+.theme-kadsag .feature-copy h3 { color:#8b4513; }
+.theme-kadsag .hero-features { border-top-color:rgba(160,82,45,.24); }
+.theme-kadsag .hero-month-strip { background:linear-gradient(110deg,#8b4513 0%,#a0522d 55%,#cd853f 100%);border-top:1px solid rgba(222,184,135,.55); }
+.theme-kadsag .hero-month-strip::before,.theme-kadsag .hero-month-strip::after { display:none !important; }
+.theme-kadsag .month-item:hover,.theme-kadsag .month-item:focus-visible { color:#deb887; }
+.theme-kadsag .month-nav-btn { border-color:rgba(222,184,135,.8);color:#deb887; }
+.theme-kadsag .month-nav-btn:hover,.theme-kadsag .month-nav-btn:focus-visible { background:#deb887;color:#654321; }
+body:has(.festival-hero.theme-kadsag) .navbar { background:#fff; }
+body:has(.festival-hero.theme-kadsag) .navbar .nav-link { color:var(--dark-gray); }
+body:has(.festival-hero.theme-kadsag) .navbar .nav-link:hover { color:var(--dark-green); }
+.theme-kadsag .hero-badge { min-width:auto;padding:.55rem 1.15rem;border-radius:999px;background:linear-gradient(135deg,#8b4513,#a0522d);color:#fff;font-size:.95rem; }
+.theme-kadsag .hero-copy h1 { font-size:clamp(3.2rem,6vw,5.5rem);line-height:.95;letter-spacing:-.03em;background:linear-gradient(105deg,#8b4513 0%,#a0522d 48%,#d2691e 100%);background-clip:text;-webkit-background-clip:text;color:transparent; }
+.theme-kadsag .hero-script { font-size:clamp(1.35rem,2vw,1.75rem);color:#8b4513;background:none;-webkit-background-clip:unset; }
+.theme-kadsag .hero-meta { color:#a0522d;font-weight:700; }
+.theme-kadsag .meta-separator { color:#cd853f; }
+.theme-kadsag .hero-description { color:#8b7355;max-width:520px; }
+.theme-kadsag .hero-month-event { color:#8b4513; }
+.theme-kadsag .hero-cta { background:linear-gradient(110deg,#8b4513 0%,#a0522d 100%);border:1px solid rgba(255,255,255,.3);color:#fff;letter-spacing:.06em;font-weight:800;box-shadow:0 10px 22px rgba(139,69,19,.22); }
+.theme-kadsag .hero-cta:hover { background:linear-gradient(110deg,#a0522d,#d2691e);color:#fff;box-shadow:0 12px 24px rgba(160,82,45,.3); }
+.theme-kadsag .hero-main-image,.theme-kadsag .hero-side-card { border-color:rgba(160,82,45,.38); }
+.theme-kadsag .feature-icon-pink { background:rgba(205,133,63,.16);color:#a0522d; }
+.theme-kadsag .feature-icon-mint { background:rgba(210,105,30,.14);color:#8b4513; }
+.theme-kadsag .feature-icon-gold { background:rgba(222,184,135,.24);color:#654321; }
+.theme-kadsag .feature-copy h3 { color:#8b4513; }
+.theme-kadsag .feature-copy p { color:rgba(139,115,85,.9); }
+.theme-kadsag .hero-features { border-top-color:rgba(160,82,45,.24); }
+
+.theme-indayog .hero-shell { background: linear-gradient(135deg,#fff7fc 0%,#fffafd 52%,#f8f0ff 100%);border-color:rgba(213,26,131,.34);box-shadow:0 0 0 .75px rgba(213,26,131,.09),0 10px 24px rgba(77,22,141,.08); }
+.theme-indayog .hero-shell::before,.theme-indayog .hero-shell::after { background: radial-gradient(circle at center,rgba(231,45,145,.12) 0%,rgba(106,49,171,.09) 42%,transparent 72%); }
+.theme-indayog .hero-badge { min-width:auto;padding:.55rem 1.15rem;border-radius:999px;background:linear-gradient(105deg,#d51a83,#ef4c9e);color:#fff;font-size:.95rem; }
+.theme-indayog .hero-copy h1 { font-family:Georgia,'Times New Roman',serif;font-size:clamp(3.2rem,6vw,5.5rem);line-height:.95;letter-spacing:-.03em;text-transform:uppercase;background:linear-gradient(105deg,#321064 0%,#4d168d 62%,#7a31b5 100%);background-clip:text;-webkit-background-clip:text;color:transparent; }
+.theme-indayog .hero-script { position:relative;display:inline-block;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:600;font-size:clamp(1.35rem,2vw,1.75rem);background:linear-gradient(100deg,#d51a83 0%,#8626aa 55%,#4d168d 100%);background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent; }
+.theme-indayog .hero-script::after { position:absolute;right:-.08em;bottom:-.3em;left:.08em;height:.16em;border-radius:55% 40% 60% 35%;background:linear-gradient(90deg,#d51a83,#f06baa 48%,#6730a9 100%);clip-path:polygon(0 35%,16% 58%,32% 20%,52% 65%,72% 26%,100% 42%,98% 82%,75% 66%,52% 94%,31% 60%,12% 86%,2% 72%);content:"";pointer-events:none; }
+.theme-indayog .hero-meta { color:#4d168d;font-weight:700; }
+.theme-indayog .hero-meta [data-meta="1"] { color:#c41679; }
+.theme-indayog .hero-meta [data-meta="2"] { color:#55208e; }
+.theme-indayog .hero-meta [data-meta="3"] { color:#ad2584; }
+.theme-indayog .meta-separator { color:#e72d91; }
+.theme-indayog .hero-description { color:#47305f;max-width:520px; }
+.theme-indayog .hero-month-event { color:#b90e70; }
+.theme-indayog .hero-cta { background:linear-gradient(105deg,#c9167c 0%,#e52c91 55%,#bc1684 100%);border:1px solid rgba(255,255,255,.72);color:#fff;letter-spacing:.06em;font-weight:800;box-shadow:0 10px 22px rgba(185,14,112,.2); }
+.theme-indayog .hero-cta:hover { background:linear-gradient(110deg,#ae0c69,#6a239f);color:#fff; }
+.theme-indayog .hero-main-image,.theme-indayog .hero-side-card { border-color:rgba(213,26,131,.52); }
+.theme-indayog .feature-icon-pink { background:rgba(231,45,145,.15);color:#c41679; }
+.theme-indayog .feature-icon-mint { background:rgba(102,49,171,.13);color:#55208e; }
+.theme-indayog .feature-icon-gold { background:rgba(237,103,180,.15);color:#a51c75; }
+.theme-indayog .feature-copy h3 { color:#4d168d; }
+.theme-indayog .feature-copy p { color:rgba(78,52,112,.92); }
+.theme-indayog .hero-features { border-top-color:rgba(213,26,131,.2); }
+.theme-indayog .hero-month-strip { position:relative;margin-inline:-2.1rem;background:linear-gradient(105deg,#321064 0%,#4d168d 55%,#60209b 100%);border-top:1px solid rgba(239,76,158,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.12); }
+.theme-indayog .hero-month-strip::before { position:absolute;top:0;right:0;left:0;height:5px;background:linear-gradient(90deg,#d51a83 0%,#f06baa 35%,#f8c4e0 50%,#aa42be 72%,#4d168d 100%);content:"";pointer-events:none; }
+.theme-indayog .hero-month-strip::after { position:absolute;z-index:0;right:-1.5rem;bottom:-.4rem;left:-1.5rem;height:2.3rem;border-radius:0 0 34px 34px;background:linear-gradient(90deg,#d51a83 0%,#e72d91 20%,#6530a5 50%,#e72d91 80%,#d51a83 100%),url("../images/indayog-floral-corner.svg") left bottom / 10rem auto no-repeat,url("../images/indayog-floral-corner.svg") right bottom / 10rem auto no-repeat;clip-path:polygon(0 25%,8% 52%,16% 78%,28% 100%,50% 92%,72% 100%,84% 78%,92% 52%,100% 25%,100% 100%,0 100%);content:"";pointer-events:none; }
+.theme-indayog .month-list,.theme-indayog .month-nav-btn { position:relative;z-index:1; }
+.theme-indayog .month-list { flex:1;color:#fff; }
+.theme-indayog .month-item:hover,.theme-indayog .month-item:focus-visible { color:#ffb5d8; }
+.theme-indayog .month-nav-btn { border-color:rgba(255,181,216,.86);background:rgba(255,255,255,.05);color:#ffb5d8; }
+.theme-indayog .month-nav-btn:hover,.theme-indayog .month-nav-btn:focus-visible { background:#ed4c9d;color:#fff;transform:translateY(-1px); }
+body:has(.festival-hero.theme-indayog) .navbar { background-color:#fff6fc;box-shadow:0 2px 12px rgba(77,22,141,.08); }
+body:has(.festival-hero.theme-indayog) .navbar .nav-link { color:#4d168d; }
+body:has(.festival-hero.theme-indayog) .navbar .nav-link:hover { color:#d51a83; }
+body:has(.festival-hero.theme-indayog) .hero-shell { overflow:visible;border-radius:42px 42px 34px 34px; }
+body:has(.festival-hero.theme-indayog) .hero-inner,body:has(.festival-hero.theme-indayog) .hero-features { position:relative;z-index:1; }
+body:has(.festival-hero.theme-indayog) .hero-month-strip { position:relative;z-index:2;overflow:visible;border-radius:0 0 34px 34px; }
+@media (max-width:768px) {
+    .theme-indayog .hero-shell::before { bottom:-45px;left:-28px;width:230px;height:160px;background-size:230px 160px; }
+    .theme-indayog .hero-shell::after,.theme-indayog .hero-decor-leaves { display:none; }
+    .theme-indayog .hero-month-accent { right:.55rem;bottom:4.5rem;width:7rem;height:4.5rem;font-size:.42rem; }
+    body:has(.festival-hero.theme-indayog) .hero-shell { overflow:hidden; }
+}
+@media (max-width:991px) {
+    body:has(.festival-hero.theme-indayog) .nav-menu { background:rgba(255,246,252,.98)!important; }
+    body:has(.festival-hero.theme-indayog) .nav-menu .nav-link { color:#4d168d!important; }
+    body:has(.festival-hero.theme-indayog) .nav-menu .nav-link:hover,body:has(.festival-hero.theme-indayog) .nav-menu .nav-link:active { background:#fbe5f2!important;color:#b90e70!important; }
+    body:has(.festival-hero.theme-indayog) .hamburger span { background:#4d168d!important; }
+}
+
+/* Kabibo Festival & Fireworks — night life theme */
+.festival-hero.theme-kabibo {
+    --festival-shell-bg: #0a1628;
+    --festival-shell-border: rgba(255, 165, 0, 0.5);
+    --festival-green-deep: #1e3a5f;
+    --festival-green-mid: #2d4a6f;
+    --festival-green-soft: #4a5f7f;
+    --festival-green-text: #ffffff;
+    --festival-gold: #ffa500;
+    --festival-gold-deep: #ff8c00;
+    --festival-gold-soft: #ffcc33;
+    --festival-cream: #1a2f4a;
+    --festival-muted: #4a5f7f;
+}
+.theme-kabibo .hero-shell { background: linear-gradient(135deg, #0a1628 0%, #1a2f4a 55%, #2d4a6f 100%); border-color: rgba(255,165,0,.4); box-shadow: 0 0 0 .75px rgba(255,165,0,.12), 0 10px 24px rgba(30,58,95,.1); }
+.theme-kabibo .hero-shell::before,.theme-kabibo .hero-shell::after { background: radial-gradient(circle at center,rgba(255,165,0,.15) 0%,rgba(255,204,51,.1) 45%,transparent 72%); }
+.theme-kabibo .hero-badge { min-width:auto;padding:.55rem 1.15rem;border-radius:999px;background:linear-gradient(135deg,#1e3a5f,#2d4a6f);color:#fff;font-size:.95rem; }
+.theme-kabibo .hero-copy h1 { font-size:clamp(3.2rem,6vw,5.5rem);line-height:.95;letter-spacing:-.03em;background:linear-gradient(105deg,#1e3a5f 0%,#2d4a6f 48%,#ffa500 100%);background-clip:text;-webkit-background-clip:text;color:transparent; }
+.theme-kabibo .hero-script { font-size:clamp(1.35rem,2vw,1.75rem);color:#ffa500;background:none;-webkit-background-clip:unset; }
+.theme-kabibo .hero-meta { color:#4a5f7f;font-weight:700; }
+.theme-kabibo .meta-separator { color:#ff8c00; }
+.theme-kabibo .hero-description { color:#e0e0e0;max-width:520px; }
+.theme-kabibo .hero-month-event { color:#ffa500; }
+.theme-kabibo .hero-cta { background:linear-gradient(110deg,#1e3a5f 0%,#2d4a6f 100%);border:1px solid rgba(255,255,255,.3);color:#fff;letter-spacing:.06em;font-weight:800;box-shadow:0 10px 22px rgba(30,58,95,.22); }
+.theme-kabibo .hero-cta:hover { background:linear-gradient(110deg,#2d4a6f,#ffa500);color:#0a1628;box-shadow:0 12px 24px rgba(45,79,111,.3); }
+.theme-kabibo .hero-main-image,.theme-kabibo .hero-side-card { border-color:rgba(45,79,111,.38); }
+.theme-kabibo .feature-icon-pink { background:rgba(74,95,127,.16);color:#2d4a6f; }
+.theme-kabibo .feature-icon-mint { background:rgba(255,140,0,.14);color:#ff8c00; }
+.theme-kabibo .feature-icon-gold { background:rgba(255,204,51,.24);color:#1e3a5f; }
+.theme-kabibo .feature-copy h3 { color:#fff; }
+.theme-kabibo .feature-copy p { color:rgba(224,224,224,.9); }
+.theme-kabibo .hero-features { border-top-color:rgba(45,79,111,.24); }
+.theme-kabibo .hero-month-strip { margin-inline:-2.1rem;background:linear-gradient(110deg,#1e3a5f 0%,#2d4a6f 55%,#ffa500 100%);border-top:1px solid rgba(255,165,0,.55); }
+.theme-kabibo .month-list { color:#fff; }
+.theme-kabibo .month-item:hover,.theme-kabibo .month-item:focus-visible { color:#ffcc33; }
+.theme-kabibo .month-nav-btn { border-color:rgba(255,204,51,.8);background:rgba(255,255,255,.05);color:#ffa500; }
+.theme-kabibo .month-nav-btn:hover,.theme-kabibo .month-nav-btn:focus-visible { background:#ffa500;color:#0a1628;transform:translateY(-1px); }
+
+/* Kadsag Festival — warm earth tones and terracotta */
+.festival-hero.theme-kadsag {
+    --festival-shell-bg: #fdf5e6;
+    --festival-shell-border: rgba(160, 82, 45, 0.5);
+    --festival-green-deep: #8b4513;
+    --festival-green-mid: #a0522d;
+    --festival-green-soft: #cd853f;
+    --festival-green-text: #654321;
+    --festival-gold: #d2691e;
+    --festival-gold-deep: #8b4513;
+    --festival-gold-soft: #deb887;
+    --festival-cream: #faf8f0;
+    --festival-muted: #8b7355;
+}
+.theme-kadsag .hero-shell { background: linear-gradient(135deg,#faf8f0 0%,#fdf5e6 55%,#f5e6d3 100%);border-color:rgba(160,82,45,.4);box-shadow:0 0 0 .75px rgba(160,82,45,.12),0 10px 24px rgba(139,69,19,.1); }
+.theme-kadsag .hero-shell::before,.theme-kadsag .hero-shell::after { background: radial-gradient(circle at center,rgba(205,133,63,.15) 0%,rgba(210,105,30,.1) 45%,transparent 72%); }
+.theme-kadsag .hero-badge { min-width:auto;padding:.55rem 1.15rem;border-radius:999px;background:linear-gradient(135deg,#8b4513,#a0522d);color:#fff;font-size:.95rem; }
+.theme-kadsag .hero-copy h1 { font-size:clamp(3.2rem,6vw,5.5rem);line-height:.95;letter-spacing:-.03em;background:linear-gradient(105deg,#8b4513 0%,#a0522d 48%,#d2691e 100%);background-clip:text;-webkit-background-clip:text;color:transparent; }
+.theme-kadsag .hero-script { font-size:clamp(1.35rem,2vw,1.75rem);color:#8b4513;background:none;-webkit-background-clip:unset; }
+.theme-kadsag .hero-meta { color:#a0522d;font-weight:700; }
+.theme-kadsag .meta-separator { color:#cd853f; }
+.theme-kadsag .hero-description { color:#8b7355;max-width:520px; }
+.theme-kadsag .hero-month-event { color:#8b4513; }
+.theme-kadsag .hero-cta { background:linear-gradient(110deg,#8b4513 0%,#a0522d 100%);border:1px solid rgba(255,255,255,.3);color:#fff;letter-spacing:.06em;font-weight:800;box-shadow:0 10px 22px rgba(139,69,19,.22); }
+.theme-kadsag .hero-cta:hover { background:linear-gradient(110deg,#a0522d,#d2691e);color:#fff;box-shadow:0 12px 24px rgba(160,82,45,.3); }
+.theme-kadsag .hero-main-image,.theme-kadsag .hero-side-card { border-color:rgba(160,82,45,.38); }
+.theme-kadsag .feature-icon-pink { background:rgba(205,133,63,.16);color:#a0522d; }
+.theme-kadsag .feature-icon-mint { background:rgba(210,105,30,.14);color:#8b4513; }
+.theme-kadsag .feature-icon-gold { background:rgba(222,184,135,.24);color:#654321; }
+.theme-kadsag .feature-copy h3 { color:#8b4513; }
+.theme-kadsag .feature-copy p { color:rgba(139,115,85,.9); }
+.theme-kadsag .hero-features { border-top-color:rgba(160,82,45,.24); }
+
+.theme-indayog .hero-shell { background: linear-gradient(135deg,#fff7fc 0%,#fffafd 52%,#f8f0ff 100%);border-color:rgba(213,26,131,.34);box-shadow:0 0 0 .75px rgba(213,26,131,.09),0 10px 24px rgba(77,22,141,.08); }
+.theme-indayog .hero-shell::before,.theme-indayog .hero-shell::after { background: radial-gradient(circle at center,rgba(231,45,145,.12) 0%,rgba(106,49,171,.09) 42%,transparent 72%); }
+.theme-indayog .hero-badge { min-width:auto;padding:.55rem 1.15rem;border-radius:999px;background:linear-gradient(105deg,#d51a83,#ef4c9e);color:#fff;font-size:.95rem; }
+.theme-indayog .hero-copy h1 { font-family:Georgia,'Times New Roman',serif;font-size:clamp(3.2rem,6vw,5.5rem);line-height:.95;letter-spacing:-.03em;text-transform:uppercase;background:linear-gradient(105deg,#321064 0%,#4d168d 62%,#7a31b5 100%);background-clip:text;-webkit-background-clip:text;color:transparent; }
+.theme-indayog .hero-script { position:relative;display:inline-block;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:600;font-size:clamp(1.35rem,2vw,1.75rem);background:linear-gradient(100deg,#d51a83 0%,#8626aa 55%,#4d168d 100%);background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent; }
+.theme-indayog .hero-script::after { position:absolute;right:-.08em;bottom:-.3em;left:.08em;height:.16em;border-radius:55% 40% 60% 35%;background:linear-gradient(90deg,#d51a83,#f06baa 48%,#6730a9 100%);clip-path:polygon(0 35%,16% 58%,32% 20%,52% 65%,72% 26%,100% 42%,98% 82%,75% 66%,52% 94%,31% 60%,12% 86%,2% 72%);content:"";pointer-events:none; }
+.theme-indayog .hero-meta { color:#4d168d;font-weight:700; }
+.theme-indayog .hero-meta [data-meta="1"] { color:#c41679; }
+.theme-indayog .hero-meta [data-meta="2"] { color:#55208e; }
+.theme-indayog .hero-meta [data-meta="3"] { color:#ad2584; }
+.theme-indayog .meta-separator { color:#e72d91; }
+.theme-indayog .hero-description { color:#47305f;max-width:520px; }
+.theme-indayog .hero-month-event { color:#b90e70; }
+.theme-indayog .hero-cta { background:linear-gradient(105deg,#c9167c 0%,#e52c91 55%,#bc1684 100%);border:1px solid rgba(255,255,255,.72);color:#fff;letter-spacing:.06em;font-weight:800;box-shadow:0 10px 22px rgba(185,14,112,.2); }
+.theme-indayog .hero-cta:hover { background:linear-gradient(110deg,#ae0c69,#6a239f);color:#fff; }
+.theme-indayog .hero-main-image,.theme-indayog .hero-side-card { border-color:rgba(213,26,131,.52); }
+.theme-indayog .feature-icon-pink { background:rgba(231,45,145,.15);color:#c41679; }
+.theme-indayog .feature-icon-mint { background:rgba(102,49,171,.13);color:#55208e; }
+.theme-indayog .feature-icon-gold { background:rgba(237,103,180,.15);color:#a51c75; }
+.theme-indayog .feature-copy h3 { color:#4d168d; }
+.theme-indayog .feature-copy p { color:rgba(78,52,112,.92); }
+.theme-indayog .hero-features { border-top-color:rgba(213,26,131,.2); }
+.theme-indayog .hero-month-strip { position:relative;margin-inline:-2.1rem;background:linear-gradient(105deg,#321064 0%,#4d168d 55%,#60209b 100%);border-top:1px solid rgba(239,76,158,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.12); }
+.theme-indayog .hero-month-strip::before { position:absolute;top:0;right:0;left:0;height:5px;background:linear-gradient(90deg,#d51a83 0%,#f06baa 35%,#f8c4e0 50%,#aa42be 72%,#4d168d 100%);content:"";pointer-events:none; }
+.theme-indayog .hero-month-strip::after { position:absolute;z-index:0;right:-1.5rem;bottom:-.4rem;left:-1.5rem;height:2.3rem;border-radius:0 0 34px 34px;background:linear-gradient(90deg,#d51a83 0%,#e72d91 20%,#6530a5 50%,#e72d91 80%,#d51a83 100%),url("../images/indayog-floral-corner.svg") left bottom / 10rem auto no-repeat,url("../images/indayog-floral-corner.svg") right bottom / 10rem auto no-repeat;clip-path:polygon(0 25%,8% 52%,16% 78%,28% 100%,50% 92%,72% 100%,84% 78%,92% 52%,100% 25%,100% 100%,0 100%);content:"";pointer-events:none; }
+.theme-indayog .month-list,.theme-indayog .month-nav-btn { position:relative;z-index:1; }
+.theme-indayog .month-list { flex:1;color:#fff; }
+.theme-indayog .month-item:hover,.theme-indayog .month-item:focus-visible { color:#ffb5d8; }
+.theme-indayog .month-nav-btn { border-color:rgba(255,181,216,.86);background:rgba(255,255,255,.05);color:#ffb5d8; }
+.theme-indayog .month-nav-btn:hover,.theme-indayog .month-nav-btn:focus-visible { background:#ed4c9d;color:#fff;transform:translateY(-1px); }
+body:has(.festival-hero.theme-indayog) .navbar { background-color:#fff6fc;box-shadow:0 2px 12px rgba(77,22,141,.08); }
+body:has(.festival-hero.theme-indayog) .navbar .nav-link { color:#4d168d; }
+body:has(.festival-hero.theme-indayog) .navbar .nav-link:hover { color:#d51a83; }
+body:has(.festival-hero.theme-indayog) .hero-shell { overflow:visible;border-radius:42px 42px 34px 34px; }
+body:has(.festival-hero.theme-indayog) .hero-inner,body:has(.festival-hero.theme-indayog) .hero-features { position:relative;z-index:1; }
+body:has(.festival-hero.theme-indayog) .hero-month-strip { position:relative;z-index:2;overflow:visible;border-radius:0 0 34px 34px; }
+@media (max-width:768px) {
+    .theme-indayog .hero-shell::before { bottom:-45px;left:-28px;width:230px;height:160px;background-size:230px 160px; }
+    .theme-indayog .hero-shell::after,.theme-indayog .hero-decor-leaves { display:none; }
+    .theme-indayog .hero-month-accent { right:.55rem;bottom:4.5rem;width:7rem;height:4.5rem;font-size:.42rem; }
+    body:has(.festival-hero.theme-indayog) .hero-shell { overflow:hidden; }
+}
+@media (max-width:991px) {
+    body:has(.festival-hero.theme-indayog) .nav-menu { background:rgba(255,246,252,.98)!important; }
+    body:has(.festival-hero.theme-indayog) .nav-menu .nav-link { color:#4d168d!important; }
+    body:has(.festival-hero.theme-indayog) .nav-menu .nav-link:hover,body:has(.festival-hero.theme-indayog) .nav-menu .nav-link:active { background:#fbe5f2!important;color:#b90e70!important; }
+    body:has(.festival-hero.theme-indayog) .hamburger span { background:#4d168d!important; }
+}
+
+/* Kabibo Festival & Fireworks — night life theme */
+.festival-hero.theme-kabibo {
+    --festival-shell-bg: #0a1628;
+    --festival-shell-border: rgba(255, 165, 0, 0.5);
+    --festival-green-deep: #1e3a5f;
+    --festival-green-mid: #2d4a6f;
+    --festival-green-soft: #4a5f7f;
+    --festival-green-text: #ffffff;
+}
+
+.theme-kabibo .hero-shell { background: linear-gradient(135deg, #0a1628 0%, #1a2f4a 55%, #2d4a6f 100%); border-color: rgba(255,165,0,.4); box-shadow: 0 0 0 .75px rgba(255,165,0,.12), 0 10px 24px rgba(30,58,95,.1); }
+.theme-kabibo .hero-shell::before,.theme-kabibo .hero-shell::after { background: radial-gradient(circle at center,rgba(255,165,0,.15) 0%,rgba(255,204,51,.1) 45%,transparent 72%); }
+.theme-kabibo .hero-badge { min-width:auto;padding:.55rem 1.15rem;border-radius:999px;background:linear-gradient(135deg,#1e3a5f,#2d4a6f);color:#fff;font-size:.95rem; }
+.theme-kabibo .hero-copy h1 { font-size:clamp(3.2rem,6vw,5.5rem);line-height:.95;letter-spacing:-.03em;background:linear-gradient(105deg,#1e3a5f 0%,#2d4a6f 48%,#ffa500 100%);background-clip:text;-webkit-background-clip:text;color:transparent; }
+.theme-kabibo .hero-script { font-size:clamp(1.35rem,2vw,1.75rem);color:#ffa500;background:none;-webkit-background-clip:unset; }
+.theme-kabibo .hero-meta { color:#4a5f7f;font-weight:700; }
+.theme-kabibo .meta-separator { color:#ff8c00; }
+.theme-kabibo .hero-description { color:#e0e0e0;max-width:520px; }
+.theme-kabibo .hero-month-event { color:#ffa500; }
+.theme-kabibo .hero-cta { background:linear-gradient(110deg,#1e3a5f 0%,#2d4a6f 100%);border:1px solid rgba(255,255,255,.3);color:#fff;letter-spacing:.06em;font-weight:800;box-shadow:0 10px 22px rgba(30,58,95,.22); }
+.theme-kabibo .hero-cta:hover { background:linear-gradient(110deg,#2d4a6f,#ffa500);color:#0a1628;box-shadow:0 12px 24px rgba(45,79,111,.3); }
+.theme-kabibo .hero-main-image,.theme-kabibo .hero-side-card { border-color:rgba(45,79,111,.38); }
+.theme-kabibo .feature-icon-pink { background:rgba(74,95,127,.16);color:#2d4a6f; }
+.theme-kabibo .feature-icon-mint { background:rgba(255,140,0,.14);color:#ff8c00; }
+.theme-kabibo .feature-icon-gold { background:rgba(255,204,51,.24);color:#1e3a5f; }
+.theme-kabibo .feature-copy h3 { color:#fff; }
+.theme-kabibo .feature-copy p { color:rgba(224,224,224,.9); }
+.theme-kabibo .hero-features { border-top-color:rgba(45,79,111,.24); }
+.theme-kabibo .hero-month-strip { margin-inline:-2.1rem;background:linear-gradient(110deg,#1e3a5f 0%,#2d4a6f 55%,#ffa500 100%);border-top:1px solid rgba(255,165,0,.55); }
+.theme-kabibo .month-list { color:#fff; }
+.theme-kabibo .month-item:hover,.theme-kabibo .month-item:focus-visible { color:#ffcc33; }
+.theme-kabibo .month-nav-btn { border-color:rgba(255,204,51,.8);background:rgba(255,255,255,.05);color:#ffa500; }
+.theme-kabibo .month-nav-btn:hover,.theme-kabibo .month-nav-btn:focus-visible { background:#ffa500;color:#0a1628;transform:translateY(-1px); }
+
+/* Kadsag Festival — warm earth tones and terracotta */
+.festival-hero.theme-kadsag {
+    --festival-shell-bg: #fdf5e6;
+    --festival-shell-border: rgba(160, 82, 45, 0.5);
+    --festival-green-deep: #8b4513;
+    --festival-green-mid: #a0522d;
+    --festival-green-soft: #cd853f;
+    --festival-green-text: #654321;
+    --festival-gold: #d2691e;
+    --festival-gold-deep: #8b4513;
+    --festival-gold-soft: #deb887;
+    --festival-cream: #faf8f0;
+    --festival-muted: #8b7355;
+}
+.theme-kadsag .hero-shell { background: linear-gradient(135deg,#faf8f0 0%,#fdf5e6 55%,#f5e6d3 100%);border-color:rgba(160,82,45,.4);box-shadow:0 0 0 .75px rgba(160,82,45,.12),0 10px 24px rgba(139,69,19,.1); }
+.theme-kadsag .hero-shell::before,.theme-kadsag .hero-shell::after { background: radial-gradient(circle at center,rgba(205,133,63,.15) 0%,rgba(210,105,30,.1) 45%,transparent 72%); }
+.theme-kadsag .hero-badge { min-width:auto;padding:.55rem 1.15rem;border-radius:999px;background:linear-gradient(135deg,#8b4513,#a0522d);color:#fff;font-size:.95rem; }
+.theme-kadsag .hero-copy h1 { font-size:clamp(3.2rem,6vw,5.5rem);line-height:.95;letter-spacing:-.03em;background:linear-gradient(105deg,#8b4513 0%,#a0522d 48%,#d2691e 100%);background-clip:text;-webkit-background-clip:text;color:transparent; }
+.theme-kadsag .hero-script { font-size:clamp(1.35rem,2vw,1.75rem);color:#8b4513;background:none;-webkit-background-clip:unset; }
+.theme-kadsag .hero-meta { color:#a0522d;font-weight:700; }
+.theme-kadsag .meta-separator { color:#cd853f; }
+.theme-kadsag .hero-description { color:#8b7355;max-width:520px; }
+.theme-kadsag .hero-month-event { color:#8b4513; }
+.theme-kadsag .hero-cta { background:linear-gradient(110deg,#8b4513 0%,#a0522d 100%);border:1px solid rgba(255,255,255,.3);color:#fff;letter-spacing:.06em;font-weight:800;box-shadow:0 10px 22px rgba(139,69,19,.22); }
+.theme-kadsag .hero-cta:hover { background:linear-gradient(110deg,#a0522d,#d2691e);color:#fff;box-shadow:0 12px 24px rgba(160,82,45,.3); }
+.theme-kadsag .hero-main-image,.theme-kadsag .hero-side-card { border-color:rgba(160,82,45,.38); }
+.theme-kadsag .feature-icon-pink { background:rgba(205,133,63,.16);color:#a0522d; }
+.theme-kadsag .feature-icon-mint { background:rgba(210,105,30,.14);color:#8b4513; }
+.theme-kadsag .feature-icon-gold { background:rgba(222,184,135,.24);color:#654321; }
+.theme-kadsag .feature-copy h3 { color:#8b4513; }
+.theme-kadsag .feature-copy p { color:rgba(139,115,85,.9); }
+.theme-kadsag .hero-features { border-top-color:rgba(160,82,45,.24); }
+
+.theme-indayog .hero-shell { background: linear-gradient(135deg,#fff7fc 0%,#fffafd 52%,#f8f0ff 100%);border-color:rgba(213,26,131,.34);box-shadow:0 0 0 .75px rgba(213,26,131,.09),0 10px 24px rgba(77,22,141,.08); }
+.theme-indayog .hero-shell::before,.theme-indayog .hero-shell::after { background: radial-gradient(circle at center,rgba(231,45,145,.12) 0%,rgba(106,49,171,.09) 42%,transparent 72%); }
+.theme-indayog .hero-badge { min-width:auto;padding:.55rem 1.15rem;border-radius:999px;background:linear-gradient(105deg,#d51a83,#ef4c9e);color:#fff;font-size:.95rem; }
+.theme-indayog .hero-copy h1 { font-family:Georgia,'Times New Roman',serif;font-size:clamp(3.2rem,6vw,5.5rem);line-height:.95;letter-spacing:-.03em;text-transform:uppercase;background:linear-gradient(105deg,#321064 0%,#4d168d 62%,#7a31b5 100%);background-clip:text;-webkit-background-clip:text;color:transparent; }
+.theme-indayog .hero-script { position:relative;display:inline-block;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:600;font-size:clamp(1.35rem,2vw,1.75rem);background:linear-gradient(100deg,#d51a83 0%,#8626aa 55%,#4d168d 100%);background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent; }
+.theme-indayog .hero-script::after { position:absolute;right:-.08em;bottom:-.3em;left:.08em;height:.16em;border-radius:55% 40% 60% 35%;background:linear-gradient(90deg,#d51a83,#f06baa 48%,#6730a9 100%);clip-path:polygon(0 35%,16% 58%,32% 20%,52% 65%,72% 26%,100% 42%,98% 82%,75% 66%,52% 94%,31% 60%,12% 86%,2% 72%);content:"";pointer-events:none; }
+.theme-indayog .hero-meta { color:#4d168d;font-weight:700; }
+.theme-indayog .hero-meta [data-meta="1"] { color:#c41679; }
+.theme-indayog .hero-meta [data-meta="2"] { color:#55208e; }
+.theme-indayog .hero-meta [data-meta="3"] { color:#ad2584; }
+.theme-indayog .meta-separator { color:#e72d91; }
+.theme-indayog .hero-description { color:#47305f;max-width:520px; }
+.theme-indayog .hero-month-event { color:#b90e70; }
+.theme-indayog .hero-cta { background:linear-gradient(105deg,#c9167c 0%,#e52c91 55%,#bc1684 100%);border:1px solid rgba(255,255,255,.72);color:#fff;letter-spacing:.06em;font-weight:800;box-shadow:0 10px 22px rgba(185,14,112,.2); }
+.theme-indayog .hero-cta:hover { background:linear-gradient(110deg,#ae0c69,#6a239f);color:#fff; }
+.theme-indayog .hero-main-image,.theme-indayog .hero-side-card { border-color:rgba(213,26,131,.52); }
+.theme-indayog .feature-icon-pink { background:rgba(231,45,145,.15);color:#c41679; }
+.theme-indayog .feature-icon-mint { background:rgba(102,49,171,.13);color:#55208e; }
+.theme-indayog .feature-icon-gold { background:rgba(237,103,180,.15);color:#a51c75; }
+.theme-indayog .feature-copy h3 { color:#4d168d; }
+.theme-indayog .feature-copy p { color:rgba(78,52,112,.92); }
+.theme-indayog .hero-features { border-top-color:rgba(213,26,131,.2); }
+.theme-indayog .hero-month-strip { position:relative;margin-inline:-2.1rem;background:linear-gradient(105deg,#321064 0%,#4d168d 55%,#60209b 100%);border-top:1px solid rgba(239,76,158,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.12); }
+.theme-indayog .hero-month-strip::before { position:absolute;top:0;right:0;left:0;height:5px;background:linear-gradient(90deg,#d51a83 0%,#f06baa 35%,#f8c4e0 50%,#aa42be 72%,#4d168d 100%);content:"";pointer-events:none; }
+.theme-indayog .hero-month-strip::after { position:absolute;z-index:0;right:-1.5rem;bottom:-.4rem;left:-1.5rem;height:2.3rem;border-radius:0 0 34px 34px;background:linear-gradient(90deg,#d51a83 0%,#e72d91 20%,#6530a5 50%,#e72d91 80%,#d51a83 100%),url("../images/indayog-floral-corner.svg") left bottom / 10rem auto no-repeat,url("../images/indayog-floral-corner.svg") right bottom / 10rem auto no-repeat;clip-path:polygon(0 25%,8% 52%,16% 78%,28% 100%,50% 92%,72% 100%,84% 78%,92% 52%,100% 25%,100% 100%,0 100%);content:"";pointer-events:none; }
+.theme-indayog .month-list,.theme-indayog .month-nav-btn { position:relative;z-index:1; }
+.theme-indayog .month-list { flex:1;color:#fff; }
+.theme-indayog .month-item:hover,.theme-indayog .month-item:focus-visible { color:#ffb5d8; }
+.theme-indayog .month-nav-btn { border-color:rgba(255,181,216,.86);background:rgba(255,255,255,.05);color:#ffb5d8; }
+.theme-indayog .month-nav-btn:hover,.theme-indayog .month-nav-btn:focus-visible { background:#ed4c9d;color:#fff;transform:translateY(-1px); }
+body:has(.festival-hero.theme-indayog) .navbar { background-color:#fff6fc;box-shadow:0 2px 12px rgba(77,22,141,.08); }
+body:has(.festival-hero.theme-indayog) .navbar .nav-link { color:#4d168d; }
+body:has(.festival-hero.theme-indayog) .navbar .nav-link:hover { color:#d51a83; }
+body:has(.festival-hero.theme-indayog) .hero-shell { overflow:visible;border-radius:42px 42px 34px 34px; }
+body:has(.festival-hero.theme-indayog) .hero-inner,body:has(.festival-hero.theme-indayog) .hero-features { position:relative;z-index:1; }
+body:has(.festival-hero.theme-indayog) .hero-month-strip { position:relative;z-index:2;overflow:visible;border-radius:0 0 34px 34px; }
+@media (max-width:768px) {
+    .theme-indayog .hero-shell::before { bottom:-45px;left:-28px;width:230px;height:160px;background-size:230px 160px; }
+    .theme-indayog .hero-shell::after,.theme-indayog .hero-decor-leaves { display:none; }
+    .theme-indayog .hero-month-accent { right:.55rem;bottom:4.5rem;width:7rem;height:4.5rem;font-size:.42rem; }
+    body:has(.festival-hero.theme-indayog) .hero-shell { overflow:hidden; }
+}
+@media (max-width:991px) {
+    body:has(.festival-hero.theme-indayog) .nav-menu { background:rgba(255,246,252,.98)!important; }
+    body:has(.festival-hero.theme-indayog) .nav-menu .nav-link { color:#4d168d!important; }
+    body:has(.festival-hero.theme-indayog) .nav-menu .nav-link:hover,body:has(.festival-hero.theme-indayog) .nav-menu .nav-link:active { background:#fbe5f2!important;color:#b90e70!important; }
+    body:has(.festival-hero.theme-indayog) .hamburger span { background:#4d168d!important; }
+}
+
+/* Kabibo Festival & Fireworks — night life theme */
+.festival-hero.theme-kabibo {
+    --festival-shell-bg: #0a1628;
+    --festival-shell-border: rgba(255, 165, 0, 0.5);
+    --festival-green-deep: #1e3a5f;
+    --festival-green-mid: #2d4a6f;
+    --festival-green-soft: #4a5f7f;
+    --festival-green-text: #ffffff;
+}
+
+.theme-kabibo .hero-shell { background: linear-gradient(135deg, #0a1628 0%, #1a2f4a 55%, #2d4a6f 100%); border-color: rgba(255,165,0,.4); box-shadow: 0 0 0 .75px rgba(255,165,0,.12), 0 10px 24px rgba(30,58,95,.1); }
+.theme-kabibo .hero-shell::before,.theme-kabibo .hero-shell::after { background: radial-gradient(circle at center,rgba(255,165,0,.15) 0%,rgba(255,204,51,.1) 45%,transparent 72%); }
+.theme-kabibo .hero-badge { min-width:auto;padding:.55rem 1.15rem;border-radius:999px;background:linear-gradient(135deg,#1e3a5f,#2d4a6f);color:#fff;font-size:.95rem; }
+.theme-kabibo .hero-copy h1 { font-size:clamp(3.2rem,6vw,5.5rem);line-height:.95;letter-spacing:-.03em;background:linear-gradient(105deg,#1e3a5f 0%,#2d4a6f 48%,#ffa500 100%);background-clip:text;-webkit-background-clip:text;color:transparent; }
+.theme-kabibo .hero-script { font-size:clamp(1.35rem,2vw,1.75rem);color:#ffa500;background:none;-webkit-background-clip:unset; }
+.theme-kabibo .hero-meta { color:#4a5f7f;font-weight:700; }
+.theme-kabibo .meta-separator { color:#ff8c00; }
+.theme-kabibo .hero-description { color:#e0e0e0;max-width:520px; }
+.theme-kabibo .hero-month-event { color:#ffa500; }
+.theme-kabibo .hero-cta { background:linear-gradient(110deg,#1e3a5f 0%,#2d4a6f 100%);border:1px solid rgba(255,255,255,.3);color:#fff;letter-spacing:.06em;font-weight:800;box-shadow:0 10px 22px rgba(30,58,95,.22); }
+.theme-kabibo .hero-cta:hover { background:linear-gradient(110deg,#2d4a6f,#ffa500);color:#0a1628;box-shadow:0 12px 24px rgba(45,79,111,.3); }
+.theme-kabibo .hero-main-image,.theme-kabibo .hero-side-card { border-color:rgba(45,79,111,.38); }
+.theme-kabibo .feature-icon-pink { background:rgba(74,95,127,.16);color:#2d4a6f; }
+.theme-kabibo .feature-icon-mint { background:rgba(255,140,0,.14);color:#ff8c00; }
+.theme-kabibo .feature-icon-gold { background:rgba(255,204,51,.24);color:#1e3a5f; }
+.theme-kabibo .feature-copy h3 { color:#fff; }
+.theme-kabibo .feature-copy p { color:rgba(224,224,224,.9); }
+.theme-kabibo .hero-features { border-top-color:rgba(45,79,111,.24); }
+.theme-kabibo .hero-month-strip { margin-inline:-2.1rem;background:linear-gradient(110deg,#1e3a5f 0%,#2d4a6f 55%,#ffa500 100%);border-top:1px solid rgba(255,165,0,.55); }
+.theme-kabibo .month-list { color:#fff; }
+.theme-kabibo .month-item:hover,.theme-kabibo .month-item:focus-visible { color:#ffcc33; }
+.theme-kabibo .month-nav-btn { border-color:rgba(255,204,51,.8);background:rgba(255,255,255,.05);color:#ffa500; }
+.theme-kabibo .month-nav-btn:hover,.theme-kabibo .month-nav-btn:focus-visible { background:#ffa500;color:#0a1628;transform:translateY(-1px); }
+
+/* Kadsag Festival — warm earth tones and terracotta */
+.festival-hero.theme-kadsag {
+    --festival-shell-bg: #fdf5e6;
+    --festival-shell-border: rgba(160, 82, 45, 0.5);
+    --festival-green-deep: #8b4513;
+    --festival-green-mid: #a0522d;
+    --festival-green-soft: #cd853f;
+    --festival-green-text: #654321;
+    --festival-gold: #d2691e;
+    --festival-gold-deep: #8b4513;
+    --festival-gold-soft: #deb887;
+    --festival-cream: #faf8f0;
+    --festival-muted: #8b7355;
+}
+.theme-kadsag .hero-shell { background: linear-gradient(135deg,#faf8f0 0%,#fdf5e6 55%,#f5e6d3 100%);border-color:rgba(160,82,45,.4);box-shadow:0 0 0 .75px rgba(160,82,45,.12),0 10px 24px rgba(139,69,19,.1); }
+.theme-kadsag .hero-shell::before,.theme-kadsag .hero-shell::after { background: radial-gradient(circle at center,rgba(205,133,63,.15) 0%,rgba(210,105,30,.1) 45%,transparent 72%); }
+.theme-kadsag .hero-badge { min-width:auto;padding:.55rem 1.15rem;border-radius:999px;background:linear-gradient(135deg,#8b4513,#a0522d);color:#fff;font-size:.95rem; }
+.theme-kadsag .hero-copy h1 { font-size:clamp(3.2rem,6vw,5.5rem);line-height:.95;letter-spacing:-.03em;background:linear-gradient(105deg,#8b4513 0%,#a0522d 48%,#d2691e 100%);background-clip:text;-webkit-background-clip:text;color:transparent; }
+.theme-kadsag .hero-script { font-size:clamp(1.35rem,2vw,1.75rem);color:#8b4513;background:none;-webkit-background-clip:unset; }
+.theme-kadsag .hero-meta { color:#a0522d;font-weight:700; }
+.theme-kadsag .meta-separator { color:#cd853f; }
+.theme-kadsag .hero-description { color:#8b7355;max-width:520px; }
+.theme-kadsag .hero-month-event { color:#8b4513; }
+.theme-kadsag .hero-cta { background:linear-gradient(110deg,#8b4513 0%,#a0522d 100%);border:1px solid rgba(255,255,255,.3);color:#fff;letter-spacing:.06em;font-weight:800;box-shadow:0 10px 22px rgba(139,69,19,.22); }
+.theme-kadsag .hero-cta:hover { background:linear-gradient(110deg,#a0522d,#d2691e);color:#fff;box-shadow:0 12px 24px rgba(160,82,45,.3); }
+.theme-kadsag .hero-main-image,.theme-kadsag .hero-side-card { border-color:rgba(160,82,45,.38); }
+.theme-kadsag .feature-icon-pink { background:rgba(205,133,63,.16);color:#a0522d; }
+.theme-kadsag .feature-icon-mint { background:rgba(210,105,30,.14);color:#8b4513; }
+.theme-kadsag .feature-icon-gold { background:rgba(222,184,135,.24);color:#654321; }
+.theme-kadsag .feature-copy h3 { color:#8b4513; }
+.theme-kadsag .feature-copy p { color:rgba(139,115,85,.9); }
+.theme-kadsag .hero-features { border-top-color:rgba(160,82,45,.24); }
+
+.theme-indayog .hero-shell { background: linear-gradient(135deg,#fff7fc 0%,#fffafd 52%,#f8f0ff 100%);border-color:rgba(213,26,131,.34);box-shadow:0 0 0 .75px rgba(213,26,131,.09),0 10px 24px rgba(77,22,141,.08); }
+.theme-indayog .hero-shell::before,.theme-indayog .hero-shell::after { background: radial-gradient(circle at center,rgba(231,45,145,.12) 0%,rgba(106,49,171,.09) 42%,transparent 72%); }
+.theme-indayog .hero-badge { min-width:auto;padding:.55rem 1.15rem;border-radius:999px;background:linear-gradient(105deg,#d51a83,#ef4c9e);color:#fff;font-size:.95rem; }
+.theme-indayog .hero-copy h1 { font-family:Georgia,'Times New Roman',serif;font-size:clamp(3.2rem,6vw,5.5rem);line-height:.95;letter-spacing:-.03em;text-transform:uppercase;background:linear-gradient(105deg,#321064 0%,#4d168d 62%,#7a31b5 100%);background-clip:text;-webkit-background-clip:text;color:transparent; }
+.theme-indayog .hero-script { position:relative;display:inline-block;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:600;font-size:clamp(1.35rem,2vw,1.75rem);background:linear-gradient(100deg,#d51a83 0%,#8626aa 55%,#4d168d 100%);background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent; }
+.theme-indayog .hero-script::after { position:absolute;right:-.08em;bottom:-.3em;left:.08em;height:.16em;border-radius:55% 40% 60% 35%;background:linear-gradient(90deg,#d51a83,#f06baa 48%,#6730a9 100%);clip-path:polygon(0 35%,16% 58%,32% 20%,52% 65%,72% 26%,100% 42%,98% 82%,75% 66%,52% 94%,31% 60%,12% 86%,2% 72%);content:"";pointer-events:none; }
+.theme-indayog .hero-meta { color:#4d168d;font-weight:700; }
+.theme-indayog .hero-meta [data-meta="1"] { color:#c41679; }
+.theme-indayog .hero-meta [data-meta="2"] { color:#55208e; }
+.theme-indayog .hero-meta [data-meta="3"] { color:#ad2584; }
+.theme-indayog .meta-separator { color:#e72d91; }
+.theme-indayog .hero-description { color:#47305f;max-width:520px; }
+.theme-indayog .hero-month-event { color:#b90e70; }
+.theme-indayog .hero-cta { background:linear-gradient(105deg,#c9167c 0%,#e52c91 55%,#bc1684 100%);border:1px solid rgba(255,255,255,.72);color:#fff;letter-spacing:.06em;font-weight:800;box-shadow:0 10px 22px rgba(185,14,112,.2); }
+.theme-indayog .hero-cta:hover { background:linear-gradient(110deg,#ae0c69,#6a239f);color:#fff; }
+.theme-indayog .hero-main-image,.theme-indayog .hero-side-card { border-color:rgba(213,26,131,.52); }
+.theme-indayog .feature-icon-pink { background:rgba(231,45,145,.15);color:#c41679; }
+.theme-indayog .feature-icon-mint { background:rgba(102,49,171,.13);color:#55208e; }
+.theme-indayog .feature-icon-gold { background:rgba(237,103,180,.15);color:#a51c75; }
+.theme-indayog .feature-copy h3 { color:#4d168d; }
+.theme-indayog .feature-copy p { color:rgba(78,52,112,.92); }
+.theme-indayog .hero-features { border-top-color:rgba(213,26,131,.2); }
+.theme-indayog .hero-month-strip { position:relative;margin-inline:-2.1rem;background:linear-gradient(105deg,#321064 0%,#4d168d 55%,#60209b 100%);border-top:1px solid rgba(239,76,158,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.12); }
+.theme-indayog .hero-month-strip::before { position:absolute;top:0;right:0;left:0;height:5px;background:linear-gradient(90deg,#d51a83 0%,#f06baa 35%,#f8c4e0 50%,#aa42be 72%,#4d168d 100%);content:"";pointer-events:none; }
+.theme-indayog .hero-month-strip::after { position:absolute;z-index:0;right:-1.5rem;bottom:-.4rem;left:-1.5rem;height:2.3rem;border-radius:0 0 34px 34px;background:linear-gradient(90deg,#d51a83 0%,#e72d91 20%,#6530a5 50%,#e72d91 80%,#d51a83 100%),url("../images/indayog-floral-corner.svg") left bottom / 10rem auto no-repeat,url("../images/indayog-floral-corner.svg") right bottom / 10rem auto no-repeat;clip-path:polygon(0 25%,8% 52%,16% 78%,28% 100%,50% 92%,72% 100%,84% 78%,92% 52%,100% 25%,100% 100%,0 100%);content:"";pointer-events:none; }
+.theme-indayog .month-list,.theme-indayog .month-nav-btn { position:relative;z-index:1; }
+.theme-indayog .month-list { flex:1;color:#fff; }
+.theme-indayog .month-item:hover,.theme-indayog .month-item:focus-visible { color:#ffb5d8; }
+.theme-indayog .month-nav-btn { border-color:rgba(255,181,216,.86);background:rgba(255,255,255,.05);color:#ffb5d8; }
+.theme-indayog .month-nav-btn:hover,.theme-indayog .month-nav-btn:focus-visible { background:#ed4c9d;color:#fff;transform:translateY(-1px); }
+body:has(.festival-hero.theme-indayog) .navbar { background-color:#fff6fc;box-shadow:0 2px 12px rgba(77,22,141,.08); }
+body:has(.festival-hero.theme-indayog) .navbar .nav-link { color:#4d168d; }
+body:has(.festival-hero.theme-indayog) .navbar .nav-link:hover { color:#d51a83; }
+body:has(.festival-hero.theme-indayog) .hero-shell { overflow:visible;border-radius:42px 42px 34px 34px; }
+body:has(.festival-hero.theme-indayog) .hero-inner,body:has(.festival-hero.theme-indayog) .hero-features { position:relative;z-index:1; }
+body:has(.festival-hero.theme-indayog) .hero-month-strip { position:relative;z-index:2;overflow:visible;border-radius:0 0 34px 34px; }
+@media (max-width:768px) {
+    .theme-indayog .hero-shell::before { bottom:-45px;left:-28px;width:230px;height:160px;background-size:230px 160px; }
+    .theme-indayog .hero-shell::after,.theme-indayog .hero-decor-leaves { display:none; }
+    .theme-indayog .hero-month-accent { right:.55rem;bottom:4.5rem;width:7rem;height:4.5rem;font-size:.42rem; }
+    body:has(.festival-hero.theme-indayog) .hero-shell { overflow:hidden; }
+}
+@media (max-width:991px) {
+    body:has(.festival-hero.theme-indayog) .nav-menu { background:rgba(255,246,252,.98)!important; }
+    body:has(.festival-hero.theme-indayog) .nav-menu .nav-link { color:#4d168d!important; }
+    body:has(.festival-hero.theme-indayog) .nav-menu .nav-link:hover,body:has(.festival-hero.theme-indayog) .nav-menu .nav-link:active { background:#fbe5f2!important;color:#b90e70!important; }
+    body:has(.festival-hero.theme-indayog) .hamburger span { background:#4d168d!important; }
+}
+
+/* Kabibo Festival & Fireworks — night life theme */
+.festival-hero.theme-kabibo {
+    --festival-shell-bg: #0a1628;
+    --festival-shell-border: rgba(255, 165, 0, 0.5);
+    --festival-green-deep: #1e3a5f;
+    --festival-green-mid: #2d4a6f;
+    --festival-green-soft: #4a5f7f;
+    --festival-green-text: #ffffff;
+}
+
+.theme-kabibo .hero-shell { background: linear-gradient(135deg, #0a1628 0%, #1a2f4a 55%, #2d4a6f 100%); border-color: rgba(255,165,0,.4); box-shadow: 0 0 0 .75px rgba(255,165,0,.12), 0 10px 24px rgba(30,58,95,.1); }
+.theme-kabibo .hero-shell::before,.theme-kabibo .hero-shell::after { background: radial-gradient(circle at center,rgba(255,165,0,.15) 0%,rgba(255,204,51,.1) 45%,transparent 72%); }
+.theme-kabibo .hero-badge { min-width:auto;padding:.55rem 1.15rem;border-radius:999px;background:linear-gradient(135deg,#1e3a5f,#2d4a6f);color:#fff;font-size:.95rem; }
+.theme-kabibo .hero-copy h1 { font-size:clamp(3.2rem,6vw,5.5rem);line-height:.95;letter-spacing:-.03em;background:linear-gradient(105deg,#1e3a5f 0%,#2d4a6f 48%,#ffa500 100%);background-clip:text;-webkit-background-clip:text;color:transparent; }
+.theme-kabibo .hero-script { font-size:clamp(1.35rem,2vw,1.75rem);color:#ffa500;background:none;-webkit-background-clip:unset; }
+.theme-kabibo .hero-meta { color:#4a5f7f;font-weight:700; }
+.theme-kabibo .meta-separator { color:#ff8c00; }
+.theme-kabibo .hero-description { color:#e0e0e0;max-width:520px; }
+.theme-kabibo .hero-month-event { color:#ffa500; }
+.theme-kabibo .hero-cta { background:linear-gradient(110deg,#1e3a5f 0%,#2d4a6f 100%);border:1px solid rgba(255,255,255,.3);color:#fff;letter-spacing:.06em;font-weight:800;box-shadow:0 10px 22px rgba(30,58,95,.22); }
+.theme-kabibo .hero-cta:hover { background:linear-gradient(110deg,#2d4a6f,#ffa500);color:#0a1628;box-shadow:0 12px 24px rgba(45,79,111,.3); }
+.theme-kabibo .hero-main-image,.theme-kabibo .hero-side-card { border-color:rgba(45,79,111,.38); }
+.theme-kabibo .feature-icon-pink { background:rgba(74,95,127,.16);color:#2d4a6f; }
+.theme-kabibo .feature-icon-mint { background:rgba(255,140,0,.14);color:#ff8c00; }
+.theme-kabibo .feature-icon-gold { background:rgba(255,204,51,.24);color:#1e3a5f; }
+.theme-kabibo .feature-copy h3 { color:#fff; }
+.theme-kabibo .feature-copy p { color:rgba(224,224,224,.9); }
+.theme-kabibo .hero-features { border-top-color:rgba(45,79,111,.24); }
+.theme-kabibo .hero-month-strip { margin-inline:-2.1rem;background:linear-gradient(110deg,#1e3a5f 0%,#2d4a6f 55%,#ffa500 100%);border-top:1px solid rgba(255,165,0,.55); }
+.theme-kabibo .month-list { color:#fff; }
+.theme-kabibo .month-item:hover,.theme-kabibo .month-item:focus-visible { color:#ffcc33; }
+.theme-kabibo .month-nav-btn { border-color:rgba(255,204,51,.8);background:rgba(255,255,255,.05);color:#ffa500; }
+.theme-kabibo .month-nav-btn:hover,.theme-kabibo .month-nav-btn:focus-visible { background:#ffa500;color:#0a1628;transform:translateY(-1px); }
+
+/* Kadsag Festival — warm earth tones and terracotta */
+.festival-hero.theme-kadsag {
+    --festival-shell-bg: #fdf5e6;
+    --festival-shell-border: rgba(160, 82, 45, 0.5);
+    --festival-green-deep: #8b4513;
+    --festival-green-mid: #a0522d;
+    --festival-green-soft: #cd853f;
+    --festival-green-text: #654321;
+    --festival-gold: #d2691e;
+    --festival-gold-deep: #8b4513;
+    --festival-gold-soft: #deb887;
+    --festival-cream: #faf8f0;
+    --festival-muted: #8b7355;
+}
+.theme-kadsag .hero-shell { background: linear-gradient(135deg,#faf8f0 0%,#fdf5e6 55%,#f5e6d3 100%);border-color:rgba(160,82,45,.4);box-shadow:0 0 0 .75px rgba(160,82,45,.12),0 10px 24px rgba(139,69,19,.1); }
+.theme-kadsag .hero-shell::before,.theme-kadsag .hero-shell::after { background: radial-gradient(circle at center,rgba(205,133,63,.15) 0%,rgba(210,105,30,.1) 45%,transparent 72%); }
+.theme-kadsag .hero-badge { min-width:auto;padding:.55rem 1.15rem;border-radius:999px;background:linear-gradient(135deg,#8b4513,#a0522d);color:#fff;font-size:.95rem; }
+.theme-kadsag .hero-copy h1 { font-size:clamp(3.2rem,6vw,5.5rem);line-height:.95;letter-spacing:-.03em;background:linear-gradient(105deg,#8b4513 0%,#a0522d 48%,#d2691e 100%);background-clip:text;-webkit-background-clip:text;color:transparent; }
+.theme-kadsag .hero-script { font-size:clamp(1.35rem,2vw,1.75rem);color:#8b4513;background:none;-webkit-background-clip:unset; }
+.theme-kadsag .hero-meta { color:#a0522d;font-weight:700; }
+.theme-kadsag .meta-separator { color:#cd853f; }
+.theme-kadsag .hero-description { color:#8b7355;max-width:520px; }
+.theme-kadsag .hero-month-event { color:#8b4513; }
+.theme-kadsag .hero-cta { background:linear-gradient(110deg,#8b4513 0%,#a0522d 100%);border:1px solid rgba(255,255,255,.3);color:#fff;letter-spacing:.06em;font-weight:800;box-shadow:0 10px 22px rgba(139,69,19,.22); }
+.theme-kadsag .hero-cta:hover { background:linear-gradient(110deg,#a0522d,#d2691e);color:#fff;box-shadow:0 12px 24px rgba(160,82,45,.3); }
+.theme-kadsag .hero-main-image,.theme-kadsag .hero-side-card { border-color:rgba(160,82,45,.38); }
+.theme-kadsag .feature-icon-pink { background:rgba(205,133,63,.16);color:#a0522d; }
+.theme-kadsag .feature-icon-mint { background:rgba(210,105,30,.14);color:#8b4513; }
+.theme-kadsag .feature-icon-gold { background:rgba(222,184,135,.24);color:#654321; }
+.theme-kadsag .feature-copy h3 { color:#8b4513; }
+.theme-kadsag .feature-copy p { color:rgba(139,115,85,.9); }
+.theme-kadsag .hero-features { border-top-color:rgba(160,82,45,.24); }
+
+.theme-indayog .hero-shell { background: linear-gradient(135deg,#fff7fc 0%,#fffafd 52%,#f8f0ff 100%);border-color:rgba(213,26,131,.34);box-shadow:0 0 0 .75px rgba(213,26,131,.09),0 10px 24px rgba(77,22,141,.08); }
+.theme-indayog .hero-shell::before,.theme-indayog .hero-shell::after { background: radial-gradient(circle at center,rgba(231,45,145,.12) 0%,rgba(106,49,171,.09) 42%,transparent 72%); }
+.theme-indayog .hero-badge { min-width:auto;padding:.55rem 1.15rem;border-radius:999px;background:linear-gradient(105deg,#d51a83,#ef4c9e);color:#fff;font-size:.95rem; }
+.theme-indayog .hero-copy h1 { font-family:Georgia,'Times New Roman',serif;font-size:clamp(3.2rem,6vw,5.5rem);line-height:.95;letter-spacing:-.03em;text-transform:uppercase;background:linear-gradient(105deg,#321064 0%,#4d168d 62%,#7a31b5 100%);background-clip:text;-webkit-background-clip:text;color:transparent; }
+.theme-indayog .hero-script { position:relative;display:inline-block;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:600;font-size:clamp(1.35rem,2vw,1.75rem);background:linear-gradient(100deg,#d51a83 0%,#8626aa 55%,#4d168d 100%);background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent; }
+.theme-indayog .hero-script::after { position:absolute;right:-.08em;bottom:-.3em;left:.08em;height:.16em;border-radius:55% 40% 60% 35%;background:linear-gradient(90deg,#d51a83,#f06baa 48%,#6730a9 100%);clip-path:polygon(0 35%,16% 58%,32% 20%,52% 65%,72% 26%,100% 42%,98% 82%,75% 66%,52% 94%,31% 60%,12% 86%,2% 72%);content:"";pointer-events:none; }
+.theme-indayog .hero-meta { color:#4d168d;font-weight:700; }
+.theme-indayog .hero-meta [data-meta="1"] { color:#c41679; }
+.theme-indayog .hero-meta [data-meta="2"] { color:#55208e; }
+.theme-indayog .hero-meta [data-meta="3"] { color:#ad2584; }
+.theme-indayog .meta-separator { color:#e72d91; }
+.theme-indayog .hero-description { color:#47305f;max-width:520px; }
+.theme-indayog .hero-month-event { color:#b90e70; }
+.theme-indayog .hero-cta { background:linear-gradient(105deg,#c9167c 0%,#e52c91 55%,#bc1684 100%);border:1px solid rgba(255,255,255,.72);color:#fff;letter-spacing:.06em;font-weight:800;box-shadow:0 10px 22px rgba(185,14,112,.2); }
+.theme-indayog .hero-cta:hover { background:linear-gradient(110deg,#ae0c69,#6a239f);color:#fff; }
+.theme-indayog .hero-main-image,.theme-indayog .hero-side-card { border-color:rgba(213,26,131,.52); }
+.theme-indayog .feature-icon-pink { background:rgba(231,45,145,.15);color:#c41679; }
+.theme-indayog .feature-icon-mint { background:rgba(102,49,171,.13);color:#55208e; }
+.theme-indayog .feature-icon-gold { background:rgba(237,103,180,.15);color:#a51c75; }
+.theme-indayog .feature-copy h3 { color:#4d168d; }
+.theme-indayog .feature-copy p { color:rgba(78,52,112,.92); }
+.theme-indayog .hero-features { border-top-color:rgba(213,26,131,.2); }
+.theme-indayog .hero-month-strip { position:relative;margin-inline:-2.1rem;background:linear-gradient(105deg,#321064 0%,#4d168d 55%,#60209b 100%);border-top:1px solid rgba(239,76,158,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.12); }
+.theme-indayog .hero-month-strip::before { position:absolute;top:0;right:0;left:0;height:5px;background:linear-gradient(90deg,#d51a83 0%,#f06baa 35%,#f8c4e0 50%,#aa42be 72%,#4d168d 100%);content:"";pointer-events:none; }
+.theme-indayog .hero-month-strip::after { position:absolute;z-index:0;right:-1.5rem;bottom:-.4rem;left:-1.5rem;height:2.3rem;border-radius:0 0 34px 34px;background:linear-gradient(90deg,#d51a83 0%,#e72d91 20%,#6530a5 50%,#e72d91 80%,#d51a83 100%),url("../images/indayog-floral-corner.svg") left bottom / 10rem auto no-repeat,url("../images/indayog-floral-corner.svg") right bottom / 10rem auto no-repeat;clip-path:polygon(0 25%,8% 52%,16% 78%,28% 100%,50% 92%,72% 100%,84% 78%,92% 52%,100% 25%,100% 100%,0 100%);content:"";pointer-events:none; }
+.theme-indayog .month-list,.theme-indayog .month-nav-btn { position:relative;z-index:1; }
+.theme-indayog .month-list { flex:1;color:#fff; }
+.theme-indayog .month-item:hover,.theme-indayog .month-item:focus-visible { color:#ffb5d8; }
+.theme-indayog .month-nav-btn { border-color:rgba(255,181,216,.86);background:rgba(255,255,255,.05);color:#ffb5d8; }
+.theme-indayog .month-nav-btn:hover,.theme-indayog .month-nav-btn:focus-visible { background:#ed4c9d;color:#fff;transform:translateY(-1px); }
+body:has(.festival-hero.theme-indayog) .navbar { background-color:#fff6fc;box-shadow:0 2px 12px rgba(77,22,141,.08); }
+body:has(.festival-hero.theme-indayog) .navbar .nav-link { color:#4d168d; }
+body:has(.festival-hero.theme-indayog) .navbar .nav-link:hover { color:#d51a83; }
+body:has(.festival-hero.theme-indayog) .hero-shell { overflow:visible;border-radius:42px 42px 34px 34px; }
+body:has(.festival-hero.theme-indayog) .hero-inner,body:has(.festival-hero.theme-indayog) .hero-features { position:relative;z-index:1; }
+body:has(.festival-hero.theme-indayog) .hero-month-strip { position:relative;z-index:2;overflow:visible;border-radius:0 0 34px 34px; }
+@media (max-width:768px) {
+    .theme-indayog .hero-shell::before { bottom:-45px;left:-28px;width:230px;height:160px;background-size:230px 160px; }
+    .theme-indayog .hero-shell::after,.theme-indayog .hero-decor-leaves { display:none; }
+    .theme-indayog .hero-month-accent { right:.55rem;bottom:4.5rem;width:7rem;height:4.5rem;font-size:.42rem; }
+    body:has(.festival-hero.theme-indayog) .hero-shell { overflow:hidden; }
+}
+@media (max-width:991px) {
+    body:has(.festival-hero.theme-indayog) .nav-menu { background:rgba(255,246,252,.98)!important; }
+    body:has(.festival-hero.theme-indayog) .nav-menu .nav-link { color:#4d168d!important; }
+    body:has(.festival-hero.theme-indayog) .nav-menu .nav-link:hover,body:has(.festival-hero.theme-indayog) .nav-menu .nav-link:active { background:#fbe5f2!important;color:#b90e70!important; }
+    body:has(.festival-hero.theme-indayog) .hamburger span { background:#4d168d!important; }
+}
+
+/* Kabibo Festival & Fireworks — night life theme */
+.festival-hero.theme-kabibo {
+    --festival-shell-bg: #0a1628;
+    --festival-shell-border: rgba(255, 165, 0, 0.5);
+    --festival-green-deep: #1e3a5f;
+    --festival-green-mid: #2d4a6f;
+    --festival-green-soft: #4a5f7f;
+    --festival-green-text: #ffffff;
+}
+
+.theme-kabibo .hero-shell { background: linear-gradient(135deg, #0a1628 0%, #1a2f4a 55%, #2d4a6f 100%); border-color: rgba(255,165,0,.4); box-shadow: 0 0 0 .75px rgba(255,165,0,.12), 0 10px 24px rgba(30,58,95,.1); }
+.theme-kabibo .hero-shell::before,.theme-kabibo .hero-shell::after { background: radial-gradient(circle at center,rgba(255,165,0,.15) 0%,rgba(255,204,51,.1) 45%,transparent 72%); }
+.theme-kabibo .hero-badge { min-width:auto;padding:.55rem 1.15rem;border-radius:999px;background:linear-gradient(135deg,#1e3a5f,#2d4a6f);color:#fff;font-size:.95rem; }
+.theme-kabibo .hero-copy h1 { font-size:clamp(3.2rem,6vw,5.5rem);line-height:.95;letter-spacing:-.03em;background:linear-gradient(105deg,#1e3a5f 0%,#2d4a6f 48%,#ffa500 100%);background-clip:text;-webkit-background-clip:text;color:transparent; }
+.theme-kabibo .hero-script { font-size:clamp(1.35rem,2vw,1.75rem);color:#ffa500;background:none;-webkit-background-clip:unset; }
+.theme-kabibo .hero-meta { color:#4a5f7f;font-weight:700; }
+.theme-kabibo .meta-separator { color:#ff8c00; }
+.theme-kabibo .hero-description { color:#e0e0e0;max-width:520px; }
+.theme-kabibo .hero-month-event { color:#ffa500; }
+.theme-kabibo .hero-cta { background:linear-gradient(110deg,#1e3a5f 0%,#2d4a6f 100%);border:1px solid rgba(255,255,255,.3);color:#fff;letter-spacing:.06em;font-weight:800;box-shadow:0 10px 22px rgba(30,58,95,.22); }
+.theme-kabibo .hero-cta:hover { background:linear-gradient(110deg,#2d4a6f,#ffa500);color:#0a1628;box-shadow:0 12px 24px rgba(45,79,111,.3); }
+.theme-kabibo .hero-main-image,.theme-kabibo .hero-side-card { border-color:rgba(45,79,111,.38); }
+.theme-kabibo .feature-icon-pink { background:rgba(74,95,127,.16);color:#2d4a6f; }
+.theme-kabibo .feature-icon-mint { background:rgba(255,140,0,.14);color:#ff8c00; }
+.theme-kabibo .feature-icon-gold { background:rgba(255,204,51,.24);color:#1e3a5f; }
+.theme-kabibo .feature-copy h3 { color:#fff; }
+.theme-kabibo .feature-copy p { color:rgba(224,224,224,.9); }
+.theme-kabibo .hero-features { border-top-color:rgba(45,79,111,.24); }
+.theme-kabibo .hero-month-strip { margin-inline:-2.1rem;background:linear-gradient(110deg,#1e3a5f 0%,#2d4a6f 55%,#ffa500 100%);border-top:1px solid rgba(255,165,0,.55); }
+.theme-kabibo .month-list { color:#fff; }
+.theme-kabibo .month-item:hover,.theme-kabibo .month-item:focus-visible { color:#ffcc33; }
+.theme-kabibo .month-nav-btn { border-color:rgba(255,204,51,.8);background:rgba(255,255,255,.05);color:#ffa500; }
+.theme-kabibo .month-nav-btn:hover,.theme-kabibo .month-nav-btn:focus-visible { background:#ffa500;color:#0a1628;transform:translateY(-1px); }
+
+/* Kadsag Festival — warm earth tones and terracotta */
+.festival-hero.theme-kadsag {
+    --festival-shell-bg: #fdf5e6;
+    --festival-shell-border: rgba(160, 82, 45, 0.5);
+    --festival-green-deep: #8b4513;
+    --festival-green-mid: #a0522d;
+    --festival-green-soft: #cd853f;
+    --festival-green-text: #654321;
+    --festival-gold: #d2691e;
+    --festival-gold-deep: #8b4513;
+    --festival-gold-soft: #deb887;
+    --festival-cream: #faf8f0;
+    --festival-muted: #8b7355;
+}
+.theme-kadsag .hero-shell { background: linear-gradient(135deg,#faf8f0 0%,#fdf5e6 55%,#f5e6d3 100%);border-color:rgba(160,82,45,.4);box-shadow:0 0 0 .75px rgba(160,82,45,.12),0 10px 24px rgba(139,69,19,.1); }
+.theme-kadsag .hero-shell::before,.theme-kadsag .hero-shell::after { background: radial-gradient(circle at center,rgba(205,133,63,.15) 0%,rgba(210,105,30,.1) 45%,transparent 72%); }
+.theme-kadsag .hero-badge { min-width:auto;padding:.55rem 1.15rem;border-radius:999px;background:linear-gradient(135deg,#8b4513,#a0522d);color:#fff;font-size:.95rem; }
+.theme-kadsag .hero-copy h1 { font-size:clamp(3.2rem,6vw,5.5rem);line-height:.95;letter-spacing:-.03em;background:linear-gradient(105deg,#8b4513 0%,#a0522d 48%,#d2691e 100%);background-clip:text;-webkit-background-clip:text;color:transparent; }
+.theme-kadsag .hero-script { font-size:clamp(1.35rem,2vw,1.75rem);color:#8b4513;background:none;-webkit-background-clip:unset; }
+.theme-kadsag .hero-meta { color:#a0522d;font-weight:700; }
+.theme-kadsag .meta-separator { color:#cd853f; }
+.theme-kadsag .hero-description { color:#8b7355;max-width:520px; }
+.theme-kadsag .hero-month-event { color:#8b4513; }
+.theme-kadsag .hero-cta { background:linear-gradient(110deg,#8b4513 0%,#a0522d 100%);border:1px solid rgba(255,255,255,.3);color:#fff;letter-spacing:.06em;font-weight:800;box-shadow:0 10px 22px rgba(139,69,19,.22); }
+.theme-kadsag .hero-cta:hover { background:linear-gradient(110deg,#a0522d,#d2691e);color:#fff;box-shadow:0 12px 24px rgba(160,82,45,.3); }
+.theme-kadsag .hero-main-image,.theme-kadsag .hero-side-card { border-color:rgba(160,82,45,.38); }
+.theme-kadsag .feature-icon-pink { background:rgba(205,133,63,.16);color:#a0522d; }
+.theme-kadsag .feature-icon-mint { background:rgba(210,105,30,.14);color:#8b4513; }
+.theme-kadsag .feature-icon-gold { background:rgba(222,184,135,.24);color:#654321; }
+.theme-kadsag .feature-copy h3 { color:#8b4513; }
+.theme-kadsag .feature-copy p { color:rgba(139,115,85,.9); }
+.theme-kadsag .hero-features { border-top-color:rgba(160,82,45,.24); }
+
+.theme-indayog .hero-shell { background: linear-gradient(135deg,#fff7fc 0%,#fffafd 52%,#f8f0ff 100%);border-color:rgba(213,26,131,.34);box-shadow:0 0 0 .75px rgba(213,26,131,.09),0 10px 24px rgba(77,22,141,.08); }
+.theme-indayog .hero-shell::before,.theme-indayog .hero-shell::after { background: radial-gradient(circle at center,rgba(231,45,145,.12) 0%,rgba(106,49,171,.09) 42%,transparent 72%); }
+.theme-indayog .hero-badge { min-width:auto;padding:.55rem 1.15rem;border-radius:999px;background:linear-gradient(105deg,#d51a83,#ef4c9e);color:#fff;font-size:.95rem; }
+.theme-indayog .hero-copy h1 { font-family:Georgia,'Times New Roman',serif;font-size:clamp(3.2rem,6vw,5.5rem);line-height:.95;letter-spacing:-.03em;text-transform:uppercase;background:linear-gradient(105deg,#321064 0%,#4d168d 62%,#7a31b5 100%);background-clip:text;-webkit-background-clip:text;color:transparent; }
+.theme-indayog .hero-script { position:relative;display:inline-block;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:600;font-size:clamp(1.35rem,2vw,1.75rem);background:linear-gradient(100deg,#d51a83 0%,#8626aa 55%,#4d168d 100%);background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent; }
+.theme-indayog .hero-script::after { position:absolute;right:-.08em;bottom:-.3em;left:.08em;height:.16em;border-radius:55% 40% 60% 35%;background:linear-gradient(90deg,#d51a83,#f06baa 48%,#6730a9 100%);clip-path:polygon(0 35%,16% 58%,32% 20%,52% 65%,72% 26%,100% 42%,98% 82%,75% 66%,52% 94%,31% 60%,12% 86%,2% 72%);content:"";pointer-events:none; }
+.theme-indayog .hero-meta { color:#4d168d;font-weight:700; }
+.theme-indayog .hero-meta [data-meta="1"] { color:#c41679; }
+.theme-indayog .hero-meta [data-meta="2"] { color:#55208e; }
+.theme-indayog .hero-meta [data-meta="3"] { color:#ad2584; }
+.theme-indayog .meta-separator { color:#e72d91; }
+.theme-indayog .hero-description { color:#47305f;max-width:520px; }
+.theme-indayog .hero-month-event { color:#b90e70; }
+.theme-indayog .hero-cta { background:linear-gradient(105deg,#c9167c 0%,#e52c91 55%,#bc1684 100%);border:1px solid rgba(255,255,255,.72);color:#fff;letter-spacing:.06em;font-weight:800;box-shadow:0 10px 22px rgba(185,14,112,.2); }
+.theme-indayog .hero-cta:hover { background:linear-gradient(110deg,#ae0c69,#6a239f);color:#fff; }
+.theme-indayog .hero-main-image,.theme-indayog .hero-side-card { border-color:rgba(213,26,131,.52); }
+.theme-indayog .feature-icon-pink { background:rgba(231,45,145,.15);color:#c41679; }
+.theme-indayog .feature-icon-mint { background:rgba(102,49,171,.13);color:#55208e; }
+.theme-indayog .feature-icon-gold { background:rgba(237,103,180,.15);color:#a51c75; }
+.theme-indayog .feature-copy h3 { color:#4d168d; }
+.theme-indayog .feature-copy p { color:rgba(78,52,112,.92); }
+.theme-indayog .hero-features { border-top-color:rgba(213,26,131,.2); }
+.theme-indayog .hero-month-strip { position:relative;margin-inline:-2.1rem;background:linear-gradient(105deg,#321064 0%,#4d168d 55%,#60209b 100%);border-top:1px solid rgba(239,76,158,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.12); }
+.theme-indayog .hero-month-strip::before { position:absolute;top:0;right:0;left:0;height:5px;background:linear-gradient(90deg,#d51a83 0%,#f06baa 35%,#f8c4e0 50%,#aa42be 72%,#4d168d 100%);content:"";pointer-events:none; }
+.theme-indayog .hero-month-strip::after { position:absolute;z-index:0;right:-1.5rem;bottom:-.4rem;left:-1.5rem;height:2.3rem;border-radius:0 0 34px 34px;background:linear-gradient(90deg,#d51a83 0%,#e72d91 20%,#6530a5 50%,#e72d91 80%,#d51a83 100%),url("../images/indayog-floral-corner.svg") left bottom / 10rem auto no-repeat,url("../images/indayog-floral-corner.svg") right bottom / 10rem auto no-repeat;clip-path:polygon(0 25%,8% 52%,16% 78%,28% 100%,50% 92%,72% 100%,84% 78%,92% 52%,100% 25%,100% 100%,0 100%);content:"";pointer-events:none; }
+.theme-indayog .month-list,.theme-indayog .month-nav-btn { position:relative;z-index:1; }
+.theme-indayog .month-list { flex:1;color:#fff; }
+.theme-indayog .month-item:hover,.theme-indayog .month-item:focus-visible { color:#ffb5d8; }
+.theme-indayog .month-nav-btn { border-color:rgba(255,181,216,.86);background:rgba(255,255,255,.05);color:#ffb5d8; }
+.theme-indayog .month-nav-btn:hover,.theme-indayog .month-nav-btn:focus-visible { background:#ed4c9d;color:#fff;transform:translateY(-1px); }
+body:has(.festival-hero.theme-indayog) .navbar { background-color:#fff6fc;box-shadow:0 2px 12px rgba(77,22,141,.08); }
+body:has(.festival-hero.theme-indayog) .navbar .nav-link { color:#4d168d; }
+body:has(.festival-hero.theme-indayog) .navbar .nav-link:hover { color:#d51a83; }
+body:has(.festival-hero.theme-indayog) .hero-shell { overflow:visible;border-radius:42px 42px 34px 34px; }
+body:has(.festival-hero.theme-indayog) .hero-inner,body:has(.festival-hero.theme-indayog) .hero-features { position:relative;z-index:1; }
+body:has(.festival-hero.theme-indayog) .hero-month-strip { position:relative;z-index:2;overflow:visible;border-radius:0 0 34px 34px; }
+@media (max-width:768px) {
+    .theme-indayog .hero-shell::before { bottom:-45px;left:-28px;width:230px;height:160px;background-size:230px 160px; }
+    .theme-indayog .hero-shell::after,.theme-indayog .hero-decor-leaves { display:none; }
+    .theme-indayog .hero-month-accent { right:.55rem;bottom:4.5rem;width:7rem;height:4.5rem;font-size:.42rem; }
+    body:has(.festival-hero.theme-indayog) .hero-shell { overflow:hidden; }
+}
+@media (max-width:991px) {
+    body:has(.festival-hero.theme-indayog) .nav-menu { background:rgba(255,246,252,.98)!important; }
+    body:has(.festival-hero.theme-indayog) .nav-menu .nav-link { color:#4d168d!important; }
+    body:has(.festival-hero.theme-indayog) .nav-menu .nav-link:hover,body:has(.festival-hero.theme-indayog) .nav-menu .nav-link:active { background:#fbe5f2!important;color:#b90e70!important; }
+    body:has(.festival-hero.theme-indayog) .hamburger span { background:#4d168d!important; }
+}
+
+/* Kabibo Festival & Fireworks — night life theme */
+.festival-hero.theme-kabibo {
+    --festival-shell-bg: #0a1628;
+    --festival-shell-border: rgba(255, 165, 0, 0.5);
+    --festival-green-deep: #1e3a5f;
+    --festival-green-mid: #2d4a6f;
+    --festival-green-soft: #4a5f7f;
+    --festival-green-text: #ffffff;
+}
+
+.theme-kabibo .hero-shell { background: linear-gradient(135deg, #0a1628 0%, #1a2f4a 55%, #2d4a6f 100%); border-color: rgba(255,165,0,.4); box-shadow: 0 0 0 .75px rgba(255,165,0,.12), 0 10px 24px rgba(30,58,95,.1); }
+.theme-kabibo .hero-shell::before,.theme-kabibo .hero-shell::after { background: radial-gradient(circle at center,rgba(255,165,0,.15) 0%,rgba(255,204,51,.1) 45%,transparent 72%); }
+.theme-kabibo .hero-badge { min-width:auto;padding:.55rem 1.15rem;border-radius:999px;background:linear-gradient(135deg,#1e3a5f,#2d4a6f);color:#fff;font-size:.95rem; }
+.theme-kabibo .hero-copy h1 { font-size:clamp(3.2rem,6vw,5.5rem);line-height:.95;letter-spacing:-.03em;background:linear-gradient(105deg,#1e3a5f 0%,#2d4a6f 48%,#ffa500 100%);background-clip:text;-webkit-background-clip:text;color:transparent; }
+.theme-kabibo .hero-script { font-size:clamp(1.35rem,2vw,1.75rem);color:#ffa500;background:none;-webkit-background-clip:unset; }
+.theme-kabibo .hero-meta { color:#4a5f7f;font-weight:700; }
+.theme-kabibo .meta-separator { color:#ff8c00; }
+.theme-kabibo .hero-description { color:#e0e0e0;max-width:520px; }
+.theme-kabibo .hero-month-event { color:#ffa500; }
+.theme-kabibo .hero-cta { background:linear-gradient(110deg,#1e3a5f 0%,#2d4a6f 100%);border:1px solid rgba(255,255,255,.3);color:#fff;letter-spacing:.06em;font-weight:800;box-shadow:0 10px 22px rgba(30,58,95,.22); }
+.theme-kabibo .hero-cta:hover { background:linear-gradient(110deg,#2d4a6f,#ffa500);color:#0a1628;box-shadow:0 12px 24px rgba(45,79,111,.3); }
+.theme-kabibo .hero-main-image,.theme-kabibo .hero-side-card { border-color:rgba(45,79,111,.38); }
+.theme-kabibo .feature-icon-pink { background:rgba(74,95,127,.16);color:#2d4a6f; }
+.theme-kabibo .feature-icon-mint { background:rgba(255,140,0,.14);color:#ff8c00; }
+.theme-kabibo .feature-icon-gold { background:rgba(255,204,51,.24);color:#1e3a5f; }
+.theme-kabibo .feature-copy h3 { color:#fff; }
+.theme-kabibo .feature-copy p { color:rgba(224,224,224,.9); }
+.theme-kabibo .hero-features { border-top-color:rgba(45,79,111,.24); }
+.theme-kabibo .hero-month-strip { margin-inline:-2.1rem;background:linear-gradient(110deg,#1e3a5f 0%,#2d4a6f 55%,#ffa500 100%);border-top:1px solid rgba(255,165,0,.55); }
+.theme-kabibo .month-list { color:#fff; }
+.theme-kabibo .month-item:hover,.theme-kabibo .month-item:focus-visible { color:#ffcc33; }
+.theme-kabibo .month-nav-btn { border-color:rgba(255,204,51,.8);background:rgba(255,255,255,.05);color:#ffa500; }
+.theme-kabibo .month-nav-btn:hover,.theme-kabibo .month-nav-btn:focus-visible { background:#ffa500;color:#0a1628;transform:translateY(-1px); }
+
+/* Kadsag Festival — warm earth tones and terracotta */
+.festival-hero.theme-kadsag {
+    --festival-shell-bg: #fdf5e6;
+    --festival-shell-border: rgba(160, 82, 45, 0.5);
+    --festival-green-deep: #8b4513;
+    --festival-green-mid: #a0522d;
+    --festival-green-soft: #cd853f;
+    --festival-green-text: #654321;
+    --festival-gold: #d2691e;
+    --festival-gold-deep: #8b4513;
+    --festival-gold-soft: #deb887;
+    --festival-cream: #faf8f0;
+    --festival-muted: #8b7355;
+}
+.theme-kadsag .hero-shell { background: linear-gradient(135deg,#faf8f0 0%,#fdf5e6 55%,#f5e6d3 100%);border-color:rgba(160,82,45,.4);box-shadow:0 0 0 .75px rgba(160,82,45,.12),0 10px 24px rgba(139,69,19,.1); }
+.theme-kadsag .hero-shell::before,.theme-kadsag .hero-shell::after { background: radial-gradient(circle at center,rgba(205,133,63,.15) 0%,rgba(210,105,30,.1) 45%,transparent 72%); }
+.theme-kadsag .hero-badge { min-width:auto;padding:.55rem 1.15rem;border-radius:999px;background:linear-gradient(135deg,#8b4513,#a0522d);color:#fff;font-size:.95rem; }
+.theme-kadsag .hero-copy h1 { font-size:clamp(3.2rem,6vw,5.5rem);line-height:.95;letter-spacing:-.03em;background:linear-gradient(105deg,#8b4513 0%,#a0522d 48%,#d2691e 100%);background-clip:text;-webkit-background-clip:text;color:transparent; }
+.theme-kadsag .hero-script { font-size:clamp(1.35rem,2vw,1.75rem);color:#8b4513;background:none;-webkit-background-clip:unset; }
+.theme-kadsag .hero-meta { color:#a0522d;font-weight:700; }
+.theme-kadsag .meta-separator { color:#cd853f; }
+.theme-kadsag .hero-description { color:#8b7355;max-width:520px; }
+.theme-kadsag .hero-month-event { color:#8b4513; }
+.theme-kadsag .hero-cta { background:linear-gradient(110deg,#8b4513 0%,#a0522d 100%);border:1px solid rgba(255,255,255,.3);color:#fff;letter-spacing:.06em;font-weight:800;box-shadow:0 10px 22px rgba(139,69,19,.22); }
+.theme-kadsag .hero-cta:hover { background:linear-gradient(110deg,#a0522d,#d2691e);color:#fff;box-shadow:0 12px 24px rgba(160,82,45,.3); }
+.theme-kadsag .hero-main-image,.theme-kadsag .hero-side-card { border-color:rgba(160,82,45,.38); }
+.theme-kadsag .feature-icon-pink { background:rgba(205,133,63,.16);color:#a0522d; }
+.theme-kadsag .feature-icon-mint { background:rgba(210,105,30,.14);color:#8b4513; }
+.theme-kadsag .feature-icon-gold { background:rgba(222,184,135,.24);color:#654321; }
+.theme-kadsag .feature-copy h3 { color:#8b4513; }
+.theme-kadsag .feature-copy p { color:rgba(139,115,85,.9); }
+.theme-kadsag .hero-features { border-top-color:rgba(160,82,45,.24); }
+
+.theme-indayog .hero-shell { background: linear-gradient(135deg,#fff7fc 0%,#fffafd 52%,#f8f0ff 100%);border-color:rgba(213,26,131,.34);box-shadow:0 0 0 .75px rgba(213,26,131,.09),0 10px 24px rgba(77,22,141,.08); }
+.theme-indayog .hero-shell::before,.theme-indayog .hero-shell::after { background: radial-gradient(circle at center,rgba(231,45,145,.12) 0%,rgba(106,49,171,.09) 42%,transparent 72%); }
+.theme-indayog .hero-badge { min-width:auto;padding:.55rem 1.15rem;border-radius:999px;background:linear-gradient(105deg,#d51a83,#ef4c9e);color:#fff;font-size:.95rem; }
+.theme-indayog .hero-copy h1 { font-family:Georgia,'Times New Roman',serif;font-size:clamp(3.2rem,6vw,5.5rem);line-height:.95;letter-spacing:-.03em;text-transform:uppercase;background:linear-gradient(105deg,#321064 0%,#4d168d 62%,#7a31b5 100%);background-clip:text;-webkit-background-clip:text;color:transparent; }
+.theme-indayog .hero-script { position:relative;display:inline-block;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:600;font-size:clamp(1.35rem,2vw,1.75rem);background:linear-gradient(100deg,#d51a83 0%,#8626aa 55%,#4d168d 100%);background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent; }
+.theme-indayog .hero-script::after { position:absolute;right:-.08em;bottom:-.3em;left:.08em;height:.16em;border-radius:55% 40% 60% 35%;background:linear-gradient(90deg,#d51a83,#f06baa 48%,#6730a9 100%);clip-path:polygon(0 35%,16% 58%,32% 20%,52% 65%,72% 26%,100% 42%,98% 82%,75% 66%,52% 94%,31% 60%,12% 86%,2% 72%);content:"";pointer-events:none; }
+.theme-indayog .hero-meta { color:#4d168d;font-weight:700; }
+.theme-indayog .hero-meta [data-meta="1"] { color:#c41679; }
+.theme-indayog .hero-meta [data-meta="2"] { color:#55208e; }
+.theme-indayog .hero-meta [data-meta="3"] { color:#ad2584; }
+.theme-indayog .meta-separator { color:#e72d91; }
+.theme-indayog .hero-description { color:#47305f;max-width:520px; }
+.theme-indayog .hero-month-event { color:#b90e70; }
+.theme-indayog .hero-cta { background:linear-gradient(105deg,#c9167c 0%,#e52c91 55%,#bc1684 100%);border:1px solid rgba(255,255,255,.72);color:#fff;letter-spacing:.06em;font-weight:800;box-shadow:0 10px 22px rgba(185,14,112,.2); }
+.theme-indayog .hero-cta:hover { background:linear-gradient(110deg,#ae0c69,#6a239f);color:#fff; }
+.theme-indayog .hero-main-image,.theme-indayog .hero-side-card { border-color:rgba(213,26,131,.52); }
+.theme-indayog .feature-icon-pink { background:rgba(231,45,145,.15);color:#c41679; }
+.theme-indayog .feature-icon-mint { background:rgba(102,49,171,.13);color:#55208e; }
+.theme-indayog .feature-icon-gold { background:rgba(237,103,180,.15);color:#a51c75; }
+.theme-indayog .feature-copy h3 { color:#4d168d; }
+.theme-indayog .feature-copy p { color:rgba(78,52,112,.92); }
+.theme-indayog .hero-features { border-top-color:rgba(213,26,131,.2); }
+.theme-indayog .hero-month-strip { position:relative;margin-inline:-2.1rem;background:linear-gradient(105deg,#321064 0%,#4d168d 55%,#60209b 100%);border-top:1px solid rgba(239,76,158,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.12); }
+.theme-indayog .hero-month-strip::before { position:absolute;top:0;right:0;left:0;height:5px;background:linear-gradient(90deg,#d51a83 0%,#f06baa 35%,#f8c4e0 50%,#aa42be 72%,#4d168d 100%);content:"";pointer-events:none; }
+.theme-indayog .hero-month-strip::after { position:absolute;z-index:0;right:-1.5rem;bottom:-.4rem;left:-1.5rem;height:2.3rem;border-radius:0 0 34px 34px;background:linear-gradient(90deg,#d51a83 0%,#e72d91 20%,#6530a5 50%,#e72d91 80%,#d51a83 100%),url("../images/indayog-floral-corner.svg") left bottom / 10rem auto no-repeat,url("../images/indayog-floral-corner.svg") right bottom / 10rem auto no-repeat;clip-path:polygon(0 25%,8% 52%,16% 78%,28% 100%,50% 92%,72% 100%,84% 78%,92% 52%,100% 25%,100% 100%,0 100%);content:"";pointer-events:none; }
+.theme-indayog .month-list,.theme-indayog .month-nav-btn { position:relative;z-index:1; }
+.theme-indayog .month-list { flex:1;color:#fff; }
+.theme-indayog .month-item:hover,.theme-indayog .month-item:focus-visible { color:#ffb5d8; }
+.theme-indayog .month-nav-btn { border-color:rgba(255,181,216,.86);background:rgba(255,255,255,.05);color:#ffb5d8; }
+.theme-indayog .month-nav-btn:hover,.theme-indayog .month-nav-btn:focus-visible { background:#ed4c9d;color:#fff;transform:translateY(-1px); }
+body:has(.festival-hero.theme-indayog) .navbar { background-color:#fff6fc;box-shadow:0 2px 12px rgba(77,22,141,.08); }
+body:has(.festival-hero.theme-indayog) .navbar .nav-link { color:#4d168d; }
+body:has(.festival-hero.theme-indayog) .navbar .nav-link:hover { color:#d51a83; }
+body:has(.festival-hero.theme-indayog) .hero-shell { overflow:visible;border-radius:42px 42px 34px 34px; }
+body:has(.festival-hero.theme-indayog) .hero-inner,body:has(.festival-hero.theme-indayog) .hero-features { position:relative;z-index:1; }
+body:has(.festival-hero.theme-indayog) .hero-month-strip { position:relative;z-index:2;overflow:visible;border-radius:0 0 34px 34px; }
+@media (max-width:768px) {
+    .theme-indayog .hero-shell::before { bottom:-45px;left:-28px;width:230px;height:160px;background-size:230px 160px; }
+    .theme-indayog .hero-shell::after,.theme-indayog .hero-decor-leaves { display:none; }
+    .theme-indayog .hero-month-accent { right:.55rem;bottom:4.5rem;width:7rem;height:4.5rem;font-size:.42rem; }
+    body:has(.festival-hero.theme-indayog) .hero-shell { overflow:hidden; }
+}
+@media (max-width:991px) {
+    body:has(.festival-hero.theme-indayog) .nav-menu { background:rgba(255,246,252,.98)!important; }
+    body:has(.festival-hero.theme-indayog) .nav-menu .nav-link { color:#4d168d!important; }
+    body:has(.festival-hero.theme-indayog) .nav-menu .nav-link:hover,body:has(.festival-hero.theme-indayog) .nav-menu .nav-link:active { background:#fbe5f2!important;color:#b90e70!important; }
+    body:has(.festival-hero.theme-indayog) .hamburger span { background:#4d168d!important; }
+}
+
+/* Kabibo Festival & Fireworks — night life theme */
+.festival-hero.theme-kabibo {
+    --festival-shell-bg: #0a1628;
+    --festival-shell-border: rgba(255, 165, 0, 0.5);
+    --festival-green-deep: #1e3a5f;
+    --festival-green-mid: #2d4a6f;
+    --festival-green-soft: #4a5f7f;
+    --festival-green-text: #ffffff;
+}
+
+.theme-kabibo .hero-shell { background: linear-gradient(135deg, #0a1628 0%, #1a2f4a 55%, #2d4a6f 100%); border-color: rgba(255,165,0,.4); box-shadow: 0 0 0 .75px rgba(255,165,0,.12), 0 10px 24px rgba(30,58,95,.1); }
+.theme-kabibo .hero-shell::before,.theme-kabibo .hero-shell::after { background: radial-gradient(circle at center,rgba(255,165,0,.15) 0%,rgba(255,204,51,.1) 45%,transparent 72%); }
+.theme-kabibo .hero-badge { min-width:auto;padding:.55rem 1.15rem;border-radius:999px;background:linear-gradient(135deg,#1e3a5f,#2d4a6f);color:#fff;font-size:.95rem; }
+.theme-kabibo .hero-copy h1 { font-size:clamp(3.2rem,6vw,5.5rem);line-height:.95;letter-spacing:-.03em;background:linear-gradient(105deg,#1e3a5f 0%,#2d4a6f 48%,#ffa500 100%);background-clip:text;-webkit-background-clip:text;color:transparent; }
+.theme-kabibo .hero-script { font-size:clamp(1.35rem,2vw,1.75rem);color:#ffa500;background:none;-webkit-background-clip:unset; }
+.theme-kabibo .hero-meta { color:#4a5f7f;font-weight:700; }
+.theme-kabibo .meta-separator { color:#ff8c00; }
+.theme-kabibo .hero-description { color:#e0e0e0;max-width:520px; }
+.theme-kabibo .hero-month-event { color:#ffa500; }
+.theme-kabibo .hero-cta { background:linear-gradient(110deg,#1e3a5f 0%,#2d4a6f 100%);border:1px solid rgba(255,255,255,.3);color:#fff;letter-spacing:.06em;font-weight:800;box-shadow:0 10px 22px rgba(30,58,95,.22); }
+.theme-kabibo .hero-cta:hover { background:linear-gradient(110deg,#2d4a6f,#ffa500);color:#0a1628;box-shadow:0 12px 24px rgba(45,79,111,.3); }
+.theme-kabibo .hero-main-image,.theme-kabibo .hero-side-card { border-color:rgba(45,79,111,.38); }
+.theme-kabibo .feature-icon-pink { background:rgba(74,95,127,.16);color:#2d4a6f; }
+.theme-kabibo .feature-icon-mint { background:rgba(255,140,0,.14);color:#ff8c00; }
+.theme-kabibo .feature-icon-gold { background:rgba(255,204,51,.24);color:#1e3a5f; }
+.theme-kabibo .feature-copy h3 { color:#fff; }
+.theme-kabibo .feature-copy p { color:rgba(224,224,224,.9); }
+.theme-kabibo .hero-features { border-top-color:rgba(45,79,111,.24); }
+.theme-kabibo .hero-month-strip { margin-inline:-2.1rem;background:linear-gradient(110deg,#1e3a5f 0%,#2d4a6f 55%,#ffa500 100%);border-top:1px solid rgba(255,165,0,.55); }
+.theme-kabibo .month-list { color:#fff; }
+.theme-kabibo .month-item:hover,.theme-kabibo .month-item:focus-visible { color:#ffcc33; }
+.theme-kabibo .month-nav-btn { border-color:rgba(255,204,51,.8);background:rgba(255,255,255,.05);color:#ffa500; }
+.theme-kabibo .month-nav-btn:hover,.theme-kabibo .month-nav-btn:focus-visible { background:#ffa500;color:#0a1628;transform:translateY(-1px); }
+
+/* Kadsag Festival — warm earth tones and terracotta */
+.festival-hero.theme-kadsag {
+    --festival-shell-bg: #fdf5e6;
+    --festival-shell-border: rgba(160, 82, 45, 0.5);
+    --festival-green-deep: #8b4513;
+    --festival-green-mid: #a0522d;
+    --festival-green-soft: #cd853f;
+    --festival-green-text: #654321;
+    --festival-gold: #d2691e;
+    --festival-gold-deep: #8b4513;
+    --festival-gold-soft: #deb887;
+    --festival-cream: #faf8f0;
+    --festival-muted: #8b7355;
+}
+.theme-kadsag .hero-shell { background: linear-gradient(135deg,#faf8f0 0%,#fdf5e6 55%,#f5e6d3 100%);border-color:rgba(160,82,45,.4);box-shadow:0 0 0 .75px rgba(160,82,45,.12),0 10px 24px rgba(139,69,19,.1); }
+.theme-kadsag .hero-shell::before,.theme-kadsag .hero-shell::after { background: radial-gradient(circle at center,rgba(205,133,63,.15) 0%,rgba(210,105,30,.1) 45%,transparent 72%); }
+.theme-kadsag .hero-badge { min-width:auto;padding:.55rem 1.15rem;border-radius:999px;background:linear-gradient(135deg,#8b4513,#a0522d);color:#fff;font-size:.95rem; }
+.theme-kadsag .hero-copy h1 { font-size:clamp(3.2rem,6vw,5.5rem);line-height:.95;letter-spacing:-.03em;background:linear-gradient(105deg,#8b4513 0%,#a0522d 48%,#d2691e 100%);background-clip:text;-webkit-background-clip:text;color:transparent; }
+.theme-kadsag .hero-script { font-size:clamp(1.35rem,2vw,1.75rem);color:#8b4513;background:none;-webkit-background-clip:unset; }
+.theme-kadsag .hero-meta { color:#a0522d;font-weight:700; }
+.theme-kadsag .meta-separator { color:#cd853f; }
+.theme-kadsag .hero-description { color:#8b7355;max-width:520px; }
+.theme-kadsag .hero-month-event { color:#8b4513; }
+.theme-kadsag .hero-cta { background:linear-gradient(110deg,#8b4513 0%,#a0522d 100%);border:1px solid rgba(255,255,255,.3);color:#fff;letter-spacing:.06em;font-weight:800;box-shadow:0 10px 22px rgba(139,69,19,.22); }
+.theme-kadsag .hero-cta:hover { background:linear-gradient(110deg,#a0522d,#d2691e);color:#fff;box-shadow:0 12px 24px rgba(160,82,45,.3); }
+.theme-kadsag .hero-main-image,.theme-kadsag .hero-side-card { border-color:rgba(160,82,45,.38); }
+.theme-kadsag .feature-icon-pink { background:rgba(205,133,63,.16);color:#a0522d; }
+.theme-kadsag .feature-icon-mint { background:rgba(210,105,30,.14);color:#8b4513; }
+.theme-kadsag .feature-icon-gold { background:rgba(222,184,135,.24);color:#654321; }
+.theme-kadsag .feature-copy h3 { color:#8b4513; }
+.theme-kadsag .feature-copy p { color:rgba(139,115,85,.9); }
+.theme-kadsag .hero-features { border-top-color:rgba(160,82,45,.24); }
+
+.theme-indayog .hero-shell { background: linear-gradient(135deg,#fff7fc 0%,#fffafd 52%,#f8f0ff 100%);border-color:rgba(213,26,131,.34);box-shadow:0 0 0 .75px rgba(213,26,131,.09),0 10px 24px rgba(77,22,141,.08); }
+.theme-indayog .hero-shell::before,.theme-indayog .hero-shell::after { background: radial-gradient(circle at center,rgba(231,45,145,.12) 0%,rgba(106,49,171,.09) 42%,transparent 72%); }
+.theme-indayog .hero-badge { min-width:auto;padding:.55rem 1.15rem;border-radius:999px;background:linear-gradient(105deg,#d51a83,#ef4c9e);color:#fff;font-size:.95rem; }
+.theme-indayog .hero-copy h1 { font-family:Georgia,'Times New Roman',serif;font-size:clamp(3.2rem,6vw,5.5rem);line-height:.95;letter-spacing:-.03em;text-transform:uppercase;background:linear-gradient(105deg,#321064 0%,#4d168d 62%,#7a31b5 100%);background-clip:text;-webkit-background-clip:text;color:transparent; }
+.theme-indayog .hero-script { position:relative;display:inline-block;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:600;font-size:clamp(1.35rem,2vw,1.75rem);background:linear-gradient(100deg,#d51a83 0%,#8626aa 55%,#4d168d 100%);background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent; }
+.theme-indayog .hero-script::after { position:absolute;right:-.08em;bottom:-.3em;left:.08em;height:.16em;border-radius:55% 40% 60% 35%;background:linear-gradient(90deg,#d51a83,#f06baa 48%,#6730a9 100%);clip-path:polygon(0 35%,16% 58%,32% 20%,52% 65%,72% 26%,100% 42%,98% 82%,75% 66%,52% 94%,31% 60%,12% 86%,2% 72%);content:"";pointer-events:none; }
+.theme-indayog .hero-meta { color:#4d168d;font-weight:700; }
+.theme-indayog .hero-meta [data-meta="1"] { color:#c41679; }
+.theme-indayog .hero-meta [data-meta="2"] { color:#55208e; }
+.theme-indayog .hero-meta [data-meta="3"] { color:#ad2584; }
+.theme-indayog .meta-separator { color:#e72d91; }
+.theme-indayog .hero-description { color:#47305f;max-width:520px; }
+.theme-indayog .hero-month-event { color:#b90e70; }
+.theme-indayog .hero-cta { background:linear-gradient(105deg,#c9167c 0%,#e52c91 55%,#bc1684 100%);border:1px solid rgba(255,255,255,.72);color:#fff;letter-spacing:.06em;font-weight:800;box-shadow:0 10px 22px rgba(185,14,112,.2); }
+.theme-indayog .hero-cta:hover { background:linear-gradient(110deg,#ae0c69,#6a239f);color:#fff; }
+.theme-indayog .hero-main-image,.theme-indayog .hero-side-card { border-color:rgba(213,26,131,.52); }
+.theme-indayog .feature-icon-pink { background:rgba(231,45,145,.15);color:#c41679; }
+.theme-indayog .feature-icon-mint { background:rgba(102,49,171,.13);color:#55208e; }
+.theme-indayog .feature-icon-gold { background:rgba(237,103,180,.15);color:#a51c75; }
+.theme-indayog .feature-copy h3 { color:#4d168d; }
+.theme-indayog .feature-copy p { color:rgba(78,52,112,.92); }
+.theme-indayog .hero-features { border-top-color:rgba(213,26,131,.2); }
+.theme-indayog .hero-month-strip { position:relative;margin-inline:-2.1rem;background:linear-gradient(105deg,#321064 0%,#4d168d 55%,#60209b 100%);border-top:1px solid rgba(239,76,158,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.12); }
+.theme-indayog .hero-month-strip::before { position:absolute;top:0;right:0;left:0;height:5px;background:linear-gradient(90deg,#d51a83 0%,#f06baa 35%,#f8c4e0 50%,#aa42be 72%,#4d168d 100%);content:"";pointer-events:none; }
+.theme-indayog .hero-month-strip::after { position:absolute;z-index:0;right:-1.5rem;bottom:-.4rem;left:-1.5rem;height:2.3rem;border-radius:0 0 34px 34px;background:linear-gradient(90deg,#d51a83 0%,#e72d91 20%,#6530a5 50%,#e72d91 80%,#d51a83 100%),url("../images/indayog-floral-corner.svg") left bottom / 10rem auto no-repeat,url("../images/indayog-floral-corner.svg") right bottom / 10rem auto no-repeat;clip-path:polygon(0 25%,8% 52%,16% 78%,28% 100%,50% 92%,72% 100%,84% 78%,92% 52%,100% 25%,100% 100%,0 100%);content:"";pointer-events:none; }
+.theme-indayog .month-list,.theme-indayog .month-nav-btn { position:relative;z-index:1; }
+.theme-indayog .month-list { flex:1;color:#fff; }
+.theme-indayog .month-item:hover,.theme-indayog .month-item:focus-visible { color:#ffb5d8; }
+.theme-indayog .month-nav-btn { border-color:rgba(255,181,216,.86);background:rgba(255,255,255,.05);color:#ffb5d8; }
+.theme-indayog .month-nav-btn:hover,.theme-indayog .month-nav-btn:focus-visible { background:#ed4c9d;color:#fff;transform:translateY(-1px); }
+body:has(.festival-hero.theme-indayog) .navbar { background-color:#fff6fc;box-shadow:0 2px 12px rgba(77,22,141,.08); }
+body:has(.festival-hero.theme-indayog) .navbar .nav-link { color:#4d168d; }
+body:has(.festival-hero.theme-indayog) .navbar .nav-link:hover { color:#d51a83; }
+body:has(.festival-hero.theme-indayog) .hero-shell { overflow:visible;border-radius:42px 42px 34px 34px; }
+body:has(.festival-hero.theme-indayog) .hero-inner,body:has(.festival-hero.theme-indayog) .hero-features { position:relative;z-index:1; }
+body:has(.festival-hero.theme-indayog) .hero-month-strip { position:relative;z-index:2;overflow:visible;border-radius:0 0 34px 34px; }
+@media (max-width:768px) {
+    .theme-indayog .hero-shell::before { bottom:-45px;left:-28px;width:230px;height:160px;background-size:230px 160px; }
+    .theme-indayog .hero-shell::after,.theme-indayog .hero-decor-leaves { display:none; }
+    .theme-indayog .hero-month-accent { right:.55rem;bottom:4.5rem;width:7rem;height:4.5rem;font-size:.42rem; }
+    body:has(.festival-hero.theme-indayog) .hero-shell { overflow:hidden; }
+}
+@media (max-width:991px) {
+    body:has(.festival-hero.theme-indayog) .nav-menu { background:rgba(255,246,252,.98)!important; }
+    body:has(.festival-hero.theme-indayog) .nav-menu .nav-link { color:#4d168d!important; }
+    body:has(.festival-hero.theme-indayog) .nav-menu .nav-link:hover,body:has(.festival-hero.theme-indayog) .nav-menu .nav-link:active { background:#fbe5f2!important;color:#b90e70!important; }
+    body:has(.festival-hero.theme-indayog) .hamburger span { background:#4d168d!important; }
+}
+
+/* Kabibo Festival & Fireworks — night life theme */
+.festival-hero.theme-kabibo {
+    --festival-shell-bg: #0a1628;
+    --festival-shell-border: rgba(255, 165, 0, 0.5);
+    --festival-green-deep: #1e3a5f;
+    --festival-green-mid: #2d4a6f;
+    --festival-green-soft: #4a5f7f;
+    --festival-green-text: #ffffff;
+}
+
+.theme-kabibo .hero-shell { background: linear-gradient(135deg, #0a1628 0%, #1a2f4a 55%, #2d4a6f 100%); border-color: rgba(255,165,0,.4); box-shadow: 0 0 0 .75px rgba(255,165,0,.12), 0 10px 24px rgba(30,58,95,.1); }
+.theme-kabibo .hero-shell::before,.theme-kabibo .hero-shell::after { background: radial-gradient(circle at center,rgba(255,165,0,.15) 0%,rgba(255,204,51,.1) 45%,transparent 72%); }
+.theme-kabibo .hero-badge { min-width:auto;padding:.55rem 1.15rem;border-radius:999px;background:linear-gradient(135deg,#1e3a5f,#2d4a6f);color:#fff;font-size:.95rem; }
+.theme-kabibo .hero-copy h1 { font-size:clamp(3.2rem,6vw,5.5rem);line-height:.95;letter-spacing:-.03em;background:linear-gradient(105deg,#1e3a5f 0%,#2d4a6f 48%,#ffa500 100%);background-clip:text;-webkit-background-clip:text;color:transparent; }
+.theme-kabibo .hero-script { font-size:clamp(1.35rem,2vw,1.75rem);color:#ffa500;background:none;-webkit-background-clip:unset; }
+.theme-kabibo .hero-meta { color:#4a5f7f;font-weight:700; }
+.theme-kabibo .meta-separator { color:#ff8c00; }
+.theme-kabibo .hero-description { color:#e0e0e0;max-width:520px; }
+.theme-kabibo .hero-month-event { color:#ffa500; }
+.theme-kabibo .hero-cta { background:linear-gradient(110deg,#1e3a5f 0%,#2d4a6f 100%);border:1px solid rgba(255,255,255,.3);color:#fff;letter-spacing:.06em;font-weight:800;box-shadow:0 10px 22px rgba(30,58,95,.22); }
+.theme-kabibo .hero-cta:hover { background:linear-gradient(110deg,#2d4a6f,#ffa500);color:#0a1628;box-shadow:0 12px 24px rgba(45,79,111,.3); }
+.theme-kabibo .hero-main-image,.theme-kabibo .hero-side-card { border-color:rgba(45,79,111,.38); }
+.theme-kabibo .feature-icon-pink { background:rgba(74,95,127,.16);color:#2d4a6f; }
+.theme-kabibo .feature-icon-mint { background:rgba(255,140,0,.14);color:#ff8c00; }
+.theme-kabibo .feature-icon-gold { background:rgba(255,204,51,.24);color:#1e3a5f; }
+.theme-kabibo .feature-copy h3 { color:#fff; }
+.theme-kabibo .feature-copy p { color:rgba(224,224,224,.9); }
+.theme-kabibo .hero-features { border-top-color:rgba(45,79,111,.24); }
+.theme-kabibo .hero-month-strip { margin-inline:-2.1rem;background:linear-gradient(110deg,#1e3a5f 0%,#2d4a6f 55%,#ffa500 100%);border-top:1px solid rgba(255,165,0,.55); }
+.theme-kabibo .month-list { color:#fff; }
+.theme-kabibo .month-item:hover,.theme-kabibo .month-item:focus-visible { color:#ffcc33; }
+.theme-kabibo .month-nav-btn { border-color:rgba(255,204,51,.8);background:rgba(255,255,255,.05);color:#ffa500; }
+.theme-kabibo .month-nav-btn:hover,.theme-kabibo .month-nav-btn:focus-visible { background:#ffa500;color:#0a1628;transform:translateY(-1px); }
+
+/* Kadsag Festival — warm earth tones and terracotta */
+.festival-hero.theme-kadsag {
+    --festival-shell-bg: #fdf5e6;
+    --festival-shell-border: rgba(160, 82, 45, 0.5);
+    --festival-green-deep: #8b4513;
+    --festival-green-mid: #a0522d;
+    --festival-green-soft: #cd853f;
+    --festival-green-text: #654321;
+    --festival-gold: #d2691e;
+    --festival-gold-deep: #8b4513;
+    --festival-gold-soft: #deb887;
+    --festival-cream: #faf8f0;
+    --festival-muted: #8b7355;
+}
+.theme-kadsag .hero-shell { background: linear-gradient(135deg,#faf8f0 0%,#fdf5e6 55%,#f5e6d3 100%);border-color:rgba(160,82,45,.4);box-shadow:0 0 0 .75px rgba(160,82,45,.12),0 10px 24px rgba(139,69,19,.1); }
+.theme-kadsag .hero-shell::before,.theme-kadsag .hero-shell::after { background: radial-gradient(circle at center,rgba(205,133,63,.15) 0%,rgba(210,105,30,.1) 45%,transparent 72%); }
+.theme-kadsag .hero-badge { min-width:auto;padding:.55rem 1.15rem;border-radius:999px;background:linear-gradient(135deg,#8b4513,#a0522d);color:#fff;font-size:.95rem; }
+.theme-kadsag .hero-copy h1 { font-size:clamp(3.2rem,6vw,5.5rem);line-height:.95;letter-spacing:-.03em;background:linear-gradient(105deg,#8b4513 0%,#a0522d 48%,#d2691e 100%);background-clip:text;-webkit-background-clip:text;color:transparent; }
+.theme-kadsag .hero-script { font-size:clamp(1.35rem,2vw,1.75rem);color:#8b4513;background:none;-webkit-background-clip:unset; }
+.theme-kadsag .hero-meta { color:#a0522d;font-weight:700; }
+.theme-kadsag .meta-separator { color:#cd853f; }
+.theme-kadsag .hero-description { color:#8b7355;max-width:520px; }
+.theme-kadsag .hero-month-event { color:#8b4513; }
+.theme-kadsag .hero-cta { background:linear-gradient(110deg,#8b4513 0%,#a0522d 100%);border:1px solid rgba(255,255,255,.3);color:#fff;letter-spacing:.06em;font-weight:800;box-shadow:0 10px 22px rgba(139,69,19,.22); }
+.theme-kadsag .hero-cta:hover { background:linear-gradient(110deg,#a0522d,#d2691e);color:#fff;box-shadow:0 12px 24px rgba(160,82,45,.3); }
+.theme-kadsag .hero-main-image,.theme-kadsag .hero-side-card { border-color:rgba(160,82,45,.38); }
+.theme-kadsag .feature-icon-pink { background:rgba(205,133,63,.16);color:#a0522d; }
+.theme-kadsag .feature-icon-mint { background:rgba(210,105,30,.14);color:#8b4513; }
+.theme-kadsag .feature-icon-gold { background:rgba(222,184,135,.24);color:#654321; }
+.theme-kadsag .feature-copy h3 { color:#8b4513; }
+.theme-kadsag .feature-copy p { color:rgba(139,115,85,.9); }
+.theme-kadsag .hero-features { border-top-color:rgba(160,82,45,.24); }
+
+.theme-indayog .hero-shell { background: linear-gradient(135deg,#fff7fc 0%,#fffafd 52%,#f8f0ff 100%);border-color:rgba(213,26,131,.34);box-shadow:0 0 0 .75px rgba(213,26,131,.09),0 10px 24px rgba(77,22,141,.08); }
+.theme-indayog .hero-shell::before,.theme-indayog .hero-shell::after { background: radial-gradient(circle at center,rgba(231,45,145,.12) 0%,rgba(106,49,171,.09) 42%,transparent 72%); }
+.theme-indayog .hero-badge { min-width:auto;padding:.55rem 1.15rem;border-radius:999px;background:linear-gradient(105deg,#d51a83,#ef4c9e);color:#fff;font-size:.95rem; }
+.theme-indayog .hero-copy h1 { font-family:Georgia,'Times New Roman',serif;font-size:clamp(3.2rem,6vw,5.5rem);line-height:.95;letter-spacing:-.03em;text-transform:uppercase;background:linear-gradient(105deg,#321064 0%,#4d168d 62%,#7a31b5 100%);background-clip:text;-webkit-background-clip:text;color:transparent; }
+.theme-indayog .hero-script { position:relative;display:inline-block;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:600;font-size:clamp(1.35rem,2vw,1.75rem);background:linear-gradient(100deg,#d51a83 0%,#8626aa 55%,#4d168d 100%);background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent; }
+.theme-indayog .hero-script::after { position:absolute;right:-.08em;bottom:-.3em;left:.08em;height:.16em;border-radius:55% 40% 60% 35%;background:linear-gradient(90deg,#d51a83,#f06baa 48%,#6730a9 100%);clip-path:polygon(0 35%,16% 58%,32% 20%,52% 65%,72% 26%,100% 42%,98% 82%,75% 66%,52% 94%,31% 60%,12% 86%,2% 72%);content:"";pointer-events:none; }
+.theme-indayog .hero-meta { color:#4d168d;font-weight:700; }
+.theme-indayog .hero-meta [data-meta="1"] { color:#c41679; }
+.theme-indayog .hero-meta [data-meta="2"] { color:#55208e; }
+.theme-indayog .hero-meta [data-meta="3"] { color:#ad2584; }
+.theme-indayog .meta-separator { color:#e72d91; }
+.theme-indayog .hero-description { color:#47305f;max-width:520px; }
+.theme-indayog .hero-month-event { color:#b90e70; }
+.theme-indayog .hero-cta { background:linear-gradient(105deg,#c9167c 0%,#e52c91 55%,#bc1684 100%);border:1px solid rgba(255,255,255,.72);color:#fff;letter-spacing:.06em;font-weight:800;box-shadow:0 10px 22px rgba(185,14,112,.2); }
+.theme-indayog .hero-cta:hover { background:linear-gradient(110deg,#ae0c69,#6a239f);color:#fff; }
+.theme-indayog .hero-main-image,.theme-indayog .hero-side-card { border-color:rgba(213,26,131,.52); }
+.theme-indayog .feature-icon-pink { background:rgba(231,45,145,.15);color:#c41679; }
+.theme-indayog .feature-icon-mint { background:rgba(102,49,171,.13);color:#55208e; }
+.theme-indayog .feature-icon-gold { background:rgba(237,103,180,.15);color:#a51c75; }
+.theme-indayog .feature-copy h3 { color:#4d168d; }
+.theme-indayog .feature-copy p { color:rgba(78,52,112,.92); }
+.theme-indayog .hero-features { border-top-color:rgba(213,26,131,.2); }
+.theme-indayog .hero-month-strip { position:relative;margin-inline:-2.1rem;background:linear-gradient(105deg,#321064 0%,#4d168d 55%,#60209b 100%);border-top:1px solid rgba(239,76,158,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.12); }
+.theme-indayog .hero-month-strip::before { position:absolute;top:0;right:0;left:0;height:5px;background:linear-gradient(90deg,#d51a83 0%,#f06baa 35%,#f8c4e0 50%,#aa42be 72%,#4d168d 100%);content:"";pointer-events:none; }
+.theme-indayog .hero-month-strip::after { position:absolute;z-index:0;right:-1.5rem;bottom:-.4rem;left:-1.5rem;height:2.3rem;border-radius:0 0 34px 34px;background:linear-gradient(90deg,#d51a83 0%,#e72d91 20%,#6530a5 50%,#e72d91 80%,#d51a83 100%),url("../images/indayog-floral-corner.svg") left bottom / 10rem auto no-repeat,url("../images/indayog-floral-corner.svg") right bottom / 10rem auto no-repeat;clip-path:polygon(0 25%,8% 52%,16% 78%,28% 100%,50% 92%,72% 100%,84% 78%,92% 52%,100% 25%,100% 100%,0 100%);content:"";pointer-events:none; }
+.theme-indayog .month-list,.theme-indayog .month-nav-btn { position:relative;z-index:1; }
+.theme-indayog .month-list { flex:1;color:#fff; }
+.theme-indayog .month-item:hover,.theme-indayog .month-item:focus-visible { color:#ffb5d8; }
+.theme-indayog .month-nav-btn { border-color:rgba(255,181,216,.86);background:rgba(255,255,255,.05);color:#ffb5d8; }
+.theme-indayog .month-nav-btn:hover,.theme-indayog .month-nav-btn:focus-visible { background:#ed4c9d;color:#fff;transform:translateY(-1px); }
+body:has(.festival-hero.theme-indayog) .navbar { background-color:#fff6fc;box-shadow:0 2px 12px rgba(77,22,141,.08); }
+body:has(.festival-hero.theme-indayog) .navbar .nav-link { color:#4d168d; }
+body:has(.festival-hero.theme-indayog) .navbar .nav-link:hover { color:#d51a83; }
+body:has(.festival-hero.theme-indayog) .hero-shell { overflow:visible;border-radius:42px 42px 34px 34px; }
+body:has(.festival-hero.theme-indayog) .hero-inner,body:has(.festival-hero.theme-indayog) .hero-features { position:relative;z-index:1; }
+body:has(.festival-hero.theme-indayog) .hero-month-strip { position:relative;z-index:2;overflow:visible;border-radius:0 0 34px 34px; }
+@media (max-width:768px) {
+    .theme-indayog .hero-shell::before { bottom:-45px;left:-28px;width:230px;height:160px;background-size:230px 160px; }
+    .theme-indayog .hero-shell::after,.theme-indayog .hero-decor-leaves { display:none; }
+    .theme-indayog .hero-month-accent { right:.55rem;bottom:4.5rem;width:7rem;height:4.5rem;font-size:.42rem; }
+    body:has(.festival-hero.theme-indayog) .hero-shell { overflow:hidden; }
+}
+@media (max-width:991px) {
+    body:has(.festival-hero.theme-indayog) .nav-menu { background:rgba(255,246,252,.98)!important; }
+    body:has(.festival-hero.theme-indayog) .nav-menu .nav-link { color:#4d168d!important; }
+    body:has(.festival-hero.theme-indayog) .nav-menu .nav-link:hover,body:has(.festival-hero.theme-indayog) .nav-menu .nav-link:active { background:#fbe5f2!important;color:#b90e70!important; }
+    body:has(.festival-hero.theme-indayog) .hamburger span { background:#4d168d!important; }
+}
+
+/* Kabibo Festival & Fireworks — night life theme */
+.festival-hero.theme-kabibo {
+    --festival-shell-bg: #0a1628;
+    --festival-shell-border: rgba(255, 165, 0, 0.5);
+    --festival-green-deep: #1e3a5f;
+    --festival-green-mid: #2d4a6f;
+    --festival-green-soft: #4a5f7f;
+    --festival-green-text: #ffffff;
+}
+
+.theme-kabibo .hero-shell { background: linear-gradient(135deg, #0a1628 0%, #1a2f4a 55%, #2d4a6f 100%); border-color: rgba(255,165,0,.4); box-shadow: 0 0 0 .75px rgba(255,165,0,.12), 0 10px 24px rgba(30,58,95,.1); }
+.theme-kabibo .hero-shell::before,.theme-kabibo .hero-shell::after { background: radial-gradient(circle at center,rgba(255,165,0,.15) 0%,rgba(255,204,51,.1) 45%,transparent 72%); }
+.theme-kabibo .hero-badge { min-width:auto;padding:.55rem 1.15rem;border-radius:999px;background:linear-gradient(135deg,#1e3a5f,#2d4a6f);color:#fff;font-size:.95rem; }
+.theme-kabibo .hero-copy h1 { font-size:clamp(3.2rem,6vw,5.5rem);line-height:.95;letter-spacing:-.03em;background:linear-gradient(105deg,#1e3a5f 0%,#2d4a6f 48%,#ffa500 100%);background-clip:text;-webkit-background-clip:text;color:transparent; }
+.theme-kabibo .hero-script { font-size:clamp(1.35rem,2vw,1.75rem);color:#ffa500;background:none;-webkit-background-clip:unset; }
+.theme-kabibo .hero-meta { color:#4a5f7f;font-weight:700; }
+.theme-kabibo .meta-separator { color:#ff8c00; }
+.theme-kabibo .hero-description { color:#e0e0e0;max-width:520px; }
+.theme-kabibo .hero-month-event { color:#ffa500; }
+.theme-kabibo .hero-cta { background:linear-gradient(110deg,#1e3a5f 0%,#2d4a6f 100%);border:1px solid rgba(255,255,255,.3);color:#fff;letter-spacing:.06em;font-weight:800;box-shadow:0 10px 22px rgba(30,58,95,.22); }
+.theme-kabibo .hero-cta:hover { background:linear-gradient(110deg,#2d4a6f,#ffa500);color:#0a1628;box-shadow:0 12px 24px rgba(45,79,111,.3); }
+.theme-kabibo .hero-main-image,.theme-kabibo .hero-side-card { border-color:rgba(45,79,111,.38); }
+.theme-kabibo .feature-icon-pink { background:rgba(74,95,127,.16);color:#2d4a6f; }
+.theme-kabibo .feature-icon-mint { background:rgba(255,140,0,.14);color:#ff8c00; }
+.theme-kabibo .feature-icon-gold { background:rgba(255,204,51,.24);color:#1e3a5f; }
+.theme-kabibo .feature-copy h3 { color:#fff; }
+.theme-kabibo .feature-copy p { color:rgba(224,224,224,.9); }
+.theme-kabibo .hero-features { border-top-color:rgba(45,79,111,.24); }
+.theme-kabibo .hero-month-strip { margin-inline:-2.1rem;background:linear-gradient(110deg,#1e3a5f 0%,#2d4a6f 55%,#ffa500 100%);border-top:1px solid rgba(255,165,0,.55); }
+.theme-kabibo .month-list { color:#fff; }
+.theme-kabibo .month-item:hover,.theme-kabibo .month-item:focus-visible { color:#ffcc33; }
+.theme-kabibo .month-nav-btn { border-color:rgba(255,204,51,.8);background:rgba(255,255,255,.05);color:#ffa500; }
+.theme-kabibo .month-nav-btn:hover,.theme-kabibo .month-nav-btn:focus-visible { background:#ffa500;color:#0a1628;transform:translateY(-1px); }
+
+/* Kadsag Festival — warm earth tones and terracotta */
+.festival-hero.theme-kadsag {
+    --festival-shell-bg: #fdf5e6;
+    --festival-shell-border: rgba(160, 82, 45, 0.5);
+    --festival-green-deep: #8b4513;
+    --festival-green-mid: #a0522d;
+    --festival-green-soft: #cd853f;
+    --festival-green-text: #654321;
+    --festival-gold: #d2691e;
+    --festival-gold-deep: #8b4513;
+    --festival-gold-soft: #deb887;
+    --festival-cream: #faf8f0;
+    --festival-muted: #8b7355;
+}
+.theme-kadsag .hero-shell { background: linear-gradient(135deg,#faf8f0 0%,#fdf5e6 55%,#f5e6d3 100%);border-color:rgba(160,82,45,.4);box-shadow:0 0 0 .75px rgba(160,82,45,.12),0 10px 24px rgba(139,69,19,.1); }
+.theme-kadsag .hero-shell::before,.theme-kadsag .hero-shell::after { background: radial-gradient(circle at center,rgba(205,133,63,.15) 0%,rgba(210,105,30,.1) 45%,transparent 72%); }
+.theme-kadsag .hero-badge { min-width:auto;padding:.55rem 1.15rem;border-radius:999px;background:linear-gradient(135deg,#8b4513,#a0522d);color:#fff;font-size:.95rem; }
+.theme-kadsag .hero-copy h1 { font-size:clamp(3.2rem,6vw,5.5rem);line-height:.95;letter-spacing:-.03em;background:linear-gradient(105deg,#8b4513 0%,#a0522d 48%,#d2691e 100%);background-clip:text;-webkit-background-clip:text;color:transparent; }
+.theme-kadsag .hero-script { font-size:clamp(1.35rem,2vw,1.75rem);color:#8b4513;background:none;-webkit-background-clip:unset; }
+.theme-kadsag .hero-meta { color:#a0522d;font-weight:700; }
+.theme-kadsag .meta-separator { color:#cd853f; }
+.theme-kadsag .hero-description { color:#8b7355;max-width:520px; }
+.theme-kadsag .hero-month-event { color:#8b4513; }
+.theme-kadsag .hero-cta { background:linear-gradient(110deg,#8b4513 0%,#a0522d 100%);border:1px solid rgba(255,255,255,.3);color:#fff;letter-spacing:.06em;font-weight:800;box-shadow:0 10px 22px rgba(139,69,19,.22); }
+.theme-kadsag .hero-cta:hover { background:linear-gradient(110deg,#a0522d,#d2691e);color:#fff;box-shadow:0 12px 24px rgba(160,82,45,.3); }
+.theme-kadsag .hero-main-image,.theme-kadsag .hero-side-card { border-color:rgba(160,82,45,.38); }
+.theme-kadsag .feature-icon-pink { background:rgba(205,133,63,.16);color:#a0522d; }
+.theme-kadsag .feature-icon-mint { background:rgba(210,105,30,.14);color:#8b4513; }
+.theme-kadsag .feature-icon-gold { background:rgba(222,184,135,.24);color:#654321; }
+.theme-kadsag .feature-copy h3 { color:#8b4513; }
+.theme-kadsag .feature-copy p { color:rgba(139,115,85,.9); }
+.theme-kadsag .hero-features { border-top-color:rgba(160,82,45,.24); }
+
+.theme-indayog .hero-shell { background: linear-gradient(135deg,#fff7fc 0%,#fffafd 52%,#f8f0ff 100%);border-color:rgba(213,26,131,.34);box-shadow:0 0 0 .75px rgba(213,26,131,.09),0 10px 24px rgba(77,22,141,.08); }
+.theme-indayog .hero-shell::before,.theme-indayog .hero-shell::after { background: radial-gradient(circle at center,rgba(231,45,145,.12) 0%,rgba(106,49,171,.09) 42%,transparent 72%); }
+.theme-indayog .hero-badge { min-width:auto;padding:.55rem 1.15rem;border-radius:999px;background:linear-gradient(105deg,#d51a83,#ef4c9e);color:#fff;font-size:.95rem; }
+.theme-indayog .hero-copy h1 { font-family:Georgia,'Times New Roman',serif;font-size:clamp(3.2rem,6vw,5.5rem);line-height:.95;letter-spacing:-.03em;text-transform:uppercase;background:linear-gradient(105deg,#321064 0%,#4d168d 62%,#7a31b5 100%);background-clip:text;-webkit-background-clip:text;color:transparent; }
+.theme-indayog .hero-script { position:relative;display:inline-block;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:600;font-size:clamp(1.35rem,2vw,1.75rem);background:linear-gradient(100deg,#d51a83 0%,#8626aa 55%,#4d168d 100%);background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent; }
+.theme-indayog .hero-script::after { position:absolute;right:-.08em;bottom:-.3em;left:.08em;height:.16em;border-radius:55% 40% 60% 35%;background:linear-gradient(90deg,#d51a83,#f06baa 48%,#6730a9 100%);clip-path:polygon(0 35%,16% 58%,32% 20%,52% 65%,72% 26%,100% 42%,98% 82%,75% 66%,52% 94%,31% 60%,12% 86%,2% 72%);content:"";pointer-events:none; }
+.theme-indayog .hero-meta { color:#4d168d;font-weight:700; }
+.theme-indayog .hero-meta [data-meta="1"] { color:#c41679; }
+.theme-indayog .hero-meta [data-meta="2"] { color:#55208e; }
+.theme-indayog .hero-meta [data-meta="3"] { color:#ad2584; }
+.theme-indayog .meta-separator { color:#e72d91; }
+.theme-indayog .hero-description { color:#47305f;max-width:520px; }
+.theme-indayog .hero-month-event { color:#b90e70; }
+.theme-indayog .hero-cta { background:linear-gradient(105deg,#c9167c 0%,#e52c91 55%,#bc1684 100%);border:1px solid rgba(255,255,255,.72);color:#fff;letter-spacing:.06em;font-weight:800;box-shadow:0 10px 22px rgba(185,14,112,.2); }
+.theme-indayog .hero-cta:hover { background:linear-gradient(110deg,#ae0c69,#6a239f);color:#fff; }
+.theme-indayog .hero-main-image,.theme-indayog .hero-side-card { border-color:rgba(213,26,131,.52); }
+.theme-indayog .feature-icon-pink { background:rgba(231,45,145,.15);color:#c41679; }
+.theme-indayog .feature-icon-mint { background:rgba(102,49,171,.13);color:#55208e; }
+.theme-indayog .feature-icon-gold { background:rgba(237,103,180,.15);color:#a51c75; }
+.theme-indayog .feature-copy h3 { color:#4d168d; }
+.theme-indayog .feature-copy p { color:rgba(78,52,112,.92); }
+.theme-indayog .hero-features { border-top-color:rgba(213,26,131,.2); }
+.theme-indayog .hero-month-strip { position:relative;margin-inline:-2.1rem;background:linear-gradient(105deg,#321064 0%,#4d168d 55%,#60209b 100%);border-top:1px solid rgba(239,76,158,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.12); }
+.theme-indayog .hero-month-strip::before { position:absolute;top:0;right:0;left:0;height:5px;background:linear-gradient(90deg,#d51a83 0%,#f06baa 35%,#f8c4e0 50%,#aa42be 72%,#4d168d 100%);content:"";pointer-events:none; }
+.theme-indayog .hero-month-strip::after { position:absolute;z-index:0;right:-1.5rem;bottom:-.4rem;left:-1.5rem;height:2.3rem;border-radius:0 0 34px 34px;background:linear-gradient(90deg,#d51a83 0%,#e72d91 20%,#6530a5 50%,#e72d91 80%,#d51a83 100%),url("../images/indayog-floral-corner.svg") left bottom / 10rem auto no-repeat,url("../images/indayog-floral-corner.svg") right bottom / 10rem auto no-repeat;clip-path:polygon(0 25%,8% 52%,16% 78%,28% 100%,50% 92%,72% 100%,84% 78%,92% 52%,100% 25%,100% 100%,0 100%);content:"";pointer-events:none; }
+.theme-indayog .month-list,.theme-indayog .month-nav-btn { position:relative;z-index:1; }
+.theme-indayog .month-list { flex:1;color:#fff; }
+.theme-indayog .month-item:hover,.theme-indayog .month-item:focus-visible { color:#ffb5d8; }
+.theme-indayog .month-nav-btn { border-color:rgba(255,181,216,.86);background:rgba(255,255,255,.05);color:#ffb5d8; }
+.theme-indayog .month-nav-btn:hover,.theme-indayog .month-nav-btn:focus-visible { background:#ed4c9d;color:#fff;transform:translateY(-1px); }
+body:has(.festival-hero.theme-indayog) .navbar { background-color:#fff6fc;box-shadow:0 2px 12px rgba(77,22,141,.08); }
+body:has(.festival-hero.theme-indayog) .navbar .nav-link { color:#4d168d; }
+body:has(.festival-hero.theme-indayog) .navbar .nav-link:hover { color:#d51a83; }
+body:has(.festival-hero.theme-indayog) .hero-shell { overflow:visible;border-radius:42px 42px 34px 34px; }
+body:has(.festival-hero.theme-indayog) .hero-inner,body:has(.festival-hero.theme-indayog) .hero-features { position:relative;z-index:1; }
+body:has(.festival-hero.theme-indayog) .hero-month-strip { position:relative;z-index:2;overflow:visible;border-radius:0 0 34px 34px; }
+@media (max-width:768px) {
+    .theme-indayog .hero-shell::before { bottom:-45px;left:-28px;width:230px;height:160px;background-size:230px 160px; }
+    .theme-indayog .hero-shell::after,.theme-indayog .hero-decor-leaves { display:none; }
+    .theme-indayog .hero-month-accent { right:.55rem;bottom:4.5rem;width:7rem;height:4.5rem;font-size:.42rem; }
+    body:has(.festival-hero.theme-indayog) .hero-shell { overflow:hidden; }
+}
+@media (max-width:991px) {
+    body:has(.festival-hero.theme-indayog) .nav-menu { background:rgba(255,246,252,.98)!important; }
+    body:has(.festival-hero.theme-indayog) .nav-menu .nav-link { color:#4d168d!important; }
+    body:has(.festival-hero.theme-indayog) .nav-menu .nav-link:hover,body:has(.festival-hero.theme-indayog) .nav-menu .nav-link:active { background:#fbe5f2!important;color:#b90e70!important; }
+    body:has(.festival-hero.theme-indayog) .hamburger span { background:#4d168d!important; }
+}
+
+/* Kabibo Festival & Fireworks — night life theme */
+.festival-hero.theme-kabibo {
+    --festival-shell-bg: #0a1628;
+    --festival-shell-border: rgba(255, 165, 0, 0.5);
+    --festival-green-deep: #1e3a5f;
+    --festival-green-mid: #2d4a6f;
+    --festival-green-soft: #4a5f7f;
+    --festival-green-text: #ffffff;
+}
+
+.theme-kabibo .hero-shell { background: linear-gradient(135deg, #0a1628 0%, #1a2f4a 55%, #2d4a6f 100%); border-color: rgba(255,165,0,.4); box-shadow: 0 0 0 .75px rgba(255,165,0,.12), 0 10px 24px rgba(30,58,95,.1); }
+.theme-kabibo .hero-shell::before,.theme-kabibo .hero-shell::after { background: radial-gradient(circle at center,rgba(255,165,0,.15) 0%,rgba(255,204,51,.1) 45%,transparent 72%); }
+.theme-kabibo .hero-badge { min-width:auto;padding:.55rem 1.15rem;border-radius:999px;background:linear-gradient(135deg,#1e3a5f,#2d4a6f);color:#fff;font-size:.95rem; }
+.theme-kabibo .hero-copy h1 { font-size:clamp(3.2rem,6vw,5.5rem);line-height:.95;letter-spacing:-.03em;background:linear-gradient(105deg,#1e3a5f 0%,#2d4a6f 48%,#ffa500 100%);background-clip:text;-webkit-background-clip:text;color:transparent; }
+.theme-kabibo .hero-script { font-size:clamp(1.35rem,2vw,1.75rem);color:#ffa500;background:none;-webkit-background-clip:unset; }
+.theme-kabibo .hero-meta { color:#4a5f7f;font-weight:700; }
+.theme-kabibo .meta-separator { color:#ff8c00; }
+.theme-kabibo .hero-description { color:#e0e0e0;max-width:520px; }
+.theme-kabibo .hero-month-event { color:#ffa500; }
+.theme-kabibo .hero-cta { background:linear-gradient(110deg,#1e3a5f 0%,#2d4a6f 100%);border:1px solid rgba(255,255,255,.3);color:#fff;letter-spacing:.06em;font-weight:800;box-shadow:0 10px 22px rgba(30,58,95,.22); }
+.theme-kabibo .hero-cta:hover { background:linear-gradient(110deg,#2d4a6f,#ffa500);color:#0a1628;box-shadow:0 12px 24px rgba(45,79,111,.3); }
+.theme-kabibo .hero-main-image,.theme-kabibo .hero-side-card { border-color:rgba(45,79,111,.38); }
+.theme-kabibo .feature-icon-pink { background:rgba(74,95,127,.16);color:#2d4a6f; }
+.theme-kabibo .feature-icon-mint { background:rgba(255,140,0,.14);color:#ff8c00; }
+.theme-kabibo .feature-icon-gold { background:rgba(255,204,51,.24);color:#1e3a5f; }
+.theme-kabibo .feature-copy h3 { color:#fff; }
+.theme-kabibo .feature-copy p { color:rgba(224,224,224,.9); }
+.theme-kabibo .hero-features { border-top-color:rgba(45,79,111,.24); }
+.theme-kabibo .hero-month-strip { margin-inline:-2.1rem;background:linear-gradient(110deg,#1e3a5f 0%,#2d4a6f 55%,#ffa500 100%);border-top:1px solid rgba(255,165,0,.55); }
+.theme-kabibo .month-list { color:#fff; }
+.theme-kabibo .month-item:hover,.theme-kabibo .month-item:focus-visible { color:#ffcc33; }
+.theme-kabibo .month-nav-btn { border-color:rgba(255,204,51,.8);background:rgba(255,255,255,.05);color:#ffa500; }
+.theme-kabibo .month-nav-btn:hover,.theme-kabibo .month-nav-btn:focus-visible { background:#ffa500;color:#0a1628;transform:translateY(-1px); }
+
+/* Kadsag Festival — warm earth tones and terracotta */
+.festival-hero.theme-kadsag {
+    --festival-shell-bg: #fdf5e6;
+    --festival-shell-border: rgba(160, 82, 45, 0.5);
+    --festival-green-deep: #8b4513;
+    --festival-green-mid: #a0522d;
+    --festival-green-soft: #cd853f;
+    --festival-green-text: #654321;
+    --festival-gold: #d2691e;
+    --festival-gold-deep: #8b4513;
+    --festival-gold-soft: #deb887;
+    --festival-cream: #faf8f0;
+    --festival-muted: #8b7355;
+}
+.theme-kadsag .hero-shell { background: linear-gradient(135deg,#faf8f0 0%,#fdf5e6 55%,#f5e6d3 100%);border-color:rgba(160,82,45,.4);box-shadow:0 0 0 .75px rgba(160,82,45,.12),0 10px 24px rgba(139,69,19,.1); }
+.theme-kadsag .hero-shell::before,.theme-kadsag .hero-shell::after { background: radial-gradient(circle at center,rgba(205,133,63,.15) 0%,rgba(210,105,30,.1) 45%,transparent 72%); }
+.theme-kadsag .hero-badge { min-width:auto;padding:.55rem 1.15rem;border-radius:999px;background:linear-gradient(135deg,#8b4513,#a0522d);color:#fff;font-size:.95rem; }
+.theme-kadsag .hero-copy h1 { font-size:clamp(3.2rem,6vw,5.5rem);line-height:.95;letter-spacing:-.03em;background:linear-gradient(105deg,#8b4513 0%,#a0522d 48%,#d2691e 100%);background-clip:text;-webkit-background-clip:text;color:transparent; }
+.theme-kadsag .hero-script { font-size:clamp(1.35rem,2vw,1.75rem);color:#8b4513;background:none;-webkit-background-clip:unset; }
+.theme-kadsag .hero-meta { color:#a0522d;font-weight:700; }
+.theme-kadsag .meta-separator { color:#cd853f; }
+.theme-kadsag .hero-description { color:#8b7355;max-width:520px; }
+.theme-kadsag .hero-month-event { color:#8b4513; }
+.theme-kadsag .hero-cta { background:linear-gradient(110deg,#8b4513 0%,#a0522d 100%);border:1px solid rgba(255,255,255,.3);color:#fff;letter-spacing:.06em;font-weight:800;box-shadow:0 10px 22px rgba(139,69,19,.22); }
+.theme-kadsag .hero-cta:hover { background:linear-gradient(110deg,#a0522d,#d2691e);color:#fff;box-shadow:0 12px 24px rgba(160,82,45,.3); }
+.theme-kadsag .hero-main-image,.theme-kadsag .hero-side-card { border-color:rgba(160,82,45,.38); }
+.theme-kadsag .feature-icon-pink { background:rgba(205,133,63,.16);color:#a0522d; }
+.theme-kadsag .feature-icon-mint { background:rgba(210,105,30,.14);color:#8b4513; }
+.theme-kadsag .feature-icon-gold { background:rgba(222,184,135,.24);color:#654321; }
+.theme-kadsag .feature-copy h3 { color:#8b4513; }
+.theme-kadsag .feature-copy p { color:rgba(139,115,85,.9); }
+.theme-kadsag .hero-features { border-top-color:rgba(160,82,45,.24); }
+
+.theme-indayog .hero-shell { background: linear-gradient(135deg,#fff7fc 0%,#fffafd 52%,#f8f0ff 100%);border-color:rgba(213,26,131,.34);box-shadow:0 0 0 .75px rgba(213,26,131,.09),0 10px 24px rgba(77,22,141,.08); }
+.theme-indayog .hero-shell::before,.theme-indayog .hero-shell::after { background: radial-gradient(circle at center,rgba(231,45,145,.12) 0%,rgba(106,49,171,.09) 42%,transparent 72%); }
+.theme-indayog .hero-badge { min-width:auto;padding:.55rem 1.15rem;border-radius:999px;background:linear-gradient(105deg,#d51a83,#ef4c9e);color:#fff;font-size:.95rem; }
+.theme-indayog .hero-copy h1 { font-family:Georgia,'Times New Roman',serif;font-size:clamp(3.2rem,6vw,5.5rem);line-height:.95;letter-spacing:-.03em;text-transform:uppercase;background:linear-gradient(105deg,#321064 0%,#4d168d 62%,#7a31b5 100%);background-clip:text;-webkit-background-clip:text;color:transparent; }
+.theme-indayog .hero-script { position:relative;display:inline-block;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:600;font-size:clamp(1.35rem,2vw,1.75rem);background:linear-gradient(100deg,#d51a83 0%,#8626aa 55%,#4d168d 100%);background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent; }
+.theme-indayog .hero-script::after { position:absolute;right:-.08em;bottom:-.3em;left:.08em;height:.16em;border-radius:55% 40% 60% 35%;background:linear-gradient(90deg,#d51a83,#f06baa 48%,#6730a9 100%);clip-path:polygon(0 35%,16% 58%,32% 20%,52% 65%,72% 26%,100% 42%,98% 82%,75% 66%,52% 94%,31% 60%,12% 86%,2% 72%);content:

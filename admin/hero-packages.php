@@ -41,7 +41,6 @@ $package = array_merge([
     'meta_2' => '',
     'meta_3' => '',
     'cta' => '',
-    'theme' => 'theme-chinese-new-year',
     'image_1' => '',
     'image_2' => '',
     'image_3' => '',
@@ -64,9 +63,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         'meta_2' => trim((string) ($_POST['meta_2'] ?? '')),
         'meta_3' => trim((string) ($_POST['meta_3'] ?? '')),
         'cta' => trim((string) ($_POST['cta'] ?? '')),
-        'theme' => in_array($_POST['theme'] ?? '', ['theme-chinese-new-year', 'theme-musikahan-blue', 'theme-soft', 'theme-araw-green'], true)
-            ? $_POST['theme']
-            : 'theme-chinese-new-year',
     ];
 
     foreach (['title', 'script', 'description', 'meta_1', 'meta_2', 'meta_3', 'cta'] as $field) {
@@ -149,6 +145,7 @@ $monthName = date('F', mktime(0, 0, 0, $packageMonth, 1, 2026));
                             <div>
                                 <span class="hero-package-eyebrow">Monthly hero</span>
                                 <h2>Package details</h2>
+                                <p class="hero-package-design-note">This month’s visual design is preset. Update its content, images, and website visibility; these edits won’t change its colors or style.</p>
                             </div>
                             <label class="package-active-control">
                                 <input type="checkbox" name="active" value="1" <?php echo !empty($package['active']) ? 'checked' : ''; ?>>
@@ -162,7 +159,7 @@ $monthName = date('F', mktime(0, 0, 0, $packageMonth, 1, 2026));
                                 <input id="title" name="title" class="form-control" value="<?php echo htmlspecialchars($package['title']); ?>" required>
                             </div>
                             <div class="form-group">
-                                <label for="script">Hero script</label>
+                                <label for="script">Short tagline</label>
                                 <input id="script" name="script" class="form-control" value="<?php echo htmlspecialchars($package['script']); ?>" required>
                             </div>
                             <div class="form-group">
@@ -174,25 +171,16 @@ $monthName = date('F', mktime(0, 0, 0, $packageMonth, 1, 2026));
                                 <input id="cta" name="cta" class="form-control" value="<?php echo htmlspecialchars($package['cta']); ?>" required>
                             </div>
                             <div class="form-group">
-                                <label for="meta_1">Label 1</label>
+                                <label for="meta_1">Highlight 1</label>
                                 <input id="meta_1" name="meta_1" class="form-control" value="<?php echo htmlspecialchars($package['meta_1']); ?>" required>
                             </div>
                             <div class="form-group">
-                                <label for="meta_2">Label 2</label>
+                                <label for="meta_2">Highlight 2</label>
                                 <input id="meta_2" name="meta_2" class="form-control" value="<?php echo htmlspecialchars($package['meta_2']); ?>" required>
                             </div>
                             <div class="form-group">
-                                <label for="meta_3">Label 3</label>
+                                <label for="meta_3">Highlight 3</label>
                                 <input id="meta_3" name="meta_3" class="form-control" value="<?php echo htmlspecialchars($package['meta_3']); ?>" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="theme">Hero style</label>
-                                <select id="theme" name="theme" class="form-control">
-                                    <option value="theme-chinese-new-year" <?php echo $package['theme'] === 'theme-chinese-new-year' ? 'selected' : ''; ?>>Chinese New Year</option>
-                                    <option value="theme-musikahan-blue" <?php echo $package['theme'] === 'theme-musikahan-blue' ? 'selected' : ''; ?>>Musikahan lavender and blue</option>
-                                    <option value="theme-soft" <?php echo $package['theme'] === 'theme-soft' ? 'selected' : ''; ?>>Spring soft green</option>
-                                    <option value="theme-araw-green" <?php echo $package['theme'] === 'theme-araw-green' ? 'selected' : ''; ?>>Araw ng Tagum green and gold</option>
-                                </select>
                             </div>
                         </div>
                     </section>

@@ -805,6 +805,8 @@ html {
     font-size: 1.3rem;
 }
 
+
+
 @keyframes float {
     0%, 100% {
         transform: translateY(0) rotate(0deg);
@@ -825,14 +827,16 @@ html {
 
 @media (max-width: 1100px) {
     .theme-musikahan .music-note,
-    .theme-musikahan-blue .music-note {
+    .theme-musikahan-blue .music-note,
+    .theme-araw-green .leaf {
         display: none;
     }
 }
 
 .hero-decor-cny,
 .hero-decor-music,
-.hero-decor-music-staff {
+.hero-decor-music-staff,
+.hero-decor-leaves {
     display: none;
     pointer-events: none;
 }
@@ -851,6 +855,15 @@ html {
     inset: 0;
     z-index: 1;
 }
+
+.festival-hero.theme-araw-green .hero-decor-leaves {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+
 
 /* February Musikahan — lavender and blue palette */
 .festival-hero.theme-musikahan-blue {
@@ -890,9 +903,9 @@ html {
 .theme-musikahan-blue .hero-copy h1 {
     font-size: clamp(3.2rem, 6vw, 5.5rem);
     line-height: 0.95;
-    letter-spacing: -0.03em;
-    background: linear-gradient(105deg, #332b76 0%, #5f47c7 48%, #3f73b8 100%);
-    background-clip: text;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(2.1rem, 3.65vw, 3.3rem);
+    letter-spacing: -0.045em;
     -webkit-background-clip: text;
     color: transparent;
 }
@@ -1081,8 +1094,8 @@ html {
 
 .theme-araw-green .hero-copy h1 {
     font-size: clamp(3.2rem, 6vw, 5.5rem);
-    line-height: 0.95;
-    letter-spacing: -0.03em;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
     background: linear-gradient(105deg, #1c6b2e 0%, #2e8b3d 48%, #e07f1f 100%);
     background-clip: text;
     -webkit-background-clip: text;
@@ -1165,6 +1178,2520 @@ html {
     border-top-color: rgba(46, 139, 61, 0.24);
 }
 
+/* Leaf decoration for Araw ng Tagum */
+.theme-araw-green .leaf {
+    position: absolute;
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.theme-araw-green .leaf::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 0 70% 0 70%;
+    transform: rotate(-45deg);
+}
+
+.theme-araw-green .leaf-1 {
+    top: 5%;
+    left: 2%;
+    width: 120px;
+    height: 120px;
+    background: linear-gradient(135deg, #e07f1f 0%, #f2b33d 100%);
+    --leaf-rotation: -30deg;
+    transform: rotate(-30deg);
+    animation: leaf-float 6s ease-in-out infinite;
+}
+
+.theme-araw-green .leaf-2 {
+    top: 8%;
+    left: 8%;
+    width: 90px;
+    height: 90px;
+    background: linear-gradient(135deg, #8B4513 0%, #D2691E 100%);
+    --leaf-rotation: 15deg;
+    transform: rotate(15deg);
+    animation: leaf-float 7s ease-in-out infinite;
+    animation-delay: 1s;
+}
+
+.theme-araw-green .leaf-3 {
+    top: 2%;
+    left: 12%;
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, #9370DB 0%, #BA55D3 100%);
+    --leaf-rotation: -15deg;
+    transform: rotate(-15deg);
+    animation: leaf-float 5s ease-in-out infinite;
+    animation-delay: 2s;
+}
+
+.theme-araw-green .leaf-4 {
+    top: 12%;
+    left: 3%;
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #2e8b3d 0%, #57a95f 100%);
+    --leaf-rotation: 25deg;
+    transform: rotate(25deg);
+    animation: leaf-float 6.5s ease-in-out infinite;
+    animation-delay: 0.5s;
+}
+
+.theme-araw-green .leaf-5 {
+    top: 15%;
+    left: 10%;
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #f7d488 0%, #f2b33d 100%);
+    --leaf-rotation: -10deg;
+    transform: rotate(-10deg);
+    animation: leaf-float 5.5s ease-in-out infinite;
+    animation-delay: 1.5s;
+}
+
+@keyframes leaf-float {
+    0%, 100% {
+        transform: translateY(0) rotate(var(--leaf-rotation));
+    }
+    50% {
+        transform: translateY(-20px) rotate(calc(var(--leaf-rotation) + 10deg));
+    }
+}
+
+/* Earth Fest leaves scattered - ONLY for Earth Fest, doesn't affect March */
+.theme-earth-fest .hero-decor-leaves {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 100;
+}
+
+.theme-earth-fest .hero-decor-leaves .leaf {
+    position: absolute;
+    border-radius: 50% 0 50% 0;
+    opacity: 0.9;
+}
+
+.theme-earth-fest .leaf-1 {
+    top: 5%;
+    left: 8%;
+    width: 30px;
+    height: 30px;
+    background: linear-gradient(135deg, #4a7c23 0%, #6b8e23 100%);
+    animation: leaf-bounce 2.5s ease-in-out infinite;
+    animation-delay: 0s;
+}
+
+.theme-earth-fest .leaf-2 {
+    top: 15%;
+    left: 25%;
+    width: 25px;
+    height: 25px;
+    background: linear-gradient(135deg, #2d5016 0%, #4a7c23 100%);
+    animation: leaf-bounce 2.3s ease-in-out infinite;
+    animation-delay: 0.3s;
+}
+
+.theme-earth-fest .leaf-3 {
+    top: 8%;
+    left: 45%;
+    width: 35px;
+    height: 35px;
+    background: linear-gradient(135deg, #8b6914 0%, #c9a227 100%);
+    animation: leaf-bounce 2.7s ease-in-out infinite;
+    animation-delay: 0.6s;
+}
+
+.theme-earth-fest .leaf-4 {
+    top: 20%;
+    left: 60%;
+    width: 28px;
+    height: 28px;
+    background: linear-gradient(135deg, #6b8e23 0%, #8b6914 100%);
+    animation: leaf-bounce 2.4s ease-in-out infinite;
+    animation-delay: 0.9s;
+}
+
+.theme-earth-fest .leaf-5 {
+    top: 12%;
+    left: 75%;
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, #4a7c23 0%, #2d5016 100%);
+    animation: leaf-bounce 2.6s ease-in-out infinite;
+    animation-delay: 1.2s;
+}
+
+.theme-earth-fest .leaf-6 {
+    top: 18%;
+    left: 88%;
+    width: 26px;
+    height: 26px;
+    background: linear-gradient(135deg, #c9a227 0%, #8b6914 100%);
+    animation: leaf-bounce 2.2s ease-in-out infinite;
+    animation-delay: 1.5s;
+}
+
+.theme-earth-fest .leaf-7 {
+    top: 6%;
+    left: 95%;
+    width: 30px;
+    height: 30px;
+    background: linear-gradient(135deg, #6b8e23 0%, #4a7c23 100%);
+    animation: leaf-bounce 2.5s ease-in-out infinite;
+    animation-delay: 1.8s;
+}
+
+@keyframes leaf-bounce {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-10px) rotate(15deg);
+    }
+}
+
+
+/* Earth Fest — earthy greens and browns */
+.festival-hero.theme-earth-fest {
+    --festival-shell-bg: #f5f0e6;
+    --festival-shell-border: rgba(139, 90, 43, 0.5);
+    --festival-green-deep: #2d5016;
+    --festival-green-mid: #4a7c23;
+    --festival-green-soft: #6b8e23;
+    --festival-green-text: #1a3a0d;
+    --festival-gold: #8b6914;
+    --festival-gold-deep: #5c4a0f;
+    --festival-gold-soft: #c9a227;
+    --festival-cream: #faf8f0;
+    --festival-muted: #4a5d3a;
+}
+
+.theme-earth-fest .hero-shell {
+    background: linear-gradient(135deg, #faf8f0 0%, #f0e8d8 55%, #e8dcc8 100%);
+    border-color: rgba(139, 90, 43, 0.4);
+    box-shadow: 0 0 0 0.75px rgba(139, 90, 43, 0.12), 0 10px 24px rgba(45, 80, 22, 0.1);
+}
+
+.theme-earth-fest .hero-shell::before,
+.theme-earth-fest .hero-shell::after {
+    background: radial-gradient(circle at center, rgba(107, 142, 35, 0.15) 0%, rgba(139, 105, 20, 0.1) 45%, transparent 72%);
+}
+
+.theme-earth-fest .hero-badge {
+    min-width: auto;
+    padding: 0.55rem 1.15rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #2d5016, #4a7c23);
+    color: #ffffff;
+    font-size: 0.95rem;
+}
+
+.theme-earth-fest .hero-copy h1 {
+    font-size: clamp(3.2rem, 6vw, 5.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    background: linear-gradient(105deg, #2d5016 0%, #4a7c23 48%, #8b6914 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.theme-earth-fest .hero-script {
+    font-size: clamp(1.35rem, 2vw, 1.75rem);
+    color: #2d5016;
+    background: none;
+    -webkit-background-clip: unset;
+}
+
+.theme-earth-fest .hero-meta {
+    color: #4a7c23;
+    font-weight: 700;
+}
+
+.theme-earth-fest .meta-separator {
+    color: #8b6914;
+}
+
+.theme-earth-fest .hero-description {
+    color: #4a5d3a;
+    max-width: 520px;
+}
+
+.theme-earth-fest .hero-month-event {
+    color: #2d5016;
+}
+
+.theme-earth-fest .hero-cta {
+    background: linear-gradient(110deg, #2d5016 0%, #4a7c23 100%);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    letter-spacing: 0.06em;
+    font-weight: 800;
+    box-shadow: 0 10px 22px rgba(45, 80, 22, 0.22);
+}
+
+.theme-earth-fest .hero-cta:hover {
+    background: linear-gradient(110deg, #4a7c23, #8b6914);
+    color: #ffffff;
+    box-shadow: 0 12px 24px rgba(74, 124, 35, 0.3);
+}
+
+.theme-earth-fest .hero-cta span {
+    color: inherit;
+}
+
+.theme-earth-fest .hero-main-image,
+.theme-earth-fest .hero-side-card {
+    border-color: rgba(74, 124, 35, 0.38);
+}
+
+.theme-earth-fest .feature-icon-pink {
+    background: rgba(107, 142, 35, 0.16);
+    color: #4a7c23;
+}
+
+.theme-earth-fest .feature-icon-mint {
+    background: rgba(139, 105, 20, 0.14);
+    color: #8b6914;
+}
+
+.theme-earth-fest .feature-icon-gold {
+    background: rgba(201, 162, 39, 0.24);
+    color: #2d5016;
+}
+
+.theme-earth-fest .feature-copy h3 {
+    color: #2d5016;
+}
+
+.theme-earth-fest .feature-copy p {
+    color: rgba(74, 93, 58, 0.9);
+}
+
+.theme-earth-fest .hero-features {
+    border-top-color: rgba(74, 124, 35, 0.24);
+}
+
+/* Binuhat Festival — artistic purples and vibrant colors */
+.festival-hero.theme-binuhat {
+    --festival-shell-bg: #f8f4ff;
+    --festival-shell-border: rgba(156, 39, 176, 0.5);
+    --festival-green-deep: #4a148c;
+    --festival-green-mid: #7b1fa2;
+    --festival-green-soft: #9c27b0;
+    --festival-green-text: #6a1b9a;
+    --festival-gold: #ff6f00;
+    --festival-gold-deep: #e65100;
+    --festival-gold-soft: #ff9800;
+    --festival-cream: #faf5ff;
+    --festival-muted: #5e35b1;
+}
+
+.theme-binuhat .hero-shell {
+    background: linear-gradient(135deg, #faf5ff 0%, #f3e5f5 55%, #ede7f6 100%);
+    border-color: rgba(156, 39, 176, 0.4);
+    box-shadow: 0 0 0 0.75px rgba(156, 39, 176, 0.12), 0 10px 24px rgba(74, 20, 140, 0.1);
+}
+
+.theme-binuhat .hero-shell::before,
+.theme-binuhat .hero-shell::after {
+    background: radial-gradient(circle at center, rgba(156, 39, 176, 0.15) 0%, rgba(255, 111, 0, 0.1) 45%, transparent 72%);
+}
+
+.theme-binuhat .hero-badge {
+    min-width: auto;
+    padding: 0.55rem 1.15rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #4a148c, #7b1fa2);
+    color: #ffffff;
+    font-size: 0.95rem;
+}
+
+.theme-binuhat .hero-copy h1 {
+    font-size: clamp(3.2rem, 6vw, 5.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    background: linear-gradient(105deg, #4a148c 0%, #7b1fa2 48%, #ff6f00 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.theme-binuhat .hero-script {
+    font-size: clamp(1.35rem, 2vw, 1.75rem);
+    color: #4a148c;
+    background: none;
+    -webkit-background-clip: unset;
+}
+
+.theme-binuhat .hero-meta {
+    color: #7b1fa2;
+    font-weight: 700;
+}
+
+.theme-binuhat .meta-separator {
+    color: #ff6f00;
+}
+
+.theme-binuhat .hero-description {
+    color: #5e35b1;
+    max-width: 520px;
+}
+
+.theme-binuhat .hero-month-event {
+    color: #4a148c;
+}
+
+.theme-binuhat .hero-cta {
+    background: linear-gradient(110deg, #4a148c 0%, #7b1fa2 100%);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    letter-spacing: 0.06em;
+    font-weight: 800;
+    box-shadow: 0 10px 22px rgba(74, 20, 140, 0.22);
+}
+
+.theme-binuhat .hero-cta:hover {
+    background: linear-gradient(110deg, #7b1fa2, #ff6f00);
+    color: #ffffff;
+    box-shadow: 0 12px 24px rgba(123, 31, 162, 0.3);
+}
+
+.theme-binuhat .hero-cta span {
+    color: inherit;
+}
+
+.theme-binuhat .hero-main-image,
+.theme-binuhat .hero-side-card {
+    border-color: rgba(123, 31, 162, 0.38);
+}
+
+.theme-binuhat .feature-icon-pink {
+    background: rgba(156, 39, 176, 0.16);
+    color: #7b1fa2;
+}
+
+.theme-binuhat .feature-icon-mint {
+    background: rgba(255, 111, 0, 0.14);
+    color: #ff6f00;
+}
+
+.theme-binuhat .feature-icon-gold {
+    background: rgba(255, 152, 0, 0.24);
+    color: #4a148c;
+}
+
+.theme-binuhat .feature-copy h3 {
+    color: #4a148c;
+}
+
+.theme-binuhat .feature-copy p {
+    color: rgba(94, 53, 177, 0.9);
+}
+
+.theme-binuhat .hero-features {
+    border-top-color: rgba(123, 31, 162, 0.24);
+}
+
+/* Pakaradyan Festival — gold and white heritage theme */
+.festival-hero.theme-pakaradyan {
+    --festival-shell-bg: #ffffff;
+    --festival-shell-border: rgba(212, 175, 55, 0.5);
+    --festival-green-deep: #b8860b;
+    --festival-green-mid: #d4a017;
+    --festival-green-soft: #daa520;
+    --festival-green-text: #8b6914;
+    --festival-gold: #ffd700;
+    --festival-gold-deep: #d4af37;
+    --festival-gold-soft: #ffec8b;
+    --festival-cream: #fffef8;
+    --festival-muted: #9a7b4f;
+}
+
+.theme-pakaradyan .hero-shell {
+    background: linear-gradient(135deg, #ffffff 0%, #fffef8 55%, #f9f4e6 100%);
+    border-color: rgba(212, 175, 55, 0.4);
+    box-shadow: 0 0 0 0.75px rgba(212, 175, 55, 0.12), 0 10px 24px rgba(184, 134, 11, 0.1);
+}
+
+.theme-pakaradyan .hero-shell::before,
+.theme-pakaradyan .hero-shell::after {
+    background: radial-gradient(circle at center, rgba(218, 165, 32, 0.15) 0%, rgba(255, 215, 0, 0.1) 45%, transparent 72%);
+}
+
+.theme-pakaradyan .hero-badge {
+    min-width: auto;
+    padding: 0.55rem 1.15rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #b8860b, #d4a017);
+    color: #ffffff;
+    font-size: 0.95rem;
+}
+
+.theme-pakaradyan .hero-copy h1 {
+    font-size: clamp(3.2rem, 6vw, 5.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    background: linear-gradient(105deg, #b8860b 0%, #d4a017 48%, #ffd700 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.theme-pakaradyan .hero-script {
+    font-size: clamp(1.35rem, 2vw, 1.75rem);
+    color: #b8860b;
+    background: none;
+    -webkit-background-clip: unset;
+}
+
+.theme-pakaradyan .hero-meta {
+    color: #d4a017;
+    font-weight: 700;
+}
+
+.theme-pakaradyan .meta-separator {
+    color: #b8860b;
+}
+
+.theme-pakaradyan .hero-description {
+    color: #9a7b4f;
+    max-width: 520px;
+}
+
+.theme-pakaradyan .hero-month-event {
+    color: #b8860b;
+}
+
+.theme-pakaradyan .hero-cta {
+    background: linear-gradient(110deg, #b8860b 0%, #d4a017 100%);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    letter-spacing: 0.06em;
+    font-weight: 800;
+    box-shadow: 0 10px 22px rgba(184, 134, 11, 0.22);
+}
+
+.theme-pakaradyan .hero-cta:hover {
+    background: linear-gradient(110deg, #d4a017, #ffd700);
+    color: #ffffff;
+    box-shadow: 0 12px 24px rgba(212, 160, 23, 0.3);
+}
+
+.theme-pakaradyan .hero-cta span {
+    color: inherit;
+}
+
+.theme-pakaradyan .hero-main-image,
+.theme-pakaradyan .hero-side-card {
+    border-color: rgba(212, 160, 23, 0.38);
+}
+
+.theme-pakaradyan .feature-icon-pink {
+    background: rgba(218, 165, 32, 0.16);
+    color: #d4a017;
+}
+
+.theme-pakaradyan .feature-icon-mint {
+    background: rgba(184, 134, 11, 0.14);
+    color: #b8860b;
+}
+
+.theme-pakaradyan .feature-icon-gold {
+    background: rgba(255, 215, 0, 0.24);
+    color: #8b6914;
+}
+
+.theme-pakaradyan .feature-copy h3 {
+    color: #b8860b;
+}
+
+.theme-pakaradyan .feature-copy p {
+    color: rgba(154, 123, 79, 0.9);
+}
+
+.theme-pakaradyan .hero-features {
+    border-top-color: rgba(212, 160, 23, 0.24);
+}
+
+/* Youth Festival — bright, celebratory colors inspired by the festival imagery */
+.festival-hero.theme-youth-fest {
+    --youth-pink: #ef4f91;
+    --youth-yellow: #f7c928;
+    --youth-green: #80bd36;
+    --youth-orange: #f36b3f;
+    --youth-blue: #42bde8;
+    --festival-shell-bg: #fffdf8;
+    --festival-shell-border: rgba(239, 79, 145, 0.55);
+    --festival-green-deep: #176144;
+    --festival-green-mid: #238052;
+    --festival-green-soft: #80bd36;
+    --festival-green-text: #174b38;
+    --festival-gold: #f7c928;
+    --festival-gold-deep: #bf4d28;
+    --festival-gold-soft: #ffe36e;
+    --festival-cream: #fffdf8;
+    --festival-muted: #244a3c;
+}
+
+.theme-youth-fest .hero-shell {
+    background: linear-gradient(135deg, #fffdf8 0%, #fff8e7 55%, #fff3f7 100%);
+    border-color: rgba(239, 79, 145, 0.46);
+    box-shadow: 0 0 0 0.75px rgba(239, 79, 145, 0.12), 0 10px 24px rgba(23, 75, 56, 0.1);
+}
+
+.theme-youth-fest .hero-shell::before,
+.theme-youth-fest .hero-shell::after {
+    background: radial-gradient(circle at center, rgba(239, 79, 145, 0.18) 0%, rgba(247, 201, 40, 0.13) 38%, rgba(66, 189, 232, 0.1) 58%, transparent 74%);
+}
+
+.theme-youth-fest .hero-badge {
+    min-width: auto;
+    padding: 0.55rem 1.15rem;
+    border-radius: 999px;
+    background: linear-gradient(110deg, #d83d7c 0%, #ed5b42 100%);
+    color: #ffffff;
+    font-size: 0.95rem;
+    box-shadow: 0 5px 14px rgba(191, 77, 40, 0.18);
+}
+
+.theme-youth-fest .hero-copy h1 {
+    font-size: clamp(3.2rem, 6vw, 5.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    background: linear-gradient(105deg, #ef4f91 0%, #f7c928 27%, #80bd36 52%, #f36b3f 75%, #42bde8 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.theme-youth-fest .hero-copy h1 .youth-title-letter {
+    background: none;
+    background-clip: initial;
+    -webkit-background-clip: initial;
+    -webkit-text-fill-color: currentColor;
+}
+
+.theme-youth-fest .youth-title-letter-y { color: #ef4f91; }
+.theme-youth-fest .youth-title-letter-o { color: #e3ad00; }
+.theme-youth-fest .youth-title-letter-u { color: #70a92b; }
+.theme-youth-fest .youth-title-letter-t { color: #ed5b32; }
+.theme-youth-fest .youth-title-letter-h { color: #32a9d8; }
+.theme-youth-fest .hero-copy h1 .youth-title-letter {
+    -webkit-text-stroke: 1px rgba(23, 75, 56, 0.32);
+    paint-order: stroke fill;
+    text-shadow: 0 2px 2px rgba(23, 75, 56, 0.12);
+}
+
+.theme-youth-fest .hero-copy h1 .youth-title-letter-o,
+.theme-youth-fest .hero-copy h1 .youth-title-letter-u,
+.theme-youth-fest .hero-copy h1 .youth-title-letter-t,
+.theme-youth-fest .hero-copy h1 .youth-title-letter-h {
+    -webkit-text-stroke-color: rgba(23, 75, 56, 0.18);
+}
+
+.theme-youth-fest .hero-script {
+    position: relative;
+    display: inline-block;
+    font-size: clamp(1.35rem, 2vw, 1.75rem);
+    background: linear-gradient(100deg, #b92c68 0%, #b08000 28%, #347b35 52%, #c34d27 74%, #217da8 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+}
+
+.theme-youth-fest .hero-script::after {
+    position: absolute;
+    right: -0.08em;
+    bottom: -0.34em;
+    left: 0.12em;
+    height: 0.22em;
+    border-radius: 60% 35% 55% 25%;
+    background: linear-gradient(100deg, #ef4f91 0 26%, #f7c928 26% 48%, #80bd36 48% 69%, #f36b3f 69% 84%, #42bde8 84%);
+    clip-path: polygon(0 45%, 15% 20%, 32% 55%, 49% 24%, 67% 58%, 84% 25%, 100% 40%, 98% 78%, 80% 62%, 62% 90%, 44% 62%, 26% 90%, 10% 61%, 1% 80%);
+    content: "";
+    opacity: 0.95;
+    pointer-events: none;
+}
+
+.theme-youth-fest .hero-meta {
+    color: #17324d;
+    font-weight: 700;
+}
+
+.theme-youth-fest .hero-meta [data-meta="1"] { color: #a92860; }
+.theme-youth-fest .hero-meta [data-meta="2"] { color: #36762f; }
+.theme-youth-fest .hero-meta [data-meta="3"] { color: #a5482c; }
+
+.theme-youth-fest .meta-separator {
+    color: #d59f00;
+}
+
+.theme-youth-fest .hero-description {
+    color: #244a3c;
+    max-width: 520px;
+}
+
+.theme-youth-fest .hero-month-event {
+    color: #b74828;
+}
+
+.theme-youth-fest .feature-item:nth-child(1) .feature-copy h3 { color: #a92860; }
+.theme-youth-fest .feature-item:nth-child(2) .feature-copy h3 { color: #36762f; }
+.theme-youth-fest .feature-item:nth-child(3) .feature-copy h3 { color: #b74828; }
+.theme-youth-fest .feature-copy p { color: #244a3c; }
+
+.theme-youth-fest .hero-cta {
+    background: linear-gradient(105deg, #ed4388 0%, #f15d66 55%, #f36b3f 100%);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    color: #ffffff;
+    letter-spacing: 0.06em;
+    font-weight: 800;
+    box-shadow: 0 10px 22px rgba(191, 77, 40, 0.22);
+}
+
+.theme-youth-fest .hero-cta:hover {
+    background: linear-gradient(110deg, #c92f70, #d84d2d);
+    color: #ffffff;
+    box-shadow: 0 12px 24px rgba(191, 77, 40, 0.3);
+}
+
+.theme-youth-fest .hero-cta span {
+    color: inherit;
+}
+
+.theme-youth-fest .hero-main-image,
+.theme-youth-fest .hero-side-card {
+    border-color: rgba(239, 79, 145, 0.62);
+}
+
+.theme-youth-fest .hero-side-card:first-child { border-color: rgba(247, 201, 40, 0.9); }
+.theme-youth-fest .hero-side-card:last-child { border-color: rgba(66, 189, 232, 0.82); }
+
+.theme-youth-fest .feature-icon-pink {
+    background: rgba(239, 79, 145, 0.14);
+    color: #bd2e6b;
+}
+
+.theme-youth-fest .feature-icon-mint {
+    background: rgba(128, 189, 54, 0.19);
+    color: #4e8121;
+}
+
+.theme-youth-fest .feature-icon-gold {
+    background: rgba(243, 107, 63, 0.15);
+    color: #c34d27;
+}
+
+.theme-youth-fest .feature-copy h3 {
+    color: #176144;
+}
+
+.theme-youth-fest .feature-copy p {
+    color: rgba(36, 74, 60, 0.94);
+}
+
+.theme-youth-fest .hero-features {
+    border-top-color: rgba(239, 79, 145, 0.3);
+}
+
+.theme-youth-fest .hero-month-accent {
+    top: 1.4rem;
+    right: 1.5rem;
+    width: 5rem;
+    height: 4.4rem;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 0.25rem 0.75rem 0.25rem 0.75rem;
+    background: linear-gradient(135deg, #ef4f91 0 25%, #f7c928 25% 48%, #80bd36 48% 70%, #42bde8 70% 100%);
+    box-shadow: 0 7px 16px rgba(23, 75, 56, 0.16);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.58rem;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    text-shadow: 0 1px 3px rgba(23, 75, 56, 0.55);
+    transform: rotate(5deg);
+}
+
+.theme-youth-fest .hero-month-accent::before {
+    inset: auto auto -1.1rem 50%;
+    width: 1px;
+    height: 1.2rem;
+    border: 0;
+    border-radius: 0;
+    background: linear-gradient(#ef4f91, #f7c928, #80bd36, #42bde8);
+    content: "";
+}
+
+.theme-youth-fest .hero-month-accent::after {
+    display: none;
+}
+
+.theme-youth-fest.month-motion-8 .hero-month-accent {
+    animation-name: youth-pennant-arrive;
+    opacity: 1;
+}
+
+.theme-youth-fest.month-motion-8 .hero-month-accent::before {
+    content: "YOUTH";
+    display: grid;
+    place-items: center;
+    border: 0;
+    animation: accent-tropical-bloom 1.8s ease-out both;
+}
+
+.theme-youth-fest .hero-month-accent::selection {
+    background: transparent;
+}
+
+@media (max-width: 768px) {
+    .theme-youth-fest .hero-month-accent {
+        display: grid;
+        top: 0.6rem;
+        right: 0.6rem;
+        width: 3.7rem;
+        height: 3rem;
+        font-size: 0.5rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .theme-youth-fest.month-motion-8 .hero-month-accent {
+        animation: none;
+        opacity: 1;
+        transform: rotate(5deg);
+    }
+
+    .theme-youth-fest.month-motion-8 .hero-month-accent::before {
+        animation: none;
+    }
+}
+
+@keyframes youth-pennant-arrive {
+    0% { opacity: 0; transform: translateY(-8px) rotate(-5deg); }
+    100% { opacity: 1; transform: translateY(0) rotate(5deg); }
+}
+
+/* Kadsag Festival — warm earth tones and terracotta */
+.festival-hero.theme-kadsag {
+    --festival-shell-bg: #fdf5e6;
+    --festival-shell-border: rgba(160, 82, 45, 0.5);
+    --festival-green-deep: #8b4513;
+    --festival-green-mid: #a0522d;
+    --festival-green-soft: #cd853f;
+    --festival-green-text: #654321;
+    --festival-gold: #d2691e;
+    --festival-gold-deep: #8b4513;
+    --festival-gold-soft: #deb887;
+    --festival-cream: #faf8f0;
+    --festival-muted: #8b7355;
+}
+
+.theme-kadsag .hero-shell {
+    background: linear-gradient(135deg, #faf8f0 0%, #fdf5e6 55%, #f5e6d3 100%);
+    border-color: rgba(160, 82, 45, 0.4);
+    box-shadow: 0 0 0 0.75px rgba(160, 82, 45, 0.12), 0 10px 24px rgba(139, 69, 19, 0.1);
+}
+
+.theme-kadsag .hero-shell::before,
+.theme-kadsag .hero-shell::after {
+    background: radial-gradient(circle at center, rgba(205, 133, 63, 0.15) 0%, rgba(210, 105, 30, 0.1) 45%, transparent 72%);
+}
+
+.theme-kadsag .hero-badge {
+    min-width: auto;
+    padding: 0.55rem 1.15rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #8b4513, #a0522d);
+    color: #ffffff;
+    font-size: 0.95rem;
+}
+
+.theme-kadsag .hero-badge::before {
+    content: "OCTOBER / ";
+    margin-right: 0.28em;
+}
+
+.theme-kadsag .hero-copy h1 {
+    font-size: clamp(3.2rem, 6vw, 5.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    background: linear-gradient(105deg, #8b4513 0%, #a0522d 48%, #d2691e 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.theme-kadsag .hero-script {
+    font-size: clamp(1.35rem, 2vw, 1.75rem);
+    color: #8b4513;
+    background: none;
+    -webkit-background-clip: unset;
+}
+
+.theme-kadsag .hero-meta {
+    color: #a0522d;
+    font-weight: 700;
+}
+
+.theme-kadsag .meta-separator {
+    color: #cd853f;
+}
+
+.theme-kadsag .hero-description {
+    color: #8b7355;
+    max-width: 520px;
+}
+
+.theme-kadsag .hero-month-event {
+    color: #8b4513;
+}
+
+.theme-kadsag .hero-cta {
+    background: linear-gradient(110deg, #8b4513 0%, #a0522d 100%);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    letter-spacing: 0.06em;
+    font-weight: 800;
+    box-shadow: 0 10px 22px rgba(139, 69, 19, 0.22);
+}
+
+.theme-kadsag .hero-cta:hover {
+    background: linear-gradient(110deg, #a0522d, #d2691e);
+    color: #ffffff;
+    box-shadow: 0 12px 24px rgba(160, 82, 45, 0.3);
+}
+
+.theme-kadsag .hero-cta span {
+    color: inherit;
+}
+
+.theme-kadsag .hero-main-image,
+.theme-kadsag .hero-side-card {
+    border-color: rgba(160, 82, 45, 0.38);
+}
+
+.theme-kadsag .feature-icon-pink {
+    background: rgba(205, 133, 63, 0.16);
+    color: #a0522d;
+}
+
+.theme-kadsag .feature-icon-mint {
+    background: rgba(210, 105, 30, 0.14);
+    color: #8b4513;
+}
+
+.theme-kadsag .feature-icon-gold {
+    background: rgba(222, 184, 135, 0.24);
+    color: #654321;
+}
+
+.theme-kadsag .feature-copy h3 {
+    color: #8b4513;
+}
+
+.theme-kadsag .feature-copy p {
+    color: rgba(139, 115, 85, 0.9);
+}
+
+.theme-kadsag .hero-features {
+    border-top-color: rgba(160, 82, 45, 0.24);
+}
+
+/* Durian Festival — green and yellow */
+.festival-hero.theme-durian-fest {
+    --festival-shell-bg: #f0f8e8;
+    --festival-shell-border: rgba(128, 128, 0, 0.5);
+    --festival-green-deep: #2d5016;
+    --festival-green-mid: #4a7c23;
+    --festival-green-soft: #6b8e23;
+    --festival-green-text: #1a3a0d;
+    --festival-gold: #ffd700;
+    --festival-gold-deep: #daa520;
+    --festival-gold-soft: #ffec8b;
+    --festival-cream: #fafff0;
+    --festival-muted: #556b2f;
+}
+
+.theme-durian-fest .hero-shell {
+    background: linear-gradient(135deg, #fafff0 0%, #f0f8e8 55%, #e8f0d8 100%);
+    border-color: rgba(128, 128, 0, 0.4);
+    box-shadow: 0 0 0 0.75px rgba(128, 128, 0, 0.12), 0 10px 24px rgba(45, 80, 22, 0.1);
+}
+
+.theme-durian-fest .hero-shell::before,
+.theme-durian-fest .hero-shell::after {
+    background: radial-gradient(circle at center, rgba(107, 142, 35, 0.15) 0%, rgba(255, 215, 0, 0.1) 45%, transparent 72%);
+}
+
+.theme-durian-fest .hero-badge {
+    min-width: auto;
+    padding: 0.55rem 1.15rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #2d5016, #4a7c23);
+    color: #ffffff;
+    font-size: 0.95rem;
+}
+
+.theme-durian-fest .hero-copy h1 {
+    font-size: clamp(3.2rem, 6vw, 5.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    background: linear-gradient(105deg, #2d5016 0%, #4a7c23 48%, #ffd700 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.theme-durian-fest .hero-script {
+    font-size: clamp(1.35rem, 2vw, 1.75rem);
+    color: #2d5016;
+    background: none;
+    -webkit-background-clip: unset;
+}
+
+.theme-durian-fest .hero-meta {
+    color: #4a7c23;
+    font-weight: 700;
+}
+
+.theme-durian-fest .meta-separator {
+    color: #daa520;
+}
+
+.theme-durian-fest .hero-description {
+    color: #556b2f;
+    max-width: 520px;
+}
+
+.theme-durian-fest .hero-month-event {
+    color: #2d5016;
+}
+
+.theme-durian-fest .hero-cta {
+    background: linear-gradient(110deg, #2d5016 0%, #4a7c23 100%);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    letter-spacing: 0.06em;
+    font-weight: 800;
+    box-shadow: 0 10px 22px rgba(45, 80, 22, 0.22);
+}
+
+.theme-durian-fest .hero-cta:hover {
+    background: linear-gradient(110deg, #4a7c23, #ffd700);
+    color: #1a3a0d;
+    box-shadow: 0 12px 24px rgba(74, 124, 35, 0.3);
+}
+
+.theme-durian-fest .hero-cta span {
+    color: inherit;
+}
+
+.theme-durian-fest .hero-main-image,
+.theme-durian-fest .hero-side-card {
+    border-color: rgba(74, 124, 35, 0.38);
+}
+
+.theme-durian-fest .feature-icon-pink {
+    background: rgba(107, 142, 35, 0.16);
+    color: #4a7c23;
+}
+
+.theme-durian-fest .feature-icon-mint {
+    background: rgba(218, 165, 32, 0.14);
+    color: #daa520;
+}
+
+.theme-durian-fest .feature-icon-gold {
+    background: rgba(255, 215, 0, 0.24);
+    color: #2d5016;
+}
+
+.theme-durian-fest .feature-copy h3 {
+    color: #2d5016;
+}
+
+.theme-durian-fest .feature-copy p {
+    color: rgba(85, 107, 47, 0.9);
+}
+
+.theme-durian-fest .hero-features {
+    border-top-color: rgba(74, 124, 35, 0.24);
+}
+
+/* November Festivals — yellow, orange, brown festive */
+.festival-hero.theme-november-fest {
+    --festival-shell-bg: #fffaf0;
+    --festival-shell-border: rgba(210, 105, 30, 0.5);
+    --festival-green-deep: #8b4513;
+    --festival-green-mid: #cd853f;
+    --festival-green-soft: #e9967a;
+    --festival-green-text: #654321;
+    --festival-gold: #ffd700;
+    --festival-gold-deep: #d2691e;
+    --festival-gold-soft: #ffcc00;
+    --festival-cream: #fffef5;
+    --festival-muted: #a0522d;
+}
+
+.theme-november-fest .hero-shell {
+    background: linear-gradient(135deg, #fffef5 0%, #fffaf0 55%, #fff5e6 100%);
+    border-color: rgba(210, 105, 30, 0.4);
+    box-shadow: 0 0 0 0.75px rgba(210, 105, 30, 0.12), 0 10px 24px rgba(139, 69, 19, 0.1);
+}
+
+.theme-november-fest .hero-shell::before,
+.theme-november-fest .hero-shell::after {
+    background: radial-gradient(circle at center, rgba(233, 150, 122, 0.15) 0%, rgba(255, 204, 0, 0.1) 45%, transparent 72%);
+}
+
+.theme-november-fest .hero-badge {
+    min-width: auto;
+    padding: 0.55rem 1.15rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #8b4513, #cd853f);
+    color: #ffffff;
+    font-size: 0.95rem;
+}
+
+.theme-november-fest .hero-copy h1 {
+    font-size: clamp(3.2rem, 6vw, 5.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    background: linear-gradient(105deg, #8b4513 0%, #cd853f 48%, #ffd700 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.theme-november-fest .hero-script {
+    font-size: clamp(1.35rem, 2vw, 1.75rem);
+    color: #8b4513;
+    background: none;
+    -webkit-background-clip: unset;
+}
+
+.theme-november-fest .hero-meta {
+    color: #cd853f;
+    font-weight: 700;
+}
+
+.theme-november-fest .meta-separator {
+    color: #d2691e;
+}
+
+.theme-november-fest .hero-description {
+    color: #a0522d;
+    max-width: 520px;
+}
+
+.theme-november-fest .hero-month-event {
+    color: #8b4513;
+}
+
+.theme-november-fest .hero-cta {
+    background: linear-gradient(110deg, #8b4513 0%, #cd853f 100%);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    letter-spacing: 0.06em;
+    font-weight: 800;
+    box-shadow: 0 10px 22px rgba(139, 69, 19, 0.22);
+}
+
+.theme-november-fest .hero-cta:hover {
+    background: linear-gradient(110deg, #cd853f, #ffd700);
+    color: #654321;
+    box-shadow: 0 12px 24px rgba(205, 133, 63, 0.3);
+}
+
+.theme-november-fest .hero-cta span {
+    color: inherit;
+}
+
+.theme-november-fest .hero-main-image,
+.theme-november-fest .hero-side-card {
+    border-color: rgba(205, 133, 63, 0.38);
+}
+
+.theme-november-fest .feature-icon-pink {
+    background: rgba(233, 150, 122, 0.16);
+    color: #cd853f;
+}
+
+.theme-november-fest .feature-icon-mint {
+    background: rgba(210, 105, 30, 0.14);
+    color: #d2691e;
+}
+
+.theme-november-fest .feature-icon-gold {
+    background: rgba(255, 204, 0, 0.24);
+    color: #8b4513;
+}
+
+.theme-november-fest .feature-copy h3 {
+    color: #8b4513;
+}
+
+.theme-november-fest .feature-copy p {
+    color: rgba(160, 82, 45, 0.9);
+}
+
+.theme-november-fest .hero-features {
+    border-top-color: rgba(205, 133, 63, 0.24);
+}
+
+/* Kabibo Festival & Fireworks — night life theme */
+.festival-hero.theme-kabibo {
+    --indayog-blush: #fff5fc;
+    --indayog-pink: #d51a83;
+    --indayog-magenta: #e72d91;
+    --indayog-purple: #4d168d;
+    --indayog-deep: #321064;
+    --festival-shell-bg: #fff7fc;
+    --festival-shell-border: rgba(213, 26, 131, 0.32);
+    --festival-green-deep: #4d168d;
+    --festival-green-mid: #6d28a8;
+    --festival-green-soft: #9b62c7;
+    --festival-green-text: #39106f;
+    --festival-gold: #e72d91;
+    --festival-gold-deep: #b90e70;
+    --festival-gold-soft: #f37ab7;
+    --festival-cream: #fff7fc;
+    --festival-muted: #4e3470;
+    background-color: #fff5fc;
+    background-image: radial-gradient(ellipse at 15% 78%, rgba(235, 103, 180, 0.12), transparent 29%), radial-gradient(ellipse at 88% 75%, rgba(102, 48, 169, 0.11), transparent 31%);
+}
+
+.theme-kabibo .hero-shell {
+    background: linear-gradient(135deg, #fff7fc 0%, #fffafd 52%, #f8f0ff 100%);
+    border-color: rgba(213, 26, 131, 0.34);
+    box-shadow: 0 0 0 0.75px rgba(213, 26, 131, 0.09), 0 10px 24px rgba(77, 22, 141, 0.08);
+}
+
+.theme-kadsag .hero-shell {
+    background: linear-gradient(135deg, #fff7fc 0%, #fffafd 52%, #f8f0ff 100%);
+    border-color: rgba(213, 26, 131, 0.34);
+    box-shadow: 0 0 0 0.75px rgba(213, 26, 131, 0.09), 0 10px 24px rgba(77, 22, 141, 0.08);
+    overflow: visible;
+    border-radius: 42px 42px 34px 34px;
+}
+
+.festival-hero.theme-kadsag {
+    --festival-shell-bg: #fff7fc;
+    --festival-shell-border: rgba(213, 26, 131, 0.32);
+    --festival-green-deep: #4d168d;
+    --festival-green-mid: #6d28a8;
+    --festival-green-soft: #9b62c7;
+    --festival-green-text: #39106f;
+    --festival-gold: #e72d91;
+    --festival-gold-deep: #b90e70;
+    --festival-gold-soft: #f37ab7;
+    --festival-cream: #fff7fc;
+    --festival-muted: #4e3470;
+    background-color: #fff5fc;
+    background-image: radial-gradient(ellipse at 15% 78%, rgba(235, 103, 180, 0.12), transparent 29%), radial-gradient(ellipse at 88% 75%, rgba(102, 48, 169, 0.11), transparent 31%);
+}
+
+.theme-kabibo .hero-shell::before,
+.theme-kabibo .hero-shell::after {
+    background: radial-gradient(circle at center, rgba(231, 45, 145, 0.12) 0%, rgba(106, 49, 171, 0.09) 42%, transparent 72%);
+}
+
+.theme-kadsag .hero-shell::before,
+.theme-kadsag .hero-shell::after {
+    background: radial-gradient(circle at center, rgba(231, 45, 145, 0.12) 0%, rgba(106, 49, 171, 0.09) 42%, transparent 72%);
+}
+
+.theme-kabibo .hero-shell::before {
+    top: auto;
+    right: auto;
+    bottom: -48px;
+    left: -65px;
+    width: 350px;
+    height: 240px;
+    opacity: 0.92;
+    transform: none;
+    background: url("../images/indayog-floral-corner.svg") left bottom / 350px 240px no-repeat;
+}
+
+.theme-kabibo .hero-shell::after {
+    top: auto;
+    right: -130px;
+    bottom: -112px;
+    left: auto;
+    width: 285px;
+    height: 205px;
+    opacity: 0.72;
+    transform: scaleX(-1);
+    background: url("../images/indayog-floral-corner.svg") right bottom / contain no-repeat;
+}
+
+.theme-kadsag .hero-shell::before,
+.theme-kadsag .hero-shell::after {
+    background: radial-gradient(circle at center, rgba(231, 45, 145, 0.12) 0%, rgba(106, 49, 171, 0.09) 42%, transparent 72%);
+}
+
+.theme-kadsag .hero-shell::before {
+    top: auto;
+    right: auto;
+    bottom: -48px;
+    left: -65px;
+    width: 350px;
+    height: 240px;
+    opacity: 0.92;
+    transform: none;
+    background: url("../images/indayog-floral-corner.svg") left bottom / 350px 240px no-repeat;
+}
+
+.theme-kadsag .hero-shell::after {
+    top: auto;
+    right: -130px;
+    bottom: -112px;
+    left: auto;
+    width: 285px;
+    height: 205px;
+    opacity: 0.72;
+    transform: scaleX(-1);
+    background: url("../images/indayog-floral-corner.svg") right bottom / contain no-repeat;
+}
+
+.theme-kadsag .hero-decor-leaves {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.theme-kadsag .hero-decor-leaves .leaf {
+    position: absolute;
+    width: 1.6rem;
+    height: 4rem;
+    border-radius: 100% 0 100% 0;
+    opacity: 0.12;
+    background: linear-gradient(145deg, #dc78b9, #6530a5);
+    box-shadow: inset -4px -3px 0 rgba(255, 247, 252, 0.3);
+}
+
+.theme-kadsag .hero-decor-leaves .leaf-1 { bottom: 5%; left: 1%; transform: rotate(-44deg) scale(1.7); }
+.theme-kadsag .hero-decor-leaves .leaf-2 { bottom: 1%; left: 6%; transform: rotate(-24deg) scale(1.4); }
+.theme-kadsag .hero-decor-leaves .leaf-3 { bottom: 4%; left: 11%; transform: rotate(18deg) scale(1.25); }
+.theme-kadsag .hero-decor-leaves .leaf-4 { top: 10%; left: 1%; transform: rotate(-55deg) scale(1.05); }
+.theme-kadsag .hero-decor-leaves .leaf-5 { top: 22%; right: 1%; transform: rotate(42deg) scale(1.05); }
+.theme-kadsag .hero-decor-leaves .leaf-6 { bottom: 10%; right: 2%; transform: rotate(36deg) scale(1.2); }
+.theme-kadsag .hero-decor-leaves .leaf-7 { bottom: 5%; right: 7%; transform: rotate(58deg) scale(1); }
+
+.theme-kadsag .hero-shell > .hero-inner,
+.theme-kadsag .hero-shell > .hero-features,
+.theme-kadsag .hero-shell > .hero-month-strip {
+    position: relative;
+    z-index: 1;
+}
+
+.theme-kadsag .hero-month-accent {
+    position: absolute !important;
+    top: auto;
+    right: 1.2rem;
+    bottom: 5.1rem;
+    width: 12rem;
+    height: 6.4rem;
+    display: grid;
+    place-items: end;
+    color: #4d168d;
+    opacity: 0.9;
+    font: 700 0.55rem/1.2 'Segoe UI', Tahoma, sans-serif;
+    letter-spacing: 0.1em;
+    text-align: center;
+    text-shadow: 0 1px #fff7fc;
+}
+
+.theme-kadsag .hero-month-accent::before {
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: auto;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 0;
+    background: url("../images/flores-city-silhouette.svg") center bottom / contain no-repeat;
+    content: "";
+    opacity: 0.74;
+    filter: brightness(0) saturate(100%) invert(18%) sepia(74%) saturate(2264%) hue-rotate(254deg) brightness(82%) contrast(96%);
+}
+
+.theme-kadsag .hero-month-accent::after {
+    top: auto;
+    right: 1rem;
+    bottom: -0.2rem;
+    left: auto;
+    display: grid;
+    width: 100%;
+    height: 1.1rem;
+    border: 0;
+    border-radius: 0;
+    content: "DISCOVER TAGUM";
+    font: italic 600 0.95rem/1 Georgia, 'Times New Roman', serif;
+    letter-spacing: 0.04em;
+    opacity: 0.9;
+}
+
+@media (max-width: 768px) {
+    .theme-kabibo .hero-shell::before,
+    .theme-kadsag .hero-shell::before {
+        bottom: -45px;
+        left: -28px;
+        width: 230px;
+        height: 160px;
+        background-size: 230px 160px;
+    }
+
+    .theme-kabibo .hero-shell::after,
+    .theme-kabibo .hero-decor-leaves,
+    .theme-kadsag .hero-shell::after,
+    .theme-kadsag .hero-decor-leaves { display: none; }
+
+    .theme-kabibo .hero-month-accent,
+    .theme-kadsag .hero-month-accent {
+        right: 0.55rem;
+        bottom: 4.5rem;
+        width: 7rem;
+        height: 4.5rem;
+        font-size: 0.42rem;
+    }
+}
+
+.theme-kabibo .hero-decor-leaves {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.theme-kabibo .hero-decor-leaves .leaf {
+    position: absolute;
+    width: 1.6rem;
+    height: 4rem;
+    border-radius: 100% 0 100% 0;
+    opacity: 0.12;
+    background: linear-gradient(145deg, #dc78b9, #6530a5);
+    box-shadow: inset -4px -3px 0 rgba(255, 247, 252, 0.3);
+}
+
+.theme-kabibo .hero-decor-leaves .leaf-1 { bottom: 5%; left: 1%; transform: rotate(-44deg) scale(1.7); }
+.theme-kabibo .hero-decor-leaves .leaf-2 { bottom: 1%; left: 6%; transform: rotate(-24deg) scale(1.4); }
+.theme-kabibo .hero-decor-leaves .leaf-3 { bottom: 4%; left: 11%; transform: rotate(18deg) scale(1.25); }
+.theme-kabibo .hero-decor-leaves .leaf-4 { top: 10%; left: 1%; transform: rotate(-55deg) scale(1.05); }
+.theme-kabibo .hero-decor-leaves .leaf-5 { top: 22%; right: 1%; transform: rotate(42deg) scale(1.05); }
+.theme-kabibo .hero-decor-leaves .leaf-6 { bottom: 10%; right: 2%; transform: rotate(36deg) scale(1.2); }
+.theme-kabibo .hero-decor-leaves .leaf-7 { bottom: 5%; right: 7%; transform: rotate(58deg) scale(1); }
+
+.theme-kabibo .hero-shell > .hero-inner,
+.theme-kabibo .hero-shell > .hero-features,
+.theme-kabibo .hero-shell > .hero-month-strip {
+    position: relative;
+    z-index: 1;
+}
+
+.theme-kabibo .hero-month-accent {
+    position: absolute !important;
+    top: auto;
+    right: 1.2rem;
+    bottom: 5.1rem;
+    width: 12rem;
+    height: 6.4rem;
+    display: grid;
+    place-items: end;
+    color: #4d168d;
+    opacity: 0.9;
+    font: 700 0.55rem/1.2 'Segoe UI', Tahoma, sans-serif;
+    letter-spacing: 0.1em;
+    text-align: center;
+    text-shadow: 0 1px #fff7fc;
+}
+
+.theme-kabibo .hero-month-accent::before {
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: auto;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 0;
+    background: url("../images/flores-city-silhouette.svg") center bottom / contain no-repeat;
+    content: "";
+    opacity: 0.74;
+    filter: brightness(0) saturate(100%) invert(18%) sepia(74%) saturate(2264%) hue-rotate(254deg) brightness(82%) contrast(96%);
+}
+
+.theme-kabibo .hero-month-accent::after {
+    top: auto;
+    right: 1rem;
+    bottom: -0.2rem;
+    left: auto;
+    display: grid;
+    width: 100%;
+    height: 1.1rem;
+    border: 0;
+    border-radius: 0;
+    content: "DISCOVER TAGUM";
+    font: italic 600 0.95rem/1 Georgia, 'Times New Roman', serif;
+    letter-spacing: 0.04em;
+    opacity: 0.9;
+}
+
+@media (max-width: 768px) {
+    .theme-kabibo .hero-shell::before {
+        bottom: -45px;
+        left: -28px;
+        width: 230px;
+        height: 160px;
+        background-size: 230px 160px;
+    }
+
+    .theme-kabibo .hero-shell::after,
+    .theme-kabibo .hero-decor-leaves { display: none; }
+
+    .theme-kabibo .hero-month-accent {
+        right: 0.55rem;
+        bottom: 4.5rem;
+        width: 7rem;
+        height: 4.5rem;
+        font-size: 0.42rem;
+    }
+}
+
+.theme-kabibo .hero-badge {
+    min-width: auto;
+    padding: 0.55rem 1.15rem;
+    border-radius: 999px;
+    background: linear-gradient(105deg, #d51a83, #ef4c9e);
+    color: #ffffff;
+    font-size: 0.95rem;
+    box-shadow: 0 5px 13px rgba(185, 14, 112, 0.18);
+}
+
+.theme-kadsag .hero-badge {
+    min-width: auto;
+    padding: 0.55rem 1.15rem;
+    border-radius: 999px;
+    background: linear-gradient(105deg, #d51a83, #ef4c9e);
+    color: #ffffff;
+    font-size: 0.95rem;
+}
+
+.theme-kabibo .hero-copy h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(3.2rem, 6vw, 5.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    background: linear-gradient(105deg, #321064 0%, #4d168d 62%, #7a31b5 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    text-shadow: 0 2px 0 rgba(231, 45, 145, 0.14);
+}
+
+.theme-kadsag .hero-copy h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(3.2rem, 6vw, 5.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    background: linear-gradient(105deg, #321064 0%, #4d168d 62%, #7a31b5 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.theme-kabibo .hero-script {
+    position: relative;
+    display: inline-block;
+    font-size: clamp(1.35rem, 2vw, 1.75rem);
+    background: linear-gradient(100deg, #d51a83 0%, #8626aa 55%, #4d168d 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+}
+
+.theme-kabibo .hero-script,
+.theme-kadsag .hero-script {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-weight: 600;
+}
+
+.theme-kadsag .hero-script {
+    position: relative;
+    display: inline-block;
+    font-size: clamp(1.35rem, 2vw, 1.75rem);
+    background: linear-gradient(100deg, #d51a83 0%, #8626aa 55%, #4d168d 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+}
+
+.theme-kabibo .hero-script::after {
+    position: absolute;
+    right: -0.08em;
+    bottom: -0.3em;
+    left: 0.08em;
+    height: 0.16em;
+    border-radius: 55% 40% 60% 35%;
+    background: linear-gradient(90deg, #d51a83, #f06baa 48%, #6730a9 100%);
+    clip-path: polygon(0 35%, 16% 58%, 32% 20%, 52% 65%, 72% 26%, 100% 42%, 98% 82%, 75% 66%, 52% 94%, 31% 60%, 12% 86%, 2% 72%);
+    content: "";
+    pointer-events: none;
+}
+
+.theme-kadsag .hero-script::after {
+    position: absolute;
+    right: -0.08em;
+    bottom: -0.3em;
+    left: 0.08em;
+    height: 0.16em;
+    border-radius: 55% 40% 60% 35%;
+    background: linear-gradient(90deg, #d51a83, #f06baa 48%, #6730a9 100%);
+    clip-path: polygon(0 35%, 16% 58%, 32% 20%, 52% 65%, 72% 26%, 100% 42%, 98% 82%, 75% 66%, 52% 94%, 31% 60%, 12% 86%, 2% 72%);
+    content: "";
+    pointer-events: none;
+}
+
+.theme-kabibo .hero-meta {
+    color: #4d168d;
+    font-weight: 700;
+}
+
+.theme-kadsag .hero-meta { color: #4d168d; font-weight: 700; }
+.theme-kadsag .hero-meta [data-meta="1"] { color: #c41679; }
+.theme-kadsag .hero-meta [data-meta="2"] { color: #55208e; }
+.theme-kadsag .hero-meta [data-meta="3"] { color: #ad2584; }
+
+.theme-kabibo .hero-meta [data-meta="1"] { color: #c41679; }
+.theme-kabibo .hero-meta [data-meta="2"] { color: #55208e; }
+.theme-kabibo .hero-meta [data-meta="3"] { color: #ad2584; }
+
+.theme-kabibo .meta-separator {
+    color: #e72d91;
+}
+
+.theme-kadsag .meta-separator { color: #e72d91; }
+
+.theme-kabibo .hero-description {
+    color: #47305f;
+    max-width: 520px;
+}
+
+.theme-kadsag .hero-description { color: #47305f; max-width: 520px; }
+
+.theme-kabibo .hero-month-event {
+    color: #b90e70;
+}
+
+.theme-kadsag .hero-month-event { color: #b90e70; }
+
+.theme-kabibo .hero-cta {
+    background: linear-gradient(105deg, #c9167c 0%, #e52c91 55%, #bc1684 100%);
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    color: #ffffff;
+    letter-spacing: 0.06em;
+    font-weight: 800;
+    box-shadow: 0 10px 22px rgba(185, 14, 112, 0.2);
+}
+
+.theme-kadsag .hero-cta {
+    background: linear-gradient(105deg, #c9167c 0%, #e52c91 55%, #bc1684 100%);
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    color: #ffffff;
+    letter-spacing: 0.06em;
+    font-weight: 800;
+    box-shadow: 0 10px 22px rgba(185, 14, 112, 0.2);
+}
+
+.theme-kabibo .hero-cta:hover {
+    background: linear-gradient(110deg, #ae0c69, #6a239f);
+    color: #ffffff;
+    box-shadow: 0 12px 24px rgba(77, 22, 141, 0.24);
+}
+
+.theme-kadsag .hero-cta:hover { background: linear-gradient(110deg, #ae0c69, #6a239f); color: #ffffff; }
+
+.theme-kabibo .hero-cta span {
+    color: inherit;
+}
+
+.theme-kabibo .hero-main-image,
+.theme-kabibo .hero-side-card {
+    border-color: rgba(213, 26, 131, 0.52);
+}
+
+.theme-kadsag .hero-main-image,
+.theme-kadsag .hero-side-card { border-color: rgba(213, 26, 131, 0.52); }
+
+.theme-kabibo .feature-icon-pink {
+    background: rgba(231, 45, 145, 0.15);
+    color: #c41679;
+}
+
+.theme-kadsag .feature-icon-pink { background: rgba(231, 45, 145, 0.15); color: #c41679; }
+
+.theme-kabibo .feature-icon-mint {
+    background: rgba(102, 49, 171, 0.13);
+    color: #55208e;
+}
+
+.theme-kadsag .feature-icon-mint { background: rgba(102, 49, 171, 0.13); color: #55208e; }
+
+.theme-kabibo .feature-icon-gold {
+    background: rgba(237, 103, 180, 0.15);
+    color: #a51c75;
+}
+
+.theme-kadsag .feature-icon-gold { background: rgba(237, 103, 180, 0.15); color: #a51c75; }
+
+.theme-kabibo .feature-copy h3 {
+    color: #4d168d;
+}
+
+.theme-kadsag .feature-copy h3 { color: #4d168d; }
+
+.theme-kabibo .feature-copy p {
+    color: rgba(78, 52, 112, 0.92);
+}
+
+.theme-kadsag .feature-copy p { color: rgba(78, 52, 112, 0.92); }
+
+.theme-kabibo .hero-features {
+    border-top-color: rgba(213, 26, 131, 0.2);
+}
+
+.theme-kadsag .hero-features { border-top-color: rgba(213, 26, 131, 0.2); }
+
+.theme-kabibo .hero-month-strip,
+.theme-kadsag .hero-month-strip {
+    position: relative;
+    margin-inline: -2.1rem;
+    background: linear-gradient(105deg, #321064 0%, #4d168d 55%, #60209b 100%);
+    border-top: 1px solid rgba(239, 76, 158, 0.75);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.theme-kadsag .hero-month-strip::before {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #d51a83 0%, #f06baa 35%, #f8c4e0 50%, #aa42be 72%, #4d168d 100%);
+    content: "";
+    pointer-events: none;
+}
+
+.theme-kadsag .hero-month-strip::after {
+    position: absolute;
+    right: -1.5rem;
+    bottom: -0.4rem;
+    left: -1.5rem;
+    height: 2.3rem;
+    border-radius: 0 0 34px 34px;
+    background: linear-gradient(90deg, #d51a83 0%, #e72d91 20%, #6530a5 50%, #e72d91 80%, #d51a83 100%);
+    clip-path: polygon(0 25%, 8% 52%, 16% 78%, 28% 100%, 50% 92%, 72% 100%, 84% 78%, 92% 52%, 100% 25%, 100% 100%, 0 100%);
+    content: "";
+    pointer-events: none;
+}
+
+.theme-kabibo .hero-month-strip::before,
+.theme-kadsag .hero-month-strip::before {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #d51a83 0%, #f06baa 35%, #f8c4e0 50%, #aa42be 72%, #4d168d 100%);
+    content: "";
+    pointer-events: none;
+}
+
+.theme-kabibo .hero-month-strip::after,
+.theme-kadsag .hero-month-strip::after {
+    z-index: 0;
+    opacity: 0.9;
+    background:
+        url("../images/indayog-floral-corner.svg") left bottom / 10rem auto no-repeat,
+        url("../images/indayog-floral-corner.svg") right bottom / 10rem auto no-repeat;
+    content: "";
+    pointer-events: none;
+}
+
+.theme-kabibo .month-list,
+.theme-kadsag .month-list {
+    position: relative;
+    flex: 1;
+    z-index: 1;
+    color: #ffffff;
+}
+
+.theme-kabibo .month-nav-btn,
+.theme-kadsag .month-nav-btn {
+    position: relative;
+    z-index: 1;
+}
+
+.theme-kabibo .month-item:hover,
+.theme-kabibo .month-item:focus-visible,
+.theme-kadsag .month-item:hover,
+.theme-kadsag .month-item:focus-visible {
+    color: #ffb5d8;
+}
+
+.theme-kabibo .month-nav-btn,
+.theme-kadsag .month-nav-btn {
+    position: relative;
+    z-index: 1;
+    border-color: rgba(255, 181, 216, 0.86);
+    background: rgba(255, 255, 255, 0.05);
+    color: #ffb5d8;
+}
+
+.theme-kabibo .month-nav-btn:hover,
+.theme-kabibo .month-nav-btn:focus-visible,
+.theme-kadsag .month-nav-btn:hover,
+.theme-kadsag .month-nav-btn:focus-visible {
+    background: #ed4c9d;
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+body:has(.festival-hero.theme-kabibo) .navbar,
+body:has(.festival-hero.theme-kadsag) .navbar {
+    background-color: #fff6fc;
+    box-shadow: 0 2px 12px rgba(77, 22, 141, 0.08);
+}
+
+body:has(.festival-hero.theme-kabibo) .navbar .nav-link,
+body:has(.festival-hero.theme-kadsag) .navbar .nav-link { color: #4d168d; }
+body:has(.festival-hero.theme-kabibo) .navbar .nav-link:hover,
+body:has(.festival-hero.theme-kadsag) .navbar .nav-link:hover { color: #d51a83; }
+
+body:has(.festival-hero.theme-kabibo) .hero-shell,
+body:has(.festival-hero.theme-kadsag) .hero-shell {
+    overflow: visible;
+    border-radius: 42px 42px 34px 34px;
+}
+
+body:has(.festival-hero.theme-kabibo) .hero-shell::before,
+body:has(.festival-hero.theme-kabibo) .hero-shell::after,
+body:has(.festival-hero.theme-kadsag) .hero-shell::before,
+body:has(.festival-hero.theme-kadsag) .hero-shell::after {
+    z-index: 0;
+    pointer-events: none;
+}
+
+body:has(.festival-hero.theme-kabibo) .hero-inner,
+body:has(.festival-hero.theme-kabibo) .hero-features,
+body:has(.festival-hero.theme-kabibo) .hero-month-strip,
+body:has(.festival-hero.theme-kadsag) .hero-inner,
+body:has(.festival-hero.theme-kadsag) .hero-features,
+body:has(.festival-hero.theme-kadsag) .hero-month-strip {
+    position: relative;
+    z-index: 1;
+}
+
+body:has(.festival-hero.theme-kabibo) .hero-month-strip,
+body:has(.festival-hero.theme-kadsag) .hero-month-strip {
+    overflow: visible;
+    z-index: 2;
+    border-radius: 0 0 34px 34px;
+}
+
+body:has(.festival-hero.theme-kabibo) .hero-month-strip::after,
+body:has(.festival-hero.theme-kadsag) .hero-month-strip::after {
+    position: absolute;
+    right: -1.5rem;
+    z-index: 0; /* Added z-index for layering */
+    left: -1.5rem;
+    height: 2.3rem;
+    border-radius: 0 0 34px 34px;
+    background: linear-gradient(90deg, #d51a83 0%, #e72d91 20%, #6530a5 50%, #e72d91 80%, #d51a83 100%);
+    clip-path: polygon(0 25%, 8% 52%, 16% 78%, 28% 100%, 50% 92%, 72% 100%, 84% 78%, 92% 52%, 100% 25%, 100% 100%, 0 100%);
+    content: "";
+    pointer-events: none;
+}
+
+@media (max-width: 768px) {
+    body:has(.festival-hero.theme-kabibo) .hero-shell,
+    body:has(.festival-hero.theme-kadsag) .hero-shell { overflow: hidden; }
+}
+
+@media (max-width: 991px) {
+    body:has(.festival-hero.theme-kabibo) .nav-menu,
+    body:has(.festival-hero.theme-kadsag) .nav-menu { background: rgba(255, 246, 252, 0.98) !important; }
+    body:has(.festival-hero.theme-kabibo) .nav-menu .nav-link,
+    body:has(.festival-hero.theme-kadsag) .nav-menu .nav-link { color: #4d168d !important; }
+    body:has(.festival-hero.theme-kabibo) .nav-menu .nav-link:hover,
+    body:has(.festival-hero.theme-kabibo) .nav-menu .nav-link:active,
+    body:has(.festival-hero.theme-kadsag) .nav-menu .nav-link:hover,
+    body:has(.festival-hero.theme-kadsag) .nav-menu .nav-link:active { background: #fbe5f2 !important; color: #b90e70 !important; }
+    body:has(.festival-hero.theme-kabibo) .hamburger span,
+    body:has(.festival-hero.theme-kadsag) .hamburger span { background: #4d168d !important; }
+}
+
+.theme-november-fest .hero-month-strip {
+    margin-inline: -2.1rem;
+    background: linear-gradient(110deg, #8b4513 0%, #cd853f 55%, #ffd700 100%);
+    border-top: 1px solid rgba(255, 215, 0, 0.55);
+}
+
+.theme-november-fest .month-list {
+    color: #ffffff;
+}
+
+.theme-november-fest .month-item:hover,
+.theme-november-fest .month-item:focus-visible {
+    color: #ffcc00;
+}
+
+.theme-november-fest .month-nav-btn {
+    border-color: rgba(255, 215, 0, 0.8);
+    background: rgba(255, 255, 255, 0.05);
+    color: #ffd700;
+}
+
+.theme-november-fest .month-nav-btn:hover,
+.theme-november-fest .month-nav-btn:focus-visible {
+    background: #ffd700;
+    color: #8b4513;
+    transform: translateY(-1px);
+}
+
+.theme-durian-fest .hero-month-strip {
+    margin-inline: -2.1rem;
+    background: linear-gradient(110deg, #2d5016 0%, #4a7c23 55%, #ffd700 100%);
+    border-top: 1px solid rgba(255, 215, 0, 0.55);
+}
+
+.theme-durian-fest .month-list {
+    color: #ffffff;
+}
+
+.theme-durian-fest .month-item:hover,
+.theme-durian-fest .month-item:focus-visible {
+    color: #ffec8b;
+}
+
+.theme-durian-fest .month-nav-btn {
+    border-color: rgba(255, 215, 0, 0.8);
+    background: rgba(255, 255, 255, 0.05);
+    color: #ffd700;
+}
+
+.theme-durian-fest .month-nav-btn:hover,
+.theme-durian-fest .month-nav-btn:focus-visible {
+    background: #ffd700;
+    color: #1a3a0d;
+    transform: translateY(-1px);
+}
+
+.theme-kadsag .hero-month-strip {
+    margin-inline: -2.1rem;
+    background: linear-gradient(105deg, #321064 0%, #4d168d 55%, #60209b 100%);
+    border-top: 1px solid rgba(239, 76, 158, 0.75);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.theme-kadsag .month-list {
+    position: relative;
+    z-index: 1;
+    color: #ffffff;
+}
+
+.theme-kadsag .month-item:hover,
+.theme-kadsag .month-item:focus-visible {
+    color: #ffb5d8;
+}
+
+.theme-kadsag .month-nav-btn {
+    position: relative;
+    z-index: 1;
+    border-color: rgba(255, 181, 216, 0.86);
+    background: rgba(255, 255, 255, 0.05);
+    color: #ffb5d8;
+}
+
+.theme-kadsag .month-nav-btn:hover,
+.theme-kadsag .month-nav-btn:focus-visible {
+    background: #ed4c9d;
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.theme-youth-fest .hero-month-strip {
+    position: relative;
+    margin-inline: -2.1rem;
+    background: #174b38;
+    border-top: 1px solid rgba(255, 255, 255, 0.62);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.theme-youth-fest .hero-month-strip::before {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #ef4f91 0 20%, #f7c928 20% 40%, #80bd36 40% 60%, #42bde8 60% 80%, #f36b3f 80% 100%);
+    content: "";
+    pointer-events: none;
+}
+
+.theme-youth-fest .month-list {
+    color: #ffffff;
+}
+
+.theme-youth-fest .month-item:hover,
+.theme-youth-fest .month-item:focus-visible {
+    color: #ffe36e;
+}
+
+.theme-youth-fest .month-nav-btn {
+    border-color: rgba(255, 255, 255, 0.92);
+    background: rgba(23, 75, 56, 0.2);
+    color: #ffffff;
+}
+
+.theme-youth-fest .month-nav-btn:hover,
+.theme-youth-fest .month-nav-btn:focus-visible {
+    background: #f7c928;
+    color: #174b38;
+    transform: translateY(-1px);
+}
+
+.theme-pakaradyan .hero-month-strip {
+    margin-inline: -2.1rem;
+    background: linear-gradient(110deg, #b8860b 0%, #d4a017 55%, #ffd700 100%);
+    border-top: 1px solid rgba(255, 215, 0, 0.55);
+}
+
+.theme-pakaradyan .month-list {
+    color: #ffffff;
+}
+
+.theme-pakaradyan .month-item:hover,
+.theme-pakaradyan .month-item:focus-visible {
+    color: #ffec8b;
+}
+
+.theme-pakaradyan .month-nav-btn {
+    border-color: rgba(255, 215, 0, 0.8);
+    background: rgba(255, 255, 255, 0.05);
+    color: #ffd700;
+}
+
+.theme-pakaradyan .month-nav-btn:hover,
+.theme-pakaradyan .month-nav-btn:focus-visible {
+    background: #ffd700;
+    color: #8b6914;
+    transform: translateY(-1px);
+}
+
+.theme-binuhat .hero-month-strip {
+    margin-inline: -2.1rem;
+    background: linear-gradient(110deg, #4a148c 0%, #7b1fa2 55%, #ff6f00 100%);
+    border-top: 1px solid rgba(255, 111, 0, 0.55);
+}
+
+.theme-binuhat .month-list {
+    color: #ffffff;
+}
+
+.theme-binuhat .month-item:hover,
+.theme-binuhat .month-item:focus-visible {
+    color: #ff9800;
+}
+
+.theme-binuhat .month-nav-btn {
+    border-color: rgba(255, 111, 0, 0.8);
+    background: rgba(255, 255, 255, 0.05);
+    color: #ff6f00;
+}
+
+.theme-binuhat .month-nav-btn:hover,
+.theme-binuhat .month-nav-btn:focus-visible {
+    background: #ff6f00;
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.theme-earth-fest .hero-month-strip {
+    margin-inline: -2.1rem;
+    background: linear-gradient(110deg, #2d5016 0%, #4a7c23 55%, #8b6914 100%);
+    border-top: 1px solid rgba(139, 105, 20, 0.55);
+}
+
+.theme-earth-fest .month-list {
+    color: #ffffff;
+}
+
+.theme-earth-fest .month-item:hover,
+.theme-earth-fest .month-item:focus-visible {
+    color: #c9a227;
+}
+
+.theme-earth-fest .month-nav-btn {
+    border-color: rgba(201, 162, 39, 0.8);
+    background: rgba(255, 255, 255, 0.05);
+    color: #c9a227;
+}
+
+.theme-earth-fest .month-nav-btn:hover,
+.theme-earth-fest .month-nav-btn:focus-visible {
+    background: #c9a227;
+    color: #2d5016;
+    transform: translateY(-1px);
+}
+
+.theme-soft .hero-month-strip {
+    margin-inline: -2.1rem;
+    background: linear-gradient(110deg, #4a7c23 0%, #6b8e23 55%, #8b6914 100%);
+    border-top: 1px solid rgba(139, 105, 20, 0.55);
+}
+
+.theme-soft .month-list {
+    color: #ffffff;
+}
+
+.theme-soft .month-item:hover,
+.theme-soft .month-item:focus-visible {
+    color: #f7d488;
+}
+
+.theme-soft .month-nav-btn {
+    border-color: rgba(247, 212, 136, 0.8);
+    background: rgba(255, 255, 255, 0.05);
+    color: #f7d488;
+}
+
+.theme-soft .month-nav-btn:hover,
+.theme-soft .month-nav-btn:focus-visible {
+    background: #f7d488;
+    color: #2e8b3d;
+    transform: translateY(-1px);
+}
+
+/* Flores de Mayo — ivory, forest green, and golden floral palette */
+.festival-hero.theme-flores {
+    --festival-shell-bg: #fbf7e9;
+    --festival-shell-border: rgba(36, 74, 50, 0.26);
+    --festival-green-deep: #064b37;
+    --festival-green-mid: #086044;
+    --festival-green-soft: #438658;
+    --festival-green-text: #064b37;
+    --festival-gold: #f0bd16;
+    --festival-gold-deep: #d39b05;
+    --festival-gold-soft: #ffda45;
+    --festival-cream: #fffdf3;
+    --festival-muted: #244a37;
+    background-color: #fbf7e9;
+}
+
+body:has(.festival-hero.theme-flores) .navbar {
+    background-color: #fbf7e9;
+    box-shadow: 0 2px 12px rgba(6, 75, 55, 0.08);
+}
+
+body:has(.festival-hero.theme-flores) .navbar .nav-link {
+    color: #064b37;
+}
+
+body:has(.festival-hero.theme-flores) .navbar .nav-link:hover {
+    color: #bd8b08;
+}
+
+.theme-flores .hero-shell {
+    position: relative;
+    background: linear-gradient(135deg, #fbf7e9 0%, #fffdf3 54%, #f8f5e8 100%);
+    border-color: rgba(36, 74, 50, 0.24);
+    box-shadow: 0 0 0 0.75px rgba(36, 74, 50, 0.08), 0 10px 24px rgba(36, 74, 50, 0.07);
+}
+
+.theme-flores .hero-shell::before,
+.theme-flores .hero-shell::after {
+    background: radial-gradient(ellipse at center, rgba(240, 189, 22, 0.1) 0%, rgba(67, 134, 88, 0.07) 32%, transparent 72%);
+}
+
+.theme-flores .hero-shell::before {
+    top: auto;
+    right: auto;
+    bottom: -48px;
+    left: -65px;
+    width: 350px;
+    height: 240px;
+    opacity: 1;
+    transform: none;
+    z-index: 0;
+    background: url("../images/flores-botanical-corner.svg") left bottom / 350px 240px no-repeat;
+}
+
+.theme-flores .hero-shell::after {
+    top: auto;
+    right: -130px;
+    bottom: -112px;
+    left: auto;
+    width: 285px;
+    height: 205px;
+    opacity: 0.5;
+    transform: scaleX(-1);
+    z-index: 0;
+    background: url("../images/flores-botanical-corner.svg") right bottom / contain no-repeat;
+}
+
+@media (max-width: 768px) {
+    .theme-flores .hero-month-accent {
+        display: grid;
+        right: 0.55rem;
+        bottom: 4.5rem;
+        width: 7rem;
+        height: 4.5rem;
+        font-size: 0.42rem;
+    }
+
+    .theme-flores .hero-shell::before {
+        bottom: -45px;
+        left: -28px;
+        width: 230px;
+        height: 160px;
+        background-size: 230px 160px;
+    }
+
+    .theme-flores .hero-shell::after,
+    .theme-flores .hero-decor-leaves { display: none; }
+
+    .theme-flores .hero-copy h1 { font-size: clamp(2.1rem, 10vw, 3rem); }
+}
+
+.theme-flores .hero-decor-leaves {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.theme-flores .hero-decor-leaves .leaf {
+    position: absolute;
+    width: 1.8rem;
+    height: 4.6rem;
+    border-radius: 100% 0 100% 0;
+    opacity: 0.1;
+    transform-origin: bottom center;
+    background: linear-gradient(145deg, #77a45e, #236747);
+    box-shadow: inset -4px -3px 0 rgba(251, 247, 233, 0.28);
+}
+
+.theme-flores .hero-decor-leaves .leaf::before {
+    position: absolute;
+    top: 8%;
+    left: 50%;
+    width: 1px;
+    height: 86%;
+    background: rgba(255, 253, 243, 0.6);
+    content: "";
+    transform: rotate(-16deg);
+}
+
+.theme-flores .hero-decor-leaves .leaf-1 { bottom: 4%; left: 1%; transform: rotate(-44deg) scale(1.8); }
+.theme-flores .hero-decor-leaves .leaf-2 { bottom: 1%; left: 5%; transform: rotate(-24deg) scale(1.5); }
+.theme-flores .hero-decor-leaves .leaf-3 { bottom: 3%; left: 9%; transform: rotate(18deg) scale(1.35); }
+.theme-flores .hero-decor-leaves .leaf-4 { top: 10%; left: 1%; transform: rotate(-55deg) scale(1.1); }
+.theme-flores .hero-decor-leaves .leaf-5 { top: 22%; right: 1%; transform: rotate(42deg) scale(1.15); }
+.theme-flores .hero-decor-leaves .leaf-6 { bottom: 10%; right: 2%; transform: rotate(36deg) scale(1.3); }
+.theme-flores .hero-decor-leaves .leaf-7 { bottom: 5%; right: 7%; transform: rotate(58deg) scale(1.05); }
+
+.theme-flores .hero-shell::before,
+.theme-flores .hero-shell::after {
+    z-index: 0;
+}
+
+.theme-flores .hero-decor-leaves {
+    z-index: 0;
+}
+
+.theme-flores .hero-shell > .hero-inner,
+.theme-flores .hero-shell > .hero-features,
+.theme-flores .hero-shell > .hero-month-strip {
+    position: relative;
+    z-index: 1;
+}
+
+.theme-flores .hero-month-accent {
+    position: absolute !important;
+    z-index: 2 !important;
+    top: auto;
+    right: 1.2rem;
+    bottom: 5.1rem;
+    width: 12rem;
+    height: 6.4rem;
+    display: grid;
+    place-items: end;
+    color: #064b37;
+    opacity: 0.9;
+    font: 700 0.55rem/1.2 'Segoe UI', Tahoma, sans-serif;
+    letter-spacing: 0.1em;
+    text-align: center;
+    text-shadow: 0 1px #fffdf3;
+}
+
+.theme-flores .hero-month-accent::before {
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: auto;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 0;
+    background: url("../images/flores-city-silhouette.svg") center bottom / contain no-repeat;
+    content: "";
+    opacity: 0.95;
+}
+
+.theme-flores .hero-month-accent::after {
+    top: auto;
+    right: 1rem;
+    bottom: -0.2rem;
+    left: auto;
+    display: grid;
+    width: 100%;
+    height: 1.1rem;
+    border: 0;
+    border-radius: 0;
+    content: "DISCOVER TAGUM";
+    font: italic 600 0.95rem/1 Georgia, 'Times New Roman', serif;
+    letter-spacing: 0.04em;
+    opacity: 0.9;
+}
+
+.theme-flores.month-motion-5 .hero-month-accent {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+}
+
+.theme-flores.month-motion-5 .hero-month-accent::before {
+    animation: accent-petal-bloom 1.8s ease-out both;
+}
+
+@keyframes flores-city-arrive {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 0.9; transform: translateY(0); }
+}
+
+.theme-flores .hero-badge {
+    min-width: auto;
+    padding: 0.55rem 1.15rem;
+    border-radius: 999px;
+    background: linear-gradient(105deg, #d69c08 0%, #f0bd16 55%, #e4aa0a 100%);
+    color: #064b37;
+    font-size: 0.95rem;
+    text-shadow: 0 1px 0 rgba(255, 253, 243, 0.3);
+    box-shadow: 0 5px 13px rgba(175, 128, 0, 0.16);
+}
+
+.theme-flores .hero-badge::before {
+    content: "05 / ";
+    margin-right: 0.35em;
+}
+
+.theme-flores .hero-copy h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(2.1rem, 3.65vw, 3.3rem);
+    line-height: 0.9;
+    letter-spacing: -0.045em;
+    text-transform: uppercase;
+    background: none;
+    color: #064b37;
+    -webkit-text-fill-color: #064b37;
+    overflow-wrap: normal;
+    text-shadow: 0 2px 0 rgba(240, 189, 22, 0.16);
+}
+
+.theme-flores .hero-copy h1 br {
+    display: inline;
+}
+
+.theme-flores .hero-copy h1 br::after {
+    content: " ";
+}
+
+.theme-flores .hero-script {
+    position: relative;
+    display: inline-block;
+    font-size: clamp(1.35rem, 2vw, 1.75rem);
+    color: #d39b05;
+    background: none;
+    -webkit-background-clip: unset;
+}
+
+.theme-flores .hero-script::after {
+    position: absolute;
+    right: -0.08em;
+    bottom: -0.27em;
+    left: 0.08em;
+    height: 0.14em;
+    border-radius: 55% 40% 60% 35%;
+    background: linear-gradient(90deg, #d69c08, #f0bd16 55%, #e4aa0a);
+    clip-path: polygon(0 35%, 16% 58%, 32% 20%, 52% 65%, 72% 26%, 100% 42%, 98% 82%, 75% 66%, 52% 94%, 31% 60%, 12% 86%, 2% 72%);
+    content: "";
+    pointer-events: none;
+}
+
+.theme-flores .hero-meta {
+    color: #064b37;
+    font-weight: 700;
+}
+
+.theme-flores .meta-separator {
+    color: #d39b05;
+}
+
+.theme-flores .hero-description {
+    color: #244a37;
+    max-width: 520px;
+}
+
+.theme-flores .hero-month-event {
+    color: #064b37;
+}
+
+.theme-flores .feature-copy h3,
+.theme-flores .feature-copy p {
+    color: #244a37;
+}
+
+.theme-flores .hero-cta {
+    background: linear-gradient(105deg, #d69c08 0%, #f0bd16 58%, #e4aa0a 100%);
+    border: 1px solid rgba(255, 250, 224, 0.8);
+    color: #064b37;
+    letter-spacing: 0.06em;
+    font-weight: 800;
+    box-shadow: 0 10px 22px rgba(175, 128, 0, 0.2);
+}
+
+.theme-flores .hero-cta {
+    border-radius: 999px;
+}
+
+.theme-flores .hero-cta:hover {
+    background: linear-gradient(110deg, #f5cb32, #ffdf62);
+    color: #064b37;
+    box-shadow: 0 12px 24px rgba(175, 128, 0, 0.26);
+}
+
+.theme-flores .hero-cta span {
+    color: inherit;
+}
+
+.theme-flores .hero-main-image,
+.theme-flores .hero-side-card {
+    border-color: rgba(240, 189, 22, 0.65);
+}
+
+.theme-flores .feature-icon-pink {
+    background: rgba(237, 113, 157, 0.2);
+    color: #bd476b;
+}
+
+.theme-flores .feature-icon-mint {
+    background: rgba(6, 75, 55, 0.12);
+    color: #064b37;
+}
+
+.theme-flores .feature-icon-gold {
+    background: rgba(240, 189, 22, 0.24);
+    color: #a97400;
+}
+
+.theme-flores .feature-copy h3 {
+    color: #064b37;
+}
+
+.theme-flores .feature-copy p {
+    color: rgba(36, 74, 55, 0.92);
+}
+
+.theme-flores .hero-features {
+    border-top-color: rgba(6, 75, 55, 0.18);
+}
+
+.theme-flores .hero-month-strip {
+    margin-inline: -2.1rem;
+    background: linear-gradient(180deg, #086044 0%, #064b37 100%);
+    border-top: 1px solid rgba(240, 189, 22, 0.72);
+    box-shadow: inset 0 1px 0 rgba(255, 251, 224, 0.12);
+}
+
+.theme-flores .hero-month-strip::before {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #f0bd16 0%, #fff0a6 50%, #f0bd16 100%);
+    content: "";
+    pointer-events: none;
+}
+
+.theme-flores .month-list {
+    color: #ffffff;
+}
+
+.theme-flores .month-item:hover,
+.theme-flores .month-item:focus-visible {
+    color: #ffe174;
+}
+
+.theme-flores .month-nav-btn {
+    border-color: rgba(255, 225, 116, 0.86);
+    background: rgba(255, 255, 255, 0.05);
+    color: #ffe174;
+}
+
+.theme-flores .month-nav-btn:hover,
+.theme-flores .month-nav-btn:focus-visible {
+    background: #f0bd16;
+    color: #064b37;
+    transform: translateY(-1px);
+}
+
+
+
+
+
+
+
+
+
+
+
+
 .theme-araw-green .hero-month-strip {
     margin-inline: -2.1rem;
     background: linear-gradient(110deg, #1c6b2e 0%, #2e8b3d 55%, #e07f1f 100%);
@@ -1203,6 +3730,105 @@ html {
     isolation: isolate;
 }
 
+.hero-month-accent {
+    position: absolute;
+    z-index: 1;
+    top: 1.2rem;
+    right: 1.4rem;
+    width: 7rem;
+    height: 7rem;
+    display: grid;
+    place-items: center;
+    color: var(--festival-gold-deep);
+    opacity: 0;
+    pointer-events: none;
+    font-size: 2.4rem;
+    font-family: Georgia, 'Times New Roman', serif;
+    line-height: 1;
+}
+
+.hero-month-accent::before,
+.hero-month-accent::after {
+    position: absolute;
+    content: "";
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    opacity: 0.3;
+}
+
+.hero-month-accent::before { inset: 0.55rem; }
+.hero-month-accent::after { inset: 1.1rem; }
+
+.festival-hero.month-motion .hero-inner,
+.festival-hero.month-motion .hero-features {
+    animation: hero-month-reveal 560ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.festival-hero.month-motion .hero-main-image img,
+.festival-hero.month-motion .hero-side-card img {
+    animation: hero-image-reveal 680ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.festival-hero.month-motion .hero-month-accent {
+    animation: month-accent-arrive 1.8s ease-out both;
+}
+
+.festival-hero.month-motion .hero-month-accent::before {
+    animation: var(--month-accent-animation, accent-lantern-sway) 1.8s ease-out both;
+}
+
+.month-motion-1 .hero-month-accent { --month-accent-symbol: "✦"; --month-accent-animation: accent-lantern-sway; }
+.month-motion-2 .hero-month-accent { --month-accent-symbol: "♪"; --month-accent-animation: accent-rhythm-pulse; }
+.month-motion-3 .hero-month-accent { --month-accent-symbol: "▧"; --month-accent-animation: accent-pattern-draw; }
+.month-motion-4 .hero-month-accent { --month-accent-symbol: "☼"; --month-accent-animation: accent-sunrise; }
+.month-motion-5 .hero-month-accent { --month-accent-symbol: "✿"; --month-accent-animation: accent-petal-bloom; }
+.month-motion-6 .hero-month-accent { --month-accent-symbol: "⌁"; --month-accent-animation: accent-route-trace; }
+.month-motion-7 .hero-month-accent { --month-accent-symbol: "◉"; --month-accent-animation: accent-water-ripple; }
+.month-motion-8 .hero-month-accent { --month-accent-symbol: "❋"; --month-accent-animation: accent-tropical-bloom; }
+.month-motion-9 .hero-month-accent { --month-accent-symbol: "〰"; --month-accent-animation: accent-steam-drift; }
+.month-motion-10 .hero-month-accent { --month-accent-symbol: "⌘"; --month-accent-animation: accent-heritage-draw; }
+.month-motion-11 .hero-month-accent { --month-accent-symbol: "➶"; --month-accent-animation: accent-glide; }
+.month-motion-12 .hero-month-accent { --month-accent-symbol: "✧"; --month-accent-animation: accent-festive-sparkle; }
+
+.festival-hero.month-motion .hero-month-accent::before {
+    content: var(--month-accent-symbol, "✦");
+    display: grid;
+    place-items: center;
+    font-size: 2.4rem;
+    font-weight: 400;
+    border: 0;
+    opacity: 0.5;
+}
+
+@keyframes hero-month-reveal {
+    from { opacity: 0.35; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes hero-image-reveal {
+    from { opacity: 0.5; transform: translateY(8px) scale(1.015); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes month-accent-arrive {
+    0% { opacity: 0; transform: translateY(-8px) scale(0.9) rotate(-8deg); }
+    20% { opacity: 0.34; }
+    100% { opacity: 0.12; transform: translateY(0) scale(1) rotate(0); }
+}
+
+@keyframes accent-lantern-sway { 0%, 100% { transform: rotate(0); } 35% { transform: rotate(10deg); } 70% { transform: rotate(-7deg); } }
+@keyframes accent-rhythm-pulse { 0%, 100% { transform: scale(0.86); } 35%, 70% { transform: scale(1.12); } 50% { transform: scale(0.96); } }
+@keyframes accent-pattern-draw { 0% { clip-path: inset(50% 50%); transform: rotate(-25deg); } 100% { clip-path: inset(0); transform: rotate(0); } }
+@keyframes accent-sunrise { 0% { transform: translateY(9px) scale(0.8); filter: brightness(0.7); } 100% { transform: translateY(0) scale(1); filter: brightness(1.35); } }
+@keyframes accent-petal-bloom { 0% { transform: scale(0.2) rotate(-50deg); } 65% { transform: scale(1.12) rotate(12deg); } 100% { transform: scale(1) rotate(0); } }
+@keyframes accent-route-trace { 0% { clip-path: inset(0 100% 0 0); transform: translateX(-7px); } 100% { clip-path: inset(0); transform: translateX(0); } }
+@keyframes accent-water-ripple { 0% { transform: scale(0.55); text-shadow: 0 0 0 transparent; } 65% { transform: scale(1.08); text-shadow: 0 0 16px currentColor; } 100% { transform: scale(1); text-shadow: 0 0 5px currentColor; } }
+@keyframes accent-tropical-bloom { 0% { transform: rotate(-80deg) scale(0.35); } 100% { transform: rotate(0) scale(1); } }
+@keyframes accent-steam-drift { 0% { transform: translateY(8px) skewX(-12deg); opacity: 0; } 100% { transform: translateY(-5px) skewX(8deg); opacity: 1; } }
+@keyframes accent-heritage-draw { 0% { clip-path: inset(0 0 100%); transform: scaleY(0.5); } 100% { clip-path: inset(0); transform: scaleY(1); } }
+@keyframes accent-glide { 0% { transform: translate(-12px, 8px) rotate(-18deg); } 100% { transform: translate(0, 0) rotate(0); } }
+@keyframes accent-festive-sparkle { 0% { transform: scale(0.2) rotate(-90deg); filter: brightness(0.7); } 55% { transform: scale(1.25) rotate(16deg); filter: brightness(1.7); } 100% { transform: scale(1) rotate(0); filter: brightness(1.2); } }
+
 .hero-shell::before,
 .hero-shell::after {
     content: "";
@@ -1234,7 +3860,7 @@ html {
 }
 
 .hero-copy {
-    padding: 0.5rem 0 0.5rem 0.25rem;
+    padding: 0.5rem 1rem 0.5rem 0.25rem;
 }
 
 .hero-badge {
@@ -1401,6 +4027,11 @@ html {
     box-shadow: inset 0 0 0 2px rgba(255,255,255,0.4);
 }
 
+.feature-icon::before,
+.feature-icon::after {
+    display: none;
+}
+
 .feature-icon-pink {
     background: rgba(241, 170, 201, 0.38);
     color: #9e3f64;
@@ -1451,8 +4082,8 @@ html {
     gap: 0.5rem;
     color: rgba(255, 245, 216, 0.8);
     font-weight: 700;
-    font-size: 0.88rem;
-    letter-spacing: 0.04em;
+    scroll-behavior: smooth;
+    overscroll-behavior-inline: contain;
 }
 
 .month-list .month-item,
@@ -1496,6 +4127,17 @@ html {
     border-radius: 999px;
     background: var(--festival-gold);
     box-shadow: 0 0 12px rgba(243, 213, 122, 0.38);
+}
+
+.month-item:disabled {
+    cursor: not-allowed;
+    opacity: 0.42;
+}
+
+.month-item:focus-visible,
+.month-nav-btn:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
 }
 
 .hero-month-event {
@@ -1637,13 +4279,37 @@ html {
     .month-list {
         font-size: 0.66rem;
         gap: 0.15rem;
-        flex-wrap: wrap;
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+        padding: 0.25rem 0.1rem 0.8rem;
     }
+
+    .month-list .month-item { flex: 0 0 38px; min-height: 38px; }
 
     .month-nav-btn {
         width: 34px;
         height: 34px;
     }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .festival-hero *,
+    .festival-hero *::before,
+    .festival-hero *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .festival-hero.month-motion .hero-inner,
+    .festival-hero.month-motion .hero-features,
+    .festival-hero.month-motion .hero-main-image img,
+    .festival-hero.month-motion .hero-side-card img {
+        animation: none !important;
+    }
+
+    .festival-hero.month-motion .hero-month-accent { display: none; }
 }
 
 .button-group {

@@ -784,7 +784,7 @@ if (isset($_GET['message']) && $currentTab === 'carousel') {
                     <div>
                         <span class="package-dashboard-kicker">Homepage package management</span>
                         <h2>Monthly Hero Packages</h2>
-                        <p>Each month has one complete package with its own copy and three images.</p>
+                        <p>Each month has a preset visual design. Edit its title, tagline, description, highlights, three images, and website visibility here; package edits do not change its colors or style.</p>
                     </div>
                     <span class="package-dashboard-count"><?php echo count($heroPackages); ?> / 12 packages</span>
                 </div>

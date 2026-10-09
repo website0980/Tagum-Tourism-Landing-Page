@@ -11,6 +11,7 @@ if (!function_exists('loadHomepageSettings')) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tagum Tourism</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/monthly-hero-themes.css">
     <link rel="stylesheet" href="css/mobile-navbar.css">
 <?php include 'navbar.php'; ?>
 </head>
@@ -53,11 +54,43 @@ if (!function_exists('loadHomepageSettings')) {
         $heroPackages = loadHeroPackages();
     }
     $heroMonthProfiles = buildHeroMonthProfilesFromPackages($heroPackages, $homepageSettings);
-    $activeHeroProfile = $heroMonthProfiles[(string) $defaultMonth] ?? heroMonthDefaultProfile($homepageSettings);
+    $availableHeroMonths = array_fill_keys(array_keys($heroMonthProfiles), true);
+    if (!isset($heroMonthProfiles[(string) $defaultMonth])) {
+        $availableHeroMonths[(string) $defaultMonth] = true;
+    }
+    $fallbackHeroImages = [
+        'images/Background for slide 1.jpg',
+        'images/Background for slide 2 .jpg',
+        'images/Background for slide 3.jpg',
+    ];
+    foreach ($heroMonthProfiles as &$monthProfile) {
+        $profileImages = $monthProfile['images'] ?? [];
+        $monthProfile['images'] = [];
+        foreach ($fallbackHeroImages as $imageIndex => $fallbackImage) {
+            $monthProfile['images'][] = trim((string) ($profileImages[$imageIndex] ?? '')) ?: $fallbackImage;
+        }
+    }
+    unset($monthProfile);
+
+    // Supply the visual theme for every month; package availability still controls whether it can be selected.
+    foreach (range(1, 12) as $fallbackMonth) {
+        if (!isset($heroMonthProfiles[(string) $fallbackMonth])) {
+            $fallbackProfile = heroMonthDefaultProfile($homepageSettings);
+            $fallbackProfile['theme'] = heroMonthThemeFor($fallbackMonth);
+            $fallbackProfile['features'] = getHeroThemeFeatures($fallbackProfile['theme']);
+            $fallbackProfile['images'] = $fallbackHeroImages;
+            $heroMonthProfiles[(string) $fallbackMonth] = $fallbackProfile;
+        } else {
+            $fixedTheme = heroMonthThemeFor($fallbackMonth);
+            $heroMonthProfiles[(string) $fallbackMonth]['theme'] = $fixedTheme;
+            $heroMonthProfiles[(string) $fallbackMonth]['features'] = getHeroThemeFeatures($fixedTheme);
+        }
+    }
+    $activeHeroProfile = $heroMonthProfiles[(string) $defaultMonth];
     $selectedImages = $activeHeroProfile['images'] ?? [];
-    $featuredImage = htmlspecialchars($selectedImages[0] ?? 'images/Background for slide 1.jpg', ENT_QUOTES, 'UTF-8');
-    $secondaryImage = htmlspecialchars($selectedImages[1] ?? 'images/Background for slide 2 .jpg', ENT_QUOTES, 'UTF-8');
-    $tertiaryImage = htmlspecialchars($selectedImages[2] ?? 'images/Background for slide 3.jpg', ENT_QUOTES, 'UTF-8');
+    $featuredImage = htmlspecialchars($selectedImages[0] ?? $fallbackHeroImages[0], ENT_QUOTES, 'UTF-8');
+    $secondaryImage = htmlspecialchars($selectedImages[1] ?? $fallbackHeroImages[1], ENT_QUOTES, 'UTF-8');
+    $tertiaryImage = htmlspecialchars($selectedImages[2] ?? $fallbackHeroImages[2], ENT_QUOTES, 'UTF-8');
     foreach (range(1, 12) as $packageMonth) {
         $packageProfile = $heroMonthProfiles[(string) $packageMonth] ?? null;
         $carouselImageSets[$packageMonth] = $packageProfile['images'] ?? [];
@@ -65,12 +98,20 @@ if (!function_exists('loadHomepageSettings')) {
     if ($defaultMonth < 1 || $defaultMonth > 12) {
         $defaultMonth = 1;
     }
-    $heroTheme = in_array((string) ($activeHeroProfile['theme'] ?? 'theme-soft'), ['theme-rich', 'theme-soft', 'theme-chinese-new-year', 'theme-musikahan', 'theme-musikahan-blue', 'theme-araw-green'], true)
-        ? (string) $activeHeroProfile['theme']
-        : 'theme-soft';
+    $heroTheme = heroMonthThemeFor($defaultMonth);
+    $activeHeroProfile['theme'] = $heroTheme;
+    $activeHeroProfile['features'] = getHeroThemeFeatures($heroTheme);
+    $heroMonthProfiles[(string) $defaultMonth]['theme'] = $heroTheme;
+    $heroMonthProfiles[(string) $defaultMonth]['features'] = $activeHeroProfile['features'];
     $isChineseNewYearTheme = $heroTheme === 'theme-chinese-new-year';
     $isMusikahanTheme = $heroTheme === 'theme-musikahan' || $heroTheme === 'theme-musikahan-blue';
     $heroTitleLines = $activeHeroProfile['titleLines'] ?? ['FLORES', 'DE MAYO'];
+    if ($heroTheme === 'theme-flores') {
+        $floresTitle = trim(implode(' ', array_map('strval', $heroTitleLines)));
+        if (preg_match('/^(.+?)\s+DE\s+(.+)$/i', $floresTitle, $titleParts)) {
+            $heroTitleLines = [trim($titleParts[1]), 'DE ' . trim($titleParts[2])];
+        }
+    }
     $heroScript = trim((string) ($activeHeroProfile['script'] ?? 'Faith in Bloom.'));
     $heroDescription = trim((string) ($activeHeroProfile['description'] ?? ''));
     $heroCta = trim((string) ($activeHeroProfile['cta'] ?? 'EXPLORE FESTIVAL'));
@@ -81,7 +122,7 @@ if (!function_exists('loadHomepageSettings')) {
     $heroFeatures = $activeHeroProfile['features'] ?? [];
     $heroMonthLabel = strtoupper(date('M', mktime(0, 0, 0, $defaultMonth, 1, 2026)));
     ?>
-    <section class="festival-hero <?php echo htmlspecialchars($heroTheme); ?>" id="home">
+    <section class="festival-hero <?php echo htmlspecialchars($heroTheme); ?> month-motion month-motion-<?php echo (int) $defaultMonth; ?>" id="home">
         <div class="hero-shell">
             <div class="hero-decor hero-decor-cny" aria-hidden="true">
                 <div class="cny-lantern" aria-hidden="true">
@@ -115,9 +156,20 @@ if (!function_exists('loadHomepageSettings')) {
                 <div class="music-note" aria-hidden="true">♩</div>
                 <div class="music-note" aria-hidden="true">♬</div>
             </div>
+            <div class="hero-decor hero-decor-leaves" aria-hidden="true">
+                <div class="leaf leaf-1" aria-hidden="true"></div>
+                <div class="leaf leaf-2" aria-hidden="true"></div>
+                <div class="leaf leaf-3" aria-hidden="true"></div>
+                <div class="leaf leaf-4" aria-hidden="true"></div>
+                <div class="leaf leaf-5" aria-hidden="true"></div>
+                <div class="leaf leaf-6" aria-hidden="true"></div>
+                <div class="leaf leaf-7" aria-hidden="true"></div>
+            </div>
+
+            <div class="hero-month-accent" aria-hidden="true"></div>
             <div class="hero-inner">
                 <div class="hero-copy">
-                    <div class="hero-badge" id="hero-badge"><?php echo htmlspecialchars($heroMonthLabel); ?></div>
+                    <div class="hero-badge" id="hero-badge" aria-live="polite"><?php echo htmlspecialchars($heroMonthLabel); ?></div>
                     <h1 id="hero-title">
                         <?php foreach ($heroTitleLines as $lineIndex => $line): ?>
                             <?php echo htmlspecialchars($line); ?><?php if ($lineIndex !== count($heroTitleLines) - 1) { echo '<br>'; } ?>
@@ -139,14 +191,14 @@ if (!function_exists('loadHomepageSettings')) {
                 <div class="hero-visual" aria-label="Festival imagery">
                     <div class="hero-decor-music-staff" aria-hidden="true"></div>
                     <div class="hero-main-image">
-                        <img src="<?php echo $featuredImage; ?>" alt="Flores de Mayo festival celebration" loading="eager">
+                            <img src="<?php echo $featuredImage; ?>" alt="Featured Tagum tourism image" loading="eager">
                     </div>
                     <div class="hero-side-stack">
-                        <div class="hero-side-card hero-side-card-top">
-                            <img src="<?php echo $secondaryImage; ?>" alt="Festival participant portrait" loading="lazy">
+                        <div class="hero-side-card">
+                            <img src="<?php echo $secondaryImage; ?>" alt="Additional Tagum tourism image" loading="lazy">
                         </div>
-                        <div class="hero-side-card hero-side-card-bottom">
-                            <img src="<?php echo $tertiaryImage; ?>" alt="Church and community scene" loading="lazy">
+                        <div class="hero-side-card">
+                            <img src="<?php echo $tertiaryImage; ?>" alt="Additional Tagum tourism image" loading="lazy">
                         </div>
                     </div>
                 </div>
@@ -169,18 +221,23 @@ if (!function_exists('loadHomepageSettings')) {
                 <?php endforeach; ?>
             </div>
 
-            <div class="hero-month-strip" aria-label="Festival month navigation">
+            <nav class="hero-month-strip" aria-label="Choose a monthly tourism feature">
                 <button class="month-nav-btn" type="button" data-nav="prev" aria-label="Previous month">←</button>
-                <div class="month-list">
+                <div class="month-list" role="group" aria-label="Available months">
                     <?php foreach (range(1, 12) as $monthNo): ?>
                         <?php
-                        $monthEvent = $eventMap[$monthNo][0] ?? ['name' => 'Community festival celebrations', 'date' => ''];
+                        $monthEvent = $eventMap[$monthNo][0] ?? ['name' => '', 'date' => ''];
+                        $monthAvailable = isset($availableHeroMonths[(string) $monthNo]);
                         $monthShort = strtoupper(date('M', mktime(0, 0, 0, $monthNo, 1, 2026)));
                         ?>
                         <button
                             type="button"
                             class="month-item<?php echo $monthNo === $defaultMonth ? ' month-active' : ''; ?>"
                             data-month="<?php echo (int) $monthNo; ?>"
+                            aria-pressed="<?php echo $monthNo === $defaultMonth ? 'true' : 'false'; ?>"
+                            aria-controls="home"
+                            tabindex="<?php echo $monthNo === $defaultMonth ? '0' : '-1'; ?>"
+                            <?php echo $monthAvailable ? '' : 'disabled title="No active monthly hero package"'; ?>
                             data-event-name="<?php echo htmlspecialchars($monthEvent['name'], ENT_QUOTES, 'UTF-8'); ?>"
                             data-event-date="<?php echo htmlspecialchars($monthEvent['date'], ENT_QUOTES, 'UTF-8'); ?>"
                             data-image-main="<?php echo htmlspecialchars($carouselImageSets[$monthNo][0] ?? '', ENT_QUOTES, 'UTF-8'); ?>"
@@ -191,10 +248,11 @@ if (!function_exists('loadHomepageSettings')) {
                     <?php endforeach; ?>
                 </div>
                 <button class="month-nav-btn" type="button" data-nav="next" aria-label="Next month">→</button>
-            </div>
+            </nav>
         </div>
     </section>
     <script type="application/json" id="hero-month-profiles"><?php echo json_encode($heroMonthProfiles, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?></script>
+    <script type="application/json" id="hero-month-themes"><?php echo json_encode(heroMonthThemeMap(), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?></script>
 
     <!-- Explore Section -->
     <section class="explore" id="explore">
@@ -979,13 +1037,14 @@ if (!function_exists('loadHomepageSettings')) {
         const heroFeatures = document.getElementById('hero-features');
         const heroImages = [
             document.querySelector('.hero-main-image img'),
-            document.querySelector('.hero-side-card-top img'),
-            document.querySelector('.hero-side-card-bottom img')
+            document.querySelectorAll('.hero-side-card img')[0],
+            document.querySelectorAll('.hero-side-card img')[1]
         ];
         const prevButton = document.querySelector('.month-nav-btn[data-nav="prev"]');
         const nextButton = document.querySelector('.month-nav-btn[data-nav="next"]');
         const monthNames = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
-        const heroThemes = ['theme-soft', 'theme-rich', 'theme-chinese-new-year', 'theme-musikahan', 'theme-musikahan-blue', 'theme-araw-green'];
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const heroThemes = ['theme-soft', 'theme-rich', 'theme-chinese-new-year', 'theme-musikahan', 'theme-musikahan-blue', 'theme-araw-green', 'theme-earth-fest', 'theme-binuhat', 'theme-pakaradyan', 'theme-youth-fest', 'theme-flores', 'theme-durian-fest', 'theme-kadsag', 'theme-indayog', 'theme-november-fest', 'theme-kabibo'];
         let heroMonthProfiles = {};
         const profilesNode = document.getElementById('hero-month-profiles');
         if (profilesNode) {
@@ -995,26 +1054,75 @@ if (!function_exists('loadHomepageSettings')) {
                 heroMonthProfiles = {};
             }
         }
+        let heroMonthThemes = {};
+        const themesNode = document.getElementById('hero-month-themes');
+        if (themesNode) {
+            try {
+                heroMonthThemes = JSON.parse(themesNode.textContent || '{}');
+            } catch (error) {
+                heroMonthThemes = {};
+            }
+        }
 
-        function setHeroTitle(titleLines) {
+        function setHeroTitle(titleLines, youthTheme, floresTheme) {
             if (!heroTitle || !Array.isArray(titleLines)) return;
             heroTitle.innerHTML = '';
+            if (floresTheme) {
+                const titleText = titleLines.join(' ').trim();
+                const floresParts = titleText.match(/^(.+?)\s+DE\s+(.+)$/i);
+                if (floresParts) titleLines = [floresParts[1], 'DE ' + floresParts[2]];
+            }
             titleLines.forEach(function(line, index) {
                 if (index > 0) {
                     heroTitle.appendChild(document.createElement('br'));
                 }
-                heroTitle.appendChild(document.createTextNode(line));
+
+                const text = String(line);
+                if (!youthTheme) {
+                    heroTitle.appendChild(document.createTextNode(text));
+                    return;
+                }
+
+                const youthPattern = /YOUTH/gi;
+                let cursor = 0;
+                let match;
+                while ((match = youthPattern.exec(text)) !== null) {
+                    heroTitle.appendChild(document.createTextNode(text.slice(cursor, match.index)));
+                    Array.from(match[0]).forEach(function(letter) {
+                        const letterSpan = document.createElement('span');
+                        letterSpan.className = 'youth-title-letter youth-title-letter-' + letter.toLowerCase();
+                        letterSpan.textContent = letter;
+                        heroTitle.appendChild(letterSpan);
+                    });
+                    cursor = match.index + match[0].length;
+                }
+                heroTitle.appendChild(document.createTextNode(text.slice(cursor)));
             });
         }
 
         function applyHeroProfile(profile, selectedButton) {
             if (!profile) return;
+            const monthNumber = selectedButton ? Number(selectedButton.dataset.month) : activeMonth;
+            const fixedTheme = heroMonthThemes[String(monthNumber)];
+            if (fixedTheme) {
+                profile.theme = fixedTheme;
+            }
 
             if (heroSection) {
                 heroThemes.forEach(function(themeClass) {
                     heroSection.classList.remove(themeClass);
                 });
                 heroSection.classList.add(profile.theme || 'theme-soft');
+            }
+
+            // Toggle falling leaves for Earth Fest
+            const leavesDecor = document.querySelector('.hero-decor-leaves');
+            if (leavesDecor) {
+                if (profile.theme === 'theme-earth-fest') {
+                    leavesDecor.classList.add('earth-falling-leaves');
+                } else {
+                    leavesDecor.classList.remove('earth-falling-leaves');
+                }
             }
 
             if (heroScript) heroScript.textContent = profile.script || '';
@@ -1028,7 +1136,7 @@ if (!function_exists('loadHomepageSettings')) {
                 if (meta3) meta3.textContent = profile.meta3 || '';
             }
 
-            setHeroTitle(profile.titleLines || []);
+            setHeroTitle(profile.titleLines || [], profile.theme === 'theme-youth-fest', profile.theme === 'theme-flores');
 
             if (heroMonthEvent) {
                 const monthEventLine = profile.monthEvent || (selectedButton ? selectedButton.dataset.eventName : '') || '';
@@ -1060,50 +1168,97 @@ if (!function_exists('loadHomepageSettings')) {
             }
         }
 
-        function setSelectedMonth(monthNumber) {
+        let selectionSequence = 0;
+        let activeMonth = Number((monthButtons.find((button) => button.classList.contains('month-active')) || {}).dataset?.month || 1);
+
+        function preloadImage(url) {
+            return new Promise((resolve) => {
+                const preloader = new Image();
+                preloader.onload = resolve;
+                preloader.onerror = resolve;
+                preloader.src = url;
+                if (preloader.complete) resolve();
+            });
+        }
+
+        function updateMonthNavigation(selectedButton) {
             monthButtons.forEach((button) => {
-                const isActive = Number(button.dataset.month) === monthNumber;
+                const isActive = button === selectedButton;
                 button.classList.toggle('month-active', isActive);
                 button.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+                button.tabIndex = isActive ? 0 : -1;
             });
-
-            if (heroBadge) {
-                heroBadge.textContent = monthNames[monthNumber - 1];
+            if (selectedButton && window.matchMedia('(max-width: 768px)').matches) {
+                selectedButton.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'nearest', inline: 'center' });
             }
+        }
 
-            const selectedButton = document.querySelector('.month-item[data-month="' + monthNumber + '"]');
+        async function setSelectedMonth(monthNumber, options) {
+            const selectedButton = monthButtons.find((button) => Number(button.dataset.month) === monthNumber);
             const profile = heroMonthProfiles[String(monthNumber)];
-            applyHeroProfile(profile, selectedButton);
+            if (!selectedButton || selectedButton.disabled || !profile || monthNumber < 1 || monthNumber > 12) return;
 
-            if (selectedButton) {
-                const monthImages = [selectedButton.dataset.imageMain, selectedButton.dataset.imageTop, selectedButton.dataset.imageBottom];
-                heroImages.forEach((image, index) => {
-                    if (image && monthImages[index]) image.src = monthImages[index];
-                });
+            profile.theme = heroMonthThemes[String(monthNumber)] || profile.theme;
+            const requestSequence = ++selectionSequence;
+            const imageSources = Array.isArray(profile.images) ? profile.images : [];
+            await Promise.all(imageSources.map(preloadImage));
+            if (requestSequence !== selectionSequence) return;
+
+            activeMonth = monthNumber;
+            updateMonthNavigation(selectedButton);
+            if (heroBadge) heroBadge.textContent = monthNames[monthNumber - 1];
+            applyHeroProfile(profile, selectedButton);
+            if (heroSection) {
+                heroSection.classList.remove('month-motion');
+                heroSection.classList.remove(...Array.from(heroSection.classList).filter((className) => /^month-motion-\d+$/.test(className)));
+                void heroSection.offsetWidth;
+                heroSection.classList.add('month-motion', 'month-motion-' + monthNumber);
             }
+
+            heroImages.forEach((image, index) => {
+                if (image && imageSources[index]) image.src = imageSources[index];
+            });
+            if (options && options.focus) selectedButton.focus();
+        }
+
+        function findAvailableMonth(startMonth, direction) {
+            for (let offset = 1; offset <= 12; offset += 1) {
+                const candidateMonth = ((startMonth - 1 + direction * offset + 120) % 12) + 1;
+                const candidateButton = monthButtons.find((button) => Number(button.dataset.month) === candidateMonth);
+                if (candidateButton && !candidateButton.disabled && heroMonthProfiles[String(candidateMonth)]) return candidateMonth;
+            }
+            return null;
         }
 
         monthButtons.forEach((button) => {
             button.addEventListener('click', function() {
                 setSelectedMonth(Number(this.dataset.month));
             });
+            button.addEventListener('keydown', function(event) {
+                const currentMonth = Number(this.dataset.month);
+                let targetMonth = null;
+                if (event.key === 'ArrowRight' || event.key === 'ArrowDown') targetMonth = findAvailableMonth(currentMonth, 1);
+                if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') targetMonth = findAvailableMonth(currentMonth, -1);
+                if (event.key === 'Home') targetMonth = monthButtons.find((item) => !item.disabled)?.dataset.month;
+                if (event.key === 'End') targetMonth = monthButtons.slice().reverse().find((item) => !item.disabled)?.dataset.month;
+                if (targetMonth !== null && targetMonth !== undefined) {
+                    event.preventDefault();
+                    setSelectedMonth(Number(targetMonth), { focus: true });
+                }
+            });
         });
 
         if (prevButton) {
             prevButton.addEventListener('click', function() {
-                const current = document.querySelector('.month-item.month-active');
-                const activeMonth = current ? Number(current.dataset.month) : 5;
-                const nextMonth = activeMonth <= 1 ? 12 : activeMonth - 1;
-                setSelectedMonth(nextMonth);
+                const previousMonth = findAvailableMonth(activeMonth, -1);
+                if (previousMonth !== null) setSelectedMonth(previousMonth);
             });
         }
 
         if (nextButton) {
             nextButton.addEventListener('click', function() {
-                const current = document.querySelector('.month-item.month-active');
-                const activeMonth = current ? Number(current.dataset.month) : 5;
-                const nextMonth = activeMonth >= 12 ? 1 : activeMonth + 1;
-                setSelectedMonth(nextMonth);
+                const nextMonth = findAvailableMonth(activeMonth, 1);
+                if (nextMonth !== null) setSelectedMonth(nextMonth);
             });
         }
 

@@ -1174,18 +1174,18 @@ function saveHeroPackage(array $data): bool {
         $db = new SQLite3($dbFile);
         $month = max(1, min(12, (int) ($data['month'] ?? 0)));
         $existing = loadHeroPackage($month);
-        $stringFields = ['title', 'script', 'description', 'meta_1', 'meta_2', 'meta_3', 'cta', 'theme', 'image_1', 'image_2', 'image_3'];
+        $stringFields = ['title', 'script', 'description', 'meta_1', 'meta_2', 'meta_3', 'cta', 'image_1', 'image_2', 'image_3'];
         if (!$existing && count(array_filter([$data['image_1'] ?? '', $data['image_2'] ?? '', $data['image_3'] ?? ''], static fn ($path) => $path !== '')) !== 3) {
             $db->close();
             return false;
         }
         if ($existing) {
-            $stmt = $db->prepare('UPDATE hero_packages SET active=?, title=?, script=?, description=?, meta_1=?, meta_2=?, meta_3=?, cta=?, theme=?, image_1=?, image_2=?, image_3=?, updated_at=CURRENT_TIMESTAMP WHERE package_month=?');
+            $stmt = $db->prepare('UPDATE hero_packages SET active=?, title=?, script=?, description=?, meta_1=?, meta_2=?, meta_3=?, cta=?, image_1=?, image_2=?, image_3=?, updated_at=CURRENT_TIMESTAMP WHERE package_month=?');
             $stmt->bindValue(1, (int) $data['active'], SQLITE3_INTEGER);
             foreach ($stringFields as $index => $field) {
                 $stmt->bindValue($index + 2, $data[$field] ?? '', SQLITE3_TEXT);
             }
-            $stmt->bindValue(13, $month, SQLITE3_INTEGER);
+            $stmt->bindValue(12, $month, SQLITE3_INTEGER);
             $stmt->execute();
             $affected = $db->changes();
             $db->close();
@@ -1194,9 +1194,12 @@ function saveHeroPackage(array $data): bool {
         $stmt = $db->prepare('INSERT INTO hero_packages (package_month, active, title, script, description, meta_1, meta_2, meta_3, cta, theme, image_1, image_2, image_3) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
         $stmt->bindValue(1, $month, SQLITE3_INTEGER);
         $stmt->bindValue(2, (int) $data['active'], SQLITE3_INTEGER);
+        $stmt->bindValue(10, 'theme-chinese-new-year', SQLITE3_TEXT);
         foreach ($stringFields as $index => $field) {
-            $stmt->bindValue($index + 3, $data[$field] ?? '', SQLITE3_TEXT);
+            $bindIndex = $index < 7 ? $index + 3 : $index + 4;
+            $stmt->bindValue($bindIndex, $data[$field] ?? '', SQLITE3_TEXT);
         }
+        $stmt->bindValue(10, 'theme-chinese-new-year', SQLITE3_TEXT);
         $stmt->execute();
         $insertedId = $db->lastInsertRowID();
         $db->close();
