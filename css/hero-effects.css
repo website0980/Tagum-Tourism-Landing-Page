@@ -1,0 +1,443 @@
+/* Decorative month-specific hero accents. These layers never participate in layout. */
+.festival-hero .hero-decor-earth-leaves,
+.festival-hero .hero-decor-butterfly,
+.festival-hero .hero-decor-youth-sparks,
+.festival-hero .hero-decor-durian {
+    display: none;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.festival-hero.theme-earth-fest .hero-decor-earth-leaves,
+.festival-hero.theme-binuhat .hero-decor-butterfly,
+.festival-hero.theme-youth-fest .hero-decor-youth-sparks,
+.festival-hero.theme-durian-fest .hero-decor-durian {
+    display: block;
+}
+
+.festival-hero.theme-earth-fest .hero-decor-earth-leaves,
+.festival-hero.theme-binuhat .hero-decor-butterfly,
+.festival-hero.theme-youth-fest .hero-decor-youth-sparks,
+.festival-hero.theme-durian-fest .hero-decor-durian {
+    z-index: 3 !important;
+}
+
+.festival-hero .hero-inner,
+.festival-hero .hero-features,
+.festival-hero .hero-month-strip {
+    position: relative;
+    z-index: 2;
+}
+
+.festival-hero .hero-month-strip {
+    z-index: 10 !important;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* Theme section backdrops were visible outside the rounded shell as side bands. */
+.festival-hero.theme-flores,
+.festival-hero.theme-indayog,
+.festival-hero.theme-kabibo {
+    background: transparent !important;
+}
+
+.festival-hero.theme-flores .hero-shell,
+.festival-hero.theme-indayog .hero-shell,
+.festival-hero.theme-kabibo .hero-shell {
+    overflow: hidden !important;
+}
+
+.festival-hero.theme-indayog .hero-month-strip::after {
+    display: none !important;
+    content: none !important;
+}
+
+.festival-hero.theme-flores .hero-month-accent,
+.festival-hero.theme-indayog .hero-month-accent,
+.festival-hero.theme-kabibo .hero-month-accent {
+    z-index: 2 !important;
+    pointer-events: none;
+}
+
+/* Flores/Indayog/Kabibo had a long “Discover Tagum” seal touching shell borders. */
+.theme-flores .hero-month-accent,
+.theme-indayog .hero-month-accent,
+.theme-kabibo .hero-month-accent {
+    top: 0.7rem !important;
+    right: 0.8rem !important;
+    bottom: auto !important;
+    width: 3.6rem !important;
+    height: 3.6rem !important;
+    display: grid !important;
+    place-items: center !important;
+    overflow: hidden;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    font-size: 1.4rem !important;
+    letter-spacing: 0 !important;
+    text-align: center;
+    text-shadow: none !important;
+    opacity: 0.42;
+}
+
+.theme-flores .hero-month-accent::before,
+.theme-indayog .hero-month-accent::before,
+.theme-kabibo .hero-month-accent::before {
+    inset: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: none !important;
+    content: var(--month-accent-symbol, "✦") !important;
+    display: grid !important;
+    place-items: center !important;
+    font: inherit !important;
+    opacity: 1 !important;
+    filter: none !important;
+}
+
+.theme-flores .hero-month-accent::after,
+.theme-indayog .hero-month-accent::after,
+.theme-kabibo .hero-month-accent::after {
+    content: none !important;
+    display: none !important;
+}
+
+.theme-flores .hero-month-accent { color: #064b37; }
+.theme-indayog .hero-month-accent { color: #d51a83; }
+.theme-kabibo .hero-month-accent { color: #F229A8; }
+
+/* Earth Fest: sparse drifting leaves, confined to the hero edges. */
+.theme-earth-fest .earth-leaf {
+    position: absolute;
+    top: -8%;
+    left: var(--leaf-left);
+    width: var(--leaf-size);
+    height: calc(var(--leaf-size) * 0.58);
+    border-radius: 100% 0 100% 0;
+    background: linear-gradient(135deg, #80bd36, #2e8b3d);
+    opacity: 0;
+    transform: rotate(var(--leaf-rotate));
+    animation: earth-leaf-fall var(--fall-duration) linear var(--fall-delay) infinite;
+}
+
+.theme-earth-fest .earth-leaf-1 { --leaf-left: 8%; --leaf-size: 17px; --leaf-rotate: 20deg; --fall-duration: 8s; --fall-delay: -2s; }
+.theme-earth-fest .earth-leaf-2 { --leaf-left: 24%; --leaf-size: 13px; --leaf-rotate: -35deg; --fall-duration: 10s; --fall-delay: -7s; --leaf-static-top: 22%; background: linear-gradient(135deg, #f7c928, #80bd36); }
+.theme-earth-fest .earth-leaf-3 { --leaf-left: 44%; --leaf-size: 15px; --leaf-rotate: 50deg; --fall-duration: 9s; --fall-delay: -4s; --leaf-static-top: 8%; }
+.theme-earth-fest .earth-leaf-4 { --leaf-left: 63%; --leaf-size: 12px; --leaf-rotate: -15deg; --fall-duration: 11s; --fall-delay: -9s; --leaf-static-top: 36%; background: linear-gradient(135deg, #f7c928, #80bd36); }
+.theme-earth-fest .earth-leaf-5 { --leaf-left: 80%; --leaf-size: 16px; --leaf-rotate: 35deg; --fall-duration: 9.5s; --fall-delay: -5s; --leaf-static-top: 17%; }
+.theme-earth-fest .earth-leaf-6 { --leaf-left: 93%; --leaf-size: 11px; --leaf-rotate: -40deg; --fall-duration: 8.5s; --fall-delay: -1s; --leaf-static-top: 43%; background: linear-gradient(135deg, #f7c928, #80bd36); }
+.theme-earth-fest .earth-leaf-7 { --leaf-left: 34%; --leaf-size: 10px; --leaf-rotate: 15deg; --fall-duration: 12s; --fall-delay: -11s; --leaf-static-top: 50%; }
+.theme-earth-fest .earth-leaf-8 { --leaf-left: 73%; --leaf-size: 13px; --leaf-rotate: -25deg; --fall-duration: 10.5s; --fall-delay: -6s; --leaf-static-top: 28%; background: linear-gradient(135deg, #f7c928, #80bd36); }
+
+@keyframes earth-leaf-fall {
+    0% { opacity: 0; transform: translate3d(0, -5vh, 0) rotate(var(--leaf-rotate)); }
+    12% { opacity: 0.72; }
+    88% { opacity: 0.62; }
+    100% { opacity: 0; transform: translate3d(34px, 105vh, 0) rotate(calc(var(--leaf-rotate) + 300deg)); }
+}
+
+/* Binuhat: jewel-toned butterfly silhouette with a restrained wing flutter. */
+.theme-binuhat .hero-decor-butterfly {
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    overflow: hidden;
+    opacity: 1;
+}
+
+.theme-binuhat .butterfly-flight {
+    position: absolute;
+    top: 5%;
+    left: 21%;
+    width: clamp(80px, 11vw, 132px);
+    height: clamp(80px, 11vw, 132px);
+    transform-origin: center;
+    animation: butterfly-flight 7s ease-in-out infinite;
+}
+
+.theme-binuhat .butterfly-wing {
+    position: absolute;
+    top: 18%;
+    width: 46%;
+    height: 64%;
+    border: 1px solid rgba(255, 255, 255, 0.68);
+    background: radial-gradient(ellipse at 65% 35%, rgba(255, 152, 0, 0.65) 0 13%, transparent 15%), radial-gradient(ellipse at 35% 70%, rgba(255, 255, 255, 0.7) 0 9%, transparent 11%), linear-gradient(145deg, #e651a8 0%, #7b1fa2 48%, #3f73b8 100%);
+    box-shadow: inset 0 0 0 5px rgba(255, 255, 255, 0.16), 0 5px 18px rgba(74, 20, 140, 0.16);
+}
+
+.theme-binuhat .butterfly-wing-left {
+    left: 2%;
+    border-radius: 90% 22% 72% 28%;
+    transform-origin: 100% 58%;
+    animation: butterfly-flutter-left 0.55s ease-in-out infinite alternate;
+}
+
+.theme-binuhat .butterfly-wing-right {
+    right: 2%;
+    border-radius: 22% 90% 28% 72%;
+    transform-origin: 0 58%;
+    animation: butterfly-flutter-right 0.55s ease-in-out infinite alternate;
+}
+
+.theme-binuhat .butterfly-body {
+    position: absolute;
+    top: 28%;
+    left: 48%;
+    width: 5px;
+    height: 48%;
+    border-radius: 50%;
+    background: linear-gradient(#4a148c, #ff6f00);
+    transform: rotate(7deg);
+}
+
+.theme-binuhat .butterfly-antennae {
+    position: absolute;
+    top: 18%;
+    left: 48%;
+    width: 14px;
+    height: 18px;
+    border-top: 1.5px solid #4a148c;
+    border-radius: 50%;
+    transform: rotate(-18deg);
+}
+
+@keyframes butterfly-flutter-left {
+    from { transform: rotateY(0) rotate(-7deg); }
+    to { transform: rotateY(52deg) rotate(-2deg); }
+}
+
+@keyframes butterfly-flutter-right {
+    from { transform: rotateY(0) rotate(7deg); }
+    to { transform: rotateY(-52deg) rotate(2deg); }
+}
+
+@keyframes butterfly-flight {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(-4deg); }
+    24% { transform: translate3d(8vw, 8vh, 0) rotate(5deg); }
+    52% { transform: translate3d(19vw, 17vh, 0) rotate(-7deg); }
+    78% { transform: translate3d(31vw, 28vh, 0) rotate(4deg); }
+}
+
+/* Youth Festival: small celebratory stars complement the existing multicolor title. */
+.theme-youth-fest .hero-decor-youth-sparks {
+    inset: 0;
+    z-index: 3;
+    overflow: visible;
+}
+
+.theme-youth-fest .youth-spark {
+    position: absolute;
+    color: #ed5b42;
+    font-size: clamp(14px, 2vw, 25px);
+    opacity: 0.72;
+    text-shadow: 0 2px 8px rgba(239, 79, 145, 0.22);
+    animation: youth-spark-rise var(--spark-duration, 3.6s) ease-in-out var(--spark-delay, 0s) infinite;
+}
+
+.theme-youth-fest .youth-spark-1 { left: 4%; top: 47%; color: #ef4f91; --spark-delay: -1.2s; }
+.theme-youth-fest .youth-spark-2 { left: 46%; top: 34%; color: #e3ad00; font-size: clamp(11px, 1.5vw, 18px); --spark-delay: -2.5s; }
+.theme-youth-fest .youth-spark-3 { right: 5%; top: 55%; color: #32a9d8; --spark-delay: -0.4s; }
+.theme-youth-fest .youth-spark-4 { left: 20%; top: 20%; color: #80bd36; --spark-duration: 2.8s; --spark-delay: -0.8s; }
+.theme-youth-fest .youth-spark-5 { left: 57%; top: 63%; color: #ef4f91; --spark-duration: 4.2s; --spark-delay: -3.3s; }
+.theme-youth-fest .youth-spark-6 { right: 18%; top: 25%; color: #f7c928; --spark-duration: 3.1s; --spark-delay: -1.7s; }
+.theme-youth-fest .youth-spark-7 { left: 31%; top: 72%; color: #42bde8; --spark-duration: 4.7s; --spark-delay: -2.2s; }
+.theme-youth-fest .youth-spark-8 { right: 32%; top: 16%; color: #ed5b42; --spark-duration: 3.4s; --spark-delay: -0.2s; }
+.theme-youth-fest .youth-spark-9 { left: 72%; top: 70%; color: #80bd36; --spark-duration: 2.9s; --spark-delay: -2.8s; }
+.theme-youth-fest .youth-spark-10 { left: 11%; top: 66%; color: #f7c928; --spark-duration: 4.1s; --spark-delay: -1.5s; }
+
+.theme-youth-fest .youth-spark-4,
+.theme-youth-fest .youth-spark-5,
+.theme-youth-fest .youth-spark-6,
+.theme-youth-fest .youth-spark-7,
+.theme-youth-fest .youth-spark-8,
+.theme-youth-fest .youth-spark-9,
+.theme-youth-fest .youth-spark-10 {
+    font-size: clamp(10px, 1.3vw, 16px);
+}
+
+@keyframes youth-spark-rise {
+    0%, 100% { opacity: 0.2; transform: translateY(8px) scale(0.82) rotate(-12deg); }
+    50% { opacity: 0.78; transform: translateY(-8px) scale(1.08) rotate(12deg); }
+}
+
+/* Durian Festival: a floating spiky fruit emblem and orbiting leaves. */
+.theme-durian-fest .hero-decor-durian {
+    inset: 0;
+    z-index: 3;
+    animation: none;
+}
+
+.theme-durian-fest .hero-decor-durian .durian-fruit {
+    position: absolute;
+    top: 10%;
+    left: 78%;
+    right: auto;
+    bottom: auto;
+    width: 96px;
+    height: 96px;
+    overflow: visible;
+    transform-origin: center;
+    animation: durian-fruit-bob 3s ease-in-out infinite;
+}
+
+.theme-durian-fest .durian-fruit {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    clip-path: polygon(50% 0%, 56% 12%, 67% 3%, 68% 17%, 82% 8%, 78% 23%, 96% 20%, 87% 35%, 100% 44%, 87% 53%, 98% 67%, 81% 69%, 87% 86%, 70% 80%, 63% 98%, 51% 86%, 41% 100%, 35% 84%, 19% 91%, 23% 74%, 5% 78%, 15% 62%, 0 50%, 14% 41%, 4% 26%, 22% 27%, 18% 10%, 34% 19%, 41% 3%);
+    background: linear-gradient(145deg, #80bd36 0%, #4a7c23 58%, #2d5016 100%);
+    color: #385d12;
+    font-size: 0;
+    filter: drop-shadow(0 3px 5px rgba(45, 80, 22, 0.28));
+}
+
+.theme-durian-fest .hero-decor-durian .durian-fruit::before {
+    position: absolute;
+    inset: 21%;
+    border: 2px solid rgba(74, 124, 35, 0.8);
+    border-radius: 48% 52% 50% 50%;
+    background: radial-gradient(circle at 35% 25%, #fff1a8 0 7%, transparent 8%), linear-gradient(135deg, #ffd700, #b6ce38 65%, #83a928);
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.38);
+    content: "";
+}
+
+.theme-durian-fest .durian-leaf {
+    position: absolute;
+    top: 4px;
+    left: 34px;
+    width: 16px;
+    height: 25px;
+    border-radius: 100% 0 100% 0;
+    background: linear-gradient(145deg, #80bd36, #2d5016);
+    transform: rotate(35deg);
+}
+
+@keyframes durian-fruit-bob {
+    0%, 100% { transform: translateY(0) rotate(-4deg); }
+    50% { transform: translateY(-8px) rotate(4deg); }
+}
+
+/* December: staggered fireworks pop behind the slogan, inside its existing box. */
+.theme-kabibo .hero-script {
+    position: relative;
+    z-index: 1;
+    isolation: isolate;
+}
+
+.theme-kabibo .hero-script-text {
+    position: relative;
+    z-index: 1;
+    -webkit-text-fill-color: #F229A8;
+}
+
+.theme-kabibo .hero-script-fireworks {
+    position: absolute;
+    z-index: -1;
+    inset: -0.45em -0.1em;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.theme-kabibo .firework {
+    position: absolute;
+    top: var(--burst-top);
+    left: var(--burst-left);
+    width: var(--burst-size);
+    aspect-ratio: 1;
+    color: var(--burst-color);
+    opacity: 0;
+    animation: kabibo-firework-pop 2.8s ease-out var(--burst-delay) infinite;
+}
+
+.theme-kabibo .firework-1 { --burst-left: 33%; --burst-top: 48%; --burst-size: 30px; --burst-color: #F229A8; --burst-delay: 0s; }
+.theme-kabibo .firework-2 { --burst-left: 52%; --burst-top: 49%; --burst-size: 23px; --burst-color: #9B5DE5; --burst-delay: 0.95s; }
+.theme-kabibo .firework-3 { --burst-left: 23%; --burst-top: 52%; --burst-size: 17px; --burst-color: #F229A8; --burst-delay: 1.8s; }
+
+.theme-kabibo .firework i {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 2px;
+    height: 32%;
+    border-radius: 99px;
+    background: linear-gradient(to top, currentColor, rgba(255, 255, 255, 0.9));
+    transform-origin: 50% 0;
+    box-shadow: 0 0 6px currentColor;
+}
+
+.theme-kabibo .firework i:nth-child(1) { transform: rotate(0deg) translateY(-50%); }
+.theme-kabibo .firework i:nth-child(2) { transform: rotate(45deg) translateY(-50%); }
+.theme-kabibo .firework i:nth-child(3) { transform: rotate(90deg) translateY(-50%); }
+.theme-kabibo .firework i:nth-child(4) { transform: rotate(135deg) translateY(-50%); }
+.theme-kabibo .firework i:nth-child(5) { transform: rotate(180deg) translateY(-50%); }
+.theme-kabibo .firework i:nth-child(6) { transform: rotate(225deg) translateY(-50%); }
+.theme-kabibo .firework i:nth-child(7) { transform: rotate(270deg) translateY(-50%); }
+.theme-kabibo .firework i:nth-child(8) { transform: rotate(315deg) translateY(-50%); }
+
+@keyframes kabibo-firework-pop {
+    0% { opacity: 0; transform: translateY(9px) scale(0.12); }
+    16% { opacity: 0.85; transform: translateY(0) scale(1); }
+    48% { opacity: 0.5; transform: translateY(-5px) scale(0.82); }
+    70%, 100% { opacity: 0; transform: translateY(-10px) scale(0.5); }
+}
+
+/* Avoid covering the headline or images on compact layouts. */
+@media (max-width: 768px) {
+    .theme-earth-fest .hero-decor-earth-leaves { opacity: 0.55; }
+        .theme-binuhat .butterfly-flight { top: 8%; left: 38%; width: 54px; height: 54px; }
+    .theme-binuhat .butterfly-flight {
+        animation-name: butterfly-flight-mobile;
+    }
+    .theme-binuhat .hero-decor-butterfly { opacity: 0.88; }
+    .theme-youth-fest .youth-spark-2,
+    .theme-youth-fest .youth-spark-7,
+    .theme-youth-fest .youth-spark-9 { display: none; }
+    .theme-durian-fest .hero-decor-durian .durian-fruit { top: 34%; left: 74%; width: 74px; height: 74px; }
+    .theme-kabibo .firework-1 { --burst-left: 27%; --burst-top: 50%; --burst-size: 20px; }
+    .theme-kabibo .firework-2 { --burst-left: 72%; --burst-top: 50%; --burst-size: 17px; }
+    .theme-kabibo .firework-3 { display: none; }
+}
+
+@keyframes butterfly-flight-mobile {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(-4deg); }
+        28% { transform: translate3d(5vw, 13vh, 0) rotate(5deg); }
+        58% { transform: translate3d(17vw, 35vh, 0) rotate(-7deg); }
+        82% { transform: translate3d(23vw, 58vh, 0) rotate(4deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .theme-earth-fest .earth-leaf,
+    .theme-binuhat .butterfly-wing,
+    .theme-binuhat .butterfly-flight,
+    .theme-youth-fest .youth-spark,
+    .theme-durian-fest .hero-decor-durian .durian-fruit,
+    .theme-kabibo .hero-script-fireworks .firework {
+        animation: none;
+    }
+
+    .theme-earth-fest .earth-leaf {
+        top: var(--leaf-static-top, 12%);
+        left: var(--leaf-left);
+        opacity: 0.42;
+        transform: rotate(var(--leaf-rotate));
+    }
+
+    .theme-binuhat .butterfly-wing {
+        animation: none;
+    }
+
+    .theme-binuhat .butterfly-flight { animation: none; transform: none; top: 5%; left: 21%; }
+    .theme-durian-fest .hero-decor-durian .durian-fruit { animation: none; }
+    .theme-youth-fest .youth-spark { opacity: 0.48; }
+    .theme-kabibo .hero-script-fireworks .firework { opacity: 0.42; transform: scale(0.8); }
+}
+

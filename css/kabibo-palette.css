@@ -1,0 +1,169 @@
+/* December Kabibo palette overrides. Color values only; geometry remains defined by the existing theme. */
+.festival-hero.theme-kabibo {
+    --festival-shell-bg: #101D32;
+    --festival-shell-border: rgba(242, 41, 168, 0.5);
+    --festival-green-deep: #244A78;
+    --festival-green-mid: #244A78;
+    --festival-green-soft: #9B5DE5;
+    --festival-green-text: #ffffff;
+    --festival-gold: #F229A8;
+    --festival-gold-deep: #9B5DE5;
+    --festival-gold-soft: #9B5DE5;
+    --festival-cream: #101D32;
+    --festival-muted: #9B5DE5;
+    background-color: #101D32;
+    background-image: radial-gradient(ellipse at 15% 78%, rgba(242, 41, 168, 0.12), transparent 29%), radial-gradient(ellipse at 88% 75%, rgba(155, 93, 229, 0.11), transparent 31%);
+}
+
+.theme-kabibo .hero-shell {
+    background: linear-gradient(135deg, #101D32 0%, #244A78 55%, #244A78 100%);
+    border-color: rgba(242, 41, 168, 0.4);
+    box-shadow: 0 0 0 0.75px rgba(242, 41, 168, 0.12), 0 10px 24px rgba(16, 29, 50, 0.1);
+}
+
+.theme-kabibo .hero-shell::before,
+.theme-kabibo .hero-shell::after {
+    background: radial-gradient(circle at center, rgba(242, 41, 168, 0.15) 0%, rgba(155, 93, 229, 0.1) 45%, transparent 72%);
+}
+
+.theme-kabibo .hero-badge {
+    background: linear-gradient(135deg, #244A78, #244A78);
+}
+
+.theme-kabibo .hero-copy h1 {
+    background: linear-gradient(105deg, #9B5DE5 0%, #9B5DE5 48%, #F229A8 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+}
+
+.theme-kabibo .hero-script,
+.theme-kabibo .hero-month-event {
+    color: #F229A8;
+}
+
+.theme-kabibo .hero-script {
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.theme-kabibo .hero-meta {
+    color: #9B5DE5;
+}
+
+.theme-kabibo .meta-separator {
+    color: #F229A8;
+}
+
+.theme-kabibo .hero-cta {
+    background: linear-gradient(110deg, #244A78 0%, #244A78 100%);
+    border-color: rgba(155, 93, 229, 0.75);
+    box-shadow: 0 10px 22px rgba(16, 29, 50, 0.22);
+}
+
+.theme-kabibo .hero-cta:hover {
+    background: linear-gradient(110deg, #244A78, #9B5DE5);
+    color: #fff;
+    box-shadow: 0 12px 24px rgba(155, 93, 229, 0.3);
+}
+
+.theme-kabibo .hero-main-image,
+.theme-kabibo .hero-side-card {
+    border-color: rgba(36, 74, 120, 0.38);
+}
+
+.theme-kabibo .feature-icon-pink {
+    background: rgba(242, 41, 168, 0.16);
+    color: #F229A8;
+}
+
+.theme-kabibo .feature-icon-mint {
+    background: rgba(155, 93, 229, 0.14);
+    color: #9B5DE5;
+}
+
+.theme-kabibo .feature-icon-gold {
+    background: rgba(242, 41, 168, 0.18);
+    color: #9B5DE5;
+}
+
+.theme-kabibo .hero-features {
+    border-top-color: rgba(155, 93, 229, 0.24);
+}
+
+.theme-kabibo .hero-month-strip {
+    background: linear-gradient(110deg, #101D32 0%, #244A78 55%, #101D32 100%);
+    border-top-color: rgba(242, 41, 168, 0.55);
+}
+
+.theme-kabibo .hero-month-strip::before,
+.theme-kabibo .hero-month-strip::after {
+    display: none !important;
+}
+
+.theme-kabibo .month-item:hover,
+.theme-kabibo .month-item:focus-visible {
+    color: #F229A8;
+}
+
+.theme-kabibo .month-item.month-active,
+.theme-kabibo .month-active {
+    color: #fff !important;
+}
+
+.theme-kabibo .month-item.month-active::after,
+.theme-kabibo .month-active::after {
+    background: #fff;
+    box-shadow: 0 0 12px rgba(155, 93, 229, 0.38);
+}
+
+.theme-kabibo .month-nav-btn {
+    border-color: rgba(155, 93, 229, 0.8);
+    color: #9B5DE5;
+}
+
+.theme-kabibo .month-nav-btn:hover,
+.theme-kabibo .month-nav-btn:focus-visible {
+    background: #9B5DE5;
+    color: #101D32;
+}
+
+body:has(.festival-hero.theme-kabibo) .navbar {
+    background: #fff;
+}
+
+body:has(.festival-hero.theme-kabibo) .navbar .nav-link {
+    color: var(--dark-gray);
+}
+
+body:has(.festival-hero.theme-kabibo) .navbar .nav-link:hover {
+    color: var(--dark-green);
+}
+
+body:has(.festival-hero.theme-kabibo) .hamburger span {
+    background: var(--dark-green);
+}
+
+body:has(.festival-hero.theme-kabibo) .hamburger:hover {
+    background: rgba(0, 0, 0, 0.05);
+}
+
+@media (max-width: 991px) {
+    body:has(.festival-hero.theme-kabibo) .nav-menu {
+        background: rgba(255, 255, 255, 0.98) !important;
+    }
+
+    body:has(.festival-hero.theme-kabibo) .nav-menu .nav-link {
+        color: var(--dark-gray) !important;
+    }
+
+    body:has(.festival-hero.theme-kabibo) .nav-menu .nav-link:hover,
+    body:has(.festival-hero.theme-kabibo) .nav-menu .nav-link:active {
+        background: #eef6f1 !important;
+        color: var(--dark-green) !important;
+    }
+
+    body:has(.festival-hero.theme-kabibo) .navbar .hamburger span {
+        background: var(--dark-green) !important;
+    }
+}

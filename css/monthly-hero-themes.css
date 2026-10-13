@@ -683,24 +683,26 @@ body:has(.festival-hero.theme-kadsag) .navbar .nav-link:hover { color:var(--dark
 .theme-kabibo .hero-badge { min-width:auto;padding:.55rem 1.15rem;border-radius:999px;background:linear-gradient(135deg,#1e3a5f,#2d4a6f);color:#fff;font-size:.95rem; }
 .theme-kabibo .hero-copy h1 { font-size:clamp(3.2rem,6vw,5.5rem);line-height:.95;letter-spacing:-.03em;background:linear-gradient(105deg,#1e3a5f 0%,#2d4a6f 48%,#ffa500 100%);background-clip:text;-webkit-background-clip:text;color:transparent; }
 .theme-kabibo .hero-script { font-size:clamp(1.35rem,2vw,1.75rem);color:#ffa500;background:none;-webkit-background-clip:unset; }
-.theme-kabibo .hero-meta { color:#4a5f7f;font-weight:700; }
-.theme-kabibo .meta-separator { color:#ff8c00; }
+.theme-kabibo .hero-meta { color:#9B5DE5;font-weight:700; }
+.theme-kabibo .meta-separator { color:#F229A8; }
 .theme-kabibo .hero-description { color:#e0e0e0;max-width:520px; }
-.theme-kabibo .hero-month-event { color:#ffa500; }
-.theme-kabibo .hero-cta { background:linear-gradient(110deg,#1e3a5f 0%,#2d4a6f 100%);border:1px solid rgba(255,255,255,.3);color:#fff;letter-spacing:.06em;font-weight:800;box-shadow:0 10px 22px rgba(30,58,95,.22); }
-.theme-kabibo .hero-cta:hover { background:linear-gradient(110deg,#2d4a6f,#ffa500);color:#0a1628;box-shadow:0 12px 24px rgba(45,79,111,.3); }
-.theme-kabibo .hero-main-image,.theme-kabibo .hero-side-card { border-color:rgba(45,79,111,.38); }
-.theme-kabibo .feature-icon-pink { background:rgba(74,95,127,.16);color:#2d4a6f; }
-.theme-kabibo .feature-icon-mint { background:rgba(255,140,0,.14);color:#ff8c00; }
-.theme-kabibo .feature-icon-gold { background:rgba(255,204,51,.24);color:#1e3a5f; }
+.theme-kabibo .hero-month-event { color:#F229A8; }
+.theme-kabibo .hero-cta { background:linear-gradient(110deg,#244A78 0%,#244A78 100%);border:1px solid rgba(155,93,229,.75);color:#fff;letter-spacing:.06em;font-weight:800;box-shadow:0 10px 22px rgba(16,29,50,.22); }
+.theme-kabibo .hero-cta:hover { background:linear-gradient(110deg,#244A78,#9B5DE5);color:#fff;box-shadow:0 12px 24px rgba(155,93,229,.3); }
+.theme-kabibo .hero-main-image,.theme-kabibo .hero-side-card { border-color:rgba(36,74,120,.38); }
+.theme-kabibo .feature-icon-pink { background:rgba(242,41,168,.16);color:#F229A8; }
+.theme-kabibo .feature-icon-mint { background:rgba(155,93,229,.14);color:#9B5DE5; }
+.theme-kabibo .feature-icon-gold { background:rgba(242,41,168,.18);color:#9B5DE5; }
 .theme-kabibo .feature-copy h3 { color:#fff; }
 .theme-kabibo .feature-copy p { color:rgba(224,224,224,.9); }
-.theme-kabibo .hero-features { border-top-color:rgba(45,79,111,.24); }
-.theme-kabibo .hero-month-strip { margin-inline:-2.1rem;background:linear-gradient(110deg,#1e3a5f 0%,#2d4a6f 55%,#ffa500 100%);border-top:1px solid rgba(255,165,0,.55); }
+.theme-kabibo .hero-features { border-top-color:rgba(155,93,229,.24); }
+.theme-kabibo .hero-month-strip { margin-inline:-2.1rem;background:linear-gradient(110deg,#101D32 0%,#244A78 55%,#101D32 100%);border-top:1px solid rgba(242,41,168,.55); }
 .theme-kabibo .month-list { color:#fff; }
-.theme-kabibo .month-item:hover,.theme-kabibo .month-item:focus-visible { color:#ffcc33; }
-.theme-kabibo .month-nav-btn { border-color:rgba(255,204,51,.8);background:rgba(255,255,255,.05);color:#ffa500; }
-.theme-kabibo .month-nav-btn:hover,.theme-kabibo .month-nav-btn:focus-visible { background:#ffa500;color:#0a1628;transform:translateY(-1px); }
+.theme-kabibo .month-item:hover,.theme-kabibo .month-item:focus-visible { color:#F229A8; }
+.theme-kabibo .month-item.month-active,.theme-kabibo .month-active { color:#F229A8 !important; }
+.theme-kabibo .month-item.month-active::after,.theme-kabibo .month-active::after { background:#F229A8;box-shadow:0 0 12px rgba(155,93,229,.38); }
+.theme-kabibo .month-nav-btn { border-color:rgba(155,93,229,.8);background:rgba(255,255,255,.05);color:#9B5DE5; }
+.theme-kabibo .month-nav-btn:hover,.theme-kabibo .month-nav-btn:focus-visible { background:#9B5DE5;color:#101D32;transform:translateY(-1px); }
 
 /* Kadsag Festival — warm earth tones and terracotta */
 .festival-hero.theme-kadsag {
@@ -930,37 +932,44 @@ body:has(.festival-hero.theme-indayog) .hero-month-strip { position:relative;z-i
 
 /* Kabibo Festival & Fireworks — night life theme */
 .festival-hero.theme-kabibo {
-    --festival-shell-bg: #0a1628;
-    --festival-shell-border: rgba(255, 165, 0, 0.5);
-    --festival-green-deep: #1e3a5f;
-    --festival-green-mid: #2d4a6f;
-    --festival-green-soft: #4a5f7f;
+    --festival-shell-bg: #101D32;
+    --festival-shell-border: rgba(242, 41, 168, 0.5);
+    --festival-green-deep: #244A78;
+    --festival-green-mid: #244A78;
+    --festival-green-soft: #9B5DE5;
     --festival-green-text: #ffffff;
+    --festival-gold: #F229A8;
+    --festival-gold-deep: #9B5DE5;
+    --festival-gold-soft: #9B5DE5;
+    --festival-cream: #101D32;
+    --festival-muted: #9B5DE5;
 }
 
-.theme-kabibo .hero-shell { background: linear-gradient(135deg, #0a1628 0%, #1a2f4a 55%, #2d4a6f 100%); border-color: rgba(255,165,0,.4); box-shadow: 0 0 0 .75px rgba(255,165,0,.12), 0 10px 24px rgba(30,58,95,.1); }
-.theme-kabibo .hero-shell::before,.theme-kabibo .hero-shell::after { background: radial-gradient(circle at center,rgba(255,165,0,.15) 0%,rgba(255,204,51,.1) 45%,transparent 72%); }
-.theme-kabibo .hero-badge { min-width:auto;padding:.55rem 1.15rem;border-radius:999px;background:linear-gradient(135deg,#1e3a5f,#2d4a6f);color:#fff;font-size:.95rem; }
-.theme-kabibo .hero-copy h1 { font-size:clamp(3.2rem,6vw,5.5rem);line-height:.95;letter-spacing:-.03em;background:linear-gradient(105deg,#1e3a5f 0%,#2d4a6f 48%,#ffa500 100%);background-clip:text;-webkit-background-clip:text;color:transparent; }
-.theme-kabibo .hero-script { font-size:clamp(1.35rem,2vw,1.75rem);color:#ffa500;background:none;-webkit-background-clip:unset; }
-.theme-kabibo .hero-meta { color:#4a5f7f;font-weight:700; }
-.theme-kabibo .meta-separator { color:#ff8c00; }
+.theme-kabibo .hero-shell { background: linear-gradient(135deg, #101D32 0%, #244A78 55%, #244A78 100%); border-color: rgba(242,41,168,.4); box-shadow: 0 0 0 .75px rgba(242,41,168,.12), 0 10px 24px rgba(16,29,50,.1); }
+.theme-kabibo .hero-shell::before,.theme-kabibo .hero-shell::after { background: radial-gradient(circle at center,rgba(242,41,168,.15) 0%,rgba(155,93,229,.1) 45%,transparent 72%); }
+.theme-kabibo .hero-badge { min-width:auto;padding:.55rem 1.15rem;border-radius:999px;background:linear-gradient(135deg,#244A78,#244A78);color:#fff;font-size:.95rem; }
+.theme-kabibo .hero-copy h1 { font-size:clamp(3.2rem,6vw,5.5rem);line-height:.95;letter-spacing:-.03em;background:linear-gradient(105deg,#9B5DE5 0%,#9B5DE5 48%,#F229A8 100%);background-clip:text;-webkit-background-clip:text;color:transparent; }
+.theme-kabibo .hero-script { font-size:clamp(1.35rem,2vw,1.75rem);color:#F229A8;background:none;-webkit-background-clip:unset; }
+.theme-kabibo .hero-meta { color:#9B5DE5;font-weight:700; }
+.theme-kabibo .meta-separator { color:#F229A8; }
 .theme-kabibo .hero-description { color:#e0e0e0;max-width:520px; }
-.theme-kabibo .hero-month-event { color:#ffa500; }
-.theme-kabibo .hero-cta { background:linear-gradient(110deg,#1e3a5f 0%,#2d4a6f 100%);border:1px solid rgba(255,255,255,.3);color:#fff;letter-spacing:.06em;font-weight:800;box-shadow:0 10px 22px rgba(30,58,95,.22); }
-.theme-kabibo .hero-cta:hover { background:linear-gradient(110deg,#2d4a6f,#ffa500);color:#0a1628;box-shadow:0 12px 24px rgba(45,79,111,.3); }
-.theme-kabibo .hero-main-image,.theme-kabibo .hero-side-card { border-color:rgba(45,79,111,.38); }
-.theme-kabibo .feature-icon-pink { background:rgba(74,95,127,.16);color:#2d4a6f; }
-.theme-kabibo .feature-icon-mint { background:rgba(255,140,0,.14);color:#ff8c00; }
-.theme-kabibo .feature-icon-gold { background:rgba(255,204,51,.24);color:#1e3a5f; }
+.theme-kabibo .hero-month-event { color:#F229A8; }
+.theme-kabibo .hero-cta { background:linear-gradient(110deg,#244A78 0%,#244A78 100%);border:1px solid rgba(155,93,229,.75);color:#fff;letter-spacing:.06em;font-weight:800;box-shadow:0 10px 22px rgba(16,29,50,.22); }
+.theme-kabibo .hero-cta:hover { background:linear-gradient(110deg,#244A78,#9B5DE5);color:#fff;box-shadow:0 12px 24px rgba(155,93,229,.3); }
+.theme-kabibo .hero-main-image,.theme-kabibo .hero-side-card { border-color:rgba(36,74,120,.38); }
+.theme-kabibo .feature-icon-pink { background:rgba(242,41,168,.16);color:#F229A8; }
+.theme-kabibo .feature-icon-mint { background:rgba(155,93,229,.14);color:#9B5DE5; }
+.theme-kabibo .feature-icon-gold { background:rgba(242,41,168,.18);color:#9B5DE5; }
 .theme-kabibo .feature-copy h3 { color:#fff; }
 .theme-kabibo .feature-copy p { color:rgba(224,224,224,.9); }
-.theme-kabibo .hero-features { border-top-color:rgba(45,79,111,.24); }
-.theme-kabibo .hero-month-strip { margin-inline:-2.1rem;background:linear-gradient(110deg,#1e3a5f 0%,#2d4a6f 55%,#ffa500 100%);border-top:1px solid rgba(255,165,0,.55); }
+.theme-kabibo .hero-features { border-top-color:rgba(155,93,229,.24); }
+.theme-kabibo .hero-month-strip { margin-inline:-2.1rem;background:linear-gradient(110deg,#101D32 0%,#244A78 55%,#101D32 100%);border-top:1px solid rgba(242,41,168,.55); }
 .theme-kabibo .month-list { color:#fff; }
-.theme-kabibo .month-item:hover,.theme-kabibo .month-item:focus-visible { color:#ffcc33; }
-.theme-kabibo .month-nav-btn { border-color:rgba(255,204,51,.8);background:rgba(255,255,255,.05);color:#ffa500; }
-.theme-kabibo .month-nav-btn:hover,.theme-kabibo .month-nav-btn:focus-visible { background:#ffa500;color:#0a1628;transform:translateY(-1px); }
+.theme-kabibo .month-item:hover,.theme-kabibo .month-item:focus-visible { color:#F229A8; }
+.theme-kabibo .month-item.month-active,.theme-kabibo .month-active { color:#F229A8 !important; }
+.theme-kabibo .month-item.month-active::after,.theme-kabibo .month-active::after { background:#F229A8;box-shadow:0 0 12px rgba(155,93,229,.38); }
+.theme-kabibo .month-nav-btn { border-color:rgba(155,93,229,.8);background:rgba(255,255,255,.05);color:#9B5DE5; }
+.theme-kabibo .month-nav-btn:hover,.theme-kabibo .month-nav-btn:focus-visible { background:#9B5DE5;color:#101D32;transform:translateY(-1px); }
 
 /* Kadsag Festival — warm earth tones and terracotta */
 .festival-hero.theme-kadsag {
@@ -1046,19 +1055,24 @@ body:has(.festival-hero.theme-indayog) .hero-month-strip { position:relative;z-i
 
 /* Kabibo Festival & Fireworks — night life theme */
 .festival-hero.theme-kabibo {
-    --festival-shell-bg: #0a1628;
-    --festival-shell-border: rgba(255, 165, 0, 0.5);
-    --festival-green-deep: #1e3a5f;
-    --festival-green-mid: #2d4a6f;
-    --festival-green-soft: #4a5f7f;
+    --festival-shell-bg: #101D32;
+    --festival-shell-border: rgba(242, 41, 168, 0.5);
+    --festival-green-deep: #244A78;
+    --festival-green-mid: #244A78;
+    --festival-green-soft: #9B5DE5;
     --festival-green-text: #ffffff;
+    --festival-gold: #F229A8;
+    --festival-gold-deep: #9B5DE5;
+    --festival-gold-soft: #9B5DE5;
+    --festival-cream: #101D32;
+    --festival-muted: #9B5DE5;
 }
 
-.theme-kabibo .hero-shell { background: linear-gradient(135deg, #0a1628 0%, #1a2f4a 55%, #2d4a6f 100%); border-color: rgba(255,165,0,.4); box-shadow: 0 0 0 .75px rgba(255,165,0,.12), 0 10px 24px rgba(30,58,95,.1); }
-.theme-kabibo .hero-shell::before,.theme-kabibo .hero-shell::after { background: radial-gradient(circle at center,rgba(255,165,0,.15) 0%,rgba(255,204,51,.1) 45%,transparent 72%); }
-.theme-kabibo .hero-badge { min-width:auto;padding:.55rem 1.15rem;border-radius:999px;background:linear-gradient(135deg,#1e3a5f,#2d4a6f);color:#fff;font-size:.95rem; }
-.theme-kabibo .hero-copy h1 { font-size:clamp(3.2rem,6vw,5.5rem);line-height:.95;letter-spacing:-.03em;background:linear-gradient(105deg,#1e3a5f 0%,#2d4a6f 48%,#ffa500 100%);background-clip:text;-webkit-background-clip:text;color:transparent; }
-.theme-kabibo .hero-script { font-size:clamp(1.35rem,2vw,1.75rem);color:#ffa500;background:none;-webkit-background-clip:unset; }
+.theme-kabibo .hero-shell { background: linear-gradient(135deg, #101D32 0%, #244A78 55%, #244A78 100%); border-color: rgba(242,41,168,.4); box-shadow: 0 0 0 .75px rgba(242,41,168,.12), 0 10px 24px rgba(16,29,50,.1); }
+.theme-kabibo .hero-shell::before,.theme-kabibo .hero-shell::after { background: radial-gradient(circle at center,rgba(242,41,168,.15) 0%,rgba(155,93,229,.1) 45%,transparent 72%); }
+.theme-kabibo .hero-badge { min-width:auto;padding:.55rem 1.15rem;border-radius:999px;background:linear-gradient(135deg,#244A78,#244A78);color:#fff;font-size:.95rem; }
+.theme-kabibo .hero-copy h1 { font-size:clamp(3.2rem,6vw,5.5rem);line-height:.95;letter-spacing:-.03em;background:linear-gradient(105deg,#9B5DE5 0%,#9B5DE5 48%,#F229A8 100%);background-clip:text;-webkit-background-clip:text;color:transparent; }
+.theme-kabibo .hero-script { font-size:clamp(1.35rem,2vw,1.75rem);color:#F229A8;background:none;-webkit-background-clip:unset; }
 .theme-kabibo .hero-meta { color:#4a5f7f;font-weight:700; }
 .theme-kabibo .meta-separator { color:#ff8c00; }
 .theme-kabibo .hero-description { color:#e0e0e0;max-width:520px; }

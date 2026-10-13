@@ -12,7 +12,10 @@ if (!function_exists('loadHomepageSettings')) {
     <title>Tagum Tourism</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/monthly-hero-themes.css">
+    <link rel="stylesheet" href="css/kabibo-palette.css">
     <link rel="stylesheet" href="css/mobile-navbar.css">
+    <link rel="stylesheet" href="css/hero-typography.css">
+    <link rel="stylesheet" href="css/hero-effects.css">
 <?php include 'navbar.php'; ?>
 </head>
 <body>
@@ -165,6 +168,40 @@ if (!function_exists('loadHomepageSettings')) {
                 <div class="leaf leaf-6" aria-hidden="true"></div>
                 <div class="leaf leaf-7" aria-hidden="true"></div>
             </div>
+            <div class="hero-decor hero-decor-earth-leaves" aria-hidden="true">
+                <span class="earth-leaf earth-leaf-1"></span>
+                <span class="earth-leaf earth-leaf-2"></span>
+                <span class="earth-leaf earth-leaf-3"></span>
+                <span class="earth-leaf earth-leaf-4"></span>
+                <span class="earth-leaf earth-leaf-5"></span>
+                <span class="earth-leaf earth-leaf-6"></span>
+                <span class="earth-leaf earth-leaf-7"></span>
+                <span class="earth-leaf earth-leaf-8"></span>
+            </div>
+            <div class="hero-decor hero-decor-butterfly" aria-hidden="true">
+                <span class="butterfly-flight">
+                    <span class="butterfly-wing butterfly-wing-left"></span>
+                    <span class="butterfly-wing butterfly-wing-right"></span>
+                    <span class="butterfly-body"></span>
+                    <span class="butterfly-antennae"></span>
+                </span>
+            </div>
+            <div class="hero-decor hero-decor-youth-sparks" aria-hidden="true">
+                <span class="youth-spark youth-spark-1">✦</span>
+                <span class="youth-spark youth-spark-2">✧</span>
+                <span class="youth-spark youth-spark-3">✦</span>
+                <span class="youth-spark youth-spark-4">✧</span>
+                <span class="youth-spark youth-spark-5">✦</span>
+                <span class="youth-spark youth-spark-6">✧</span>
+                <span class="youth-spark youth-spark-7">✦</span>
+                <span class="youth-spark youth-spark-8">✧</span>
+                <span class="youth-spark youth-spark-9">✦</span>
+                <span class="youth-spark youth-spark-10">✧</span>
+            </div>
+            <div class="hero-decor hero-decor-durian" aria-hidden="true">
+                <span class="durian-fruit"></span>
+                <span class="durian-leaf"></span>
+            </div>
 
             <div class="hero-month-accent" aria-hidden="true"></div>
             <div class="hero-inner">
@@ -175,7 +212,14 @@ if (!function_exists('loadHomepageSettings')) {
                             <?php echo htmlspecialchars($line); ?><?php if ($lineIndex !== count($heroTitleLines) - 1) { echo '<br>'; } ?>
                         <?php endforeach; ?>
                     </h1>
-                    <p class="hero-script" id="hero-script"><?php echo htmlspecialchars($heroScript); ?></p>
+                    <p class="hero-script" id="hero-script">
+                        <span class="hero-script-fireworks" aria-hidden="true">
+                            <span class="firework firework-1"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                            <span class="firework firework-2"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                            <span class="firework firework-3"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                        </span>
+                        <span class="hero-script-text"><?php echo htmlspecialchars($heroScript); ?></span>
+                    </p>
                     <div class="hero-meta" id="hero-meta" aria-label="Festival values">
                         <span data-meta="1"><?php echo htmlspecialchars($heroMeta1); ?></span>
                         <span class="meta-separator">•</span>
@@ -1125,7 +1169,14 @@ if (!function_exists('loadHomepageSettings')) {
                 }
             }
 
-            if (heroScript) heroScript.textContent = profile.script || '';
+            if (heroScript) {
+                const scriptText = heroScript.querySelector('.hero-script-text');
+                if (scriptText) {
+                    scriptText.textContent = profile.script || '';
+                } else {
+                    heroScript.textContent = profile.script || '';
+                }
+            }
             if (heroDescription) heroDescription.textContent = profile.description || '';
             if (heroMeta) {
                 const meta1 = heroMeta.querySelector('[data-meta="1"]');

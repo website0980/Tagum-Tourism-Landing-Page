@@ -1,0 +1,121 @@
+/* Shared hero typography follows January's Chinese New Year theme baseline. */
+.festival-hero .hero-badge {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 0.95rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+}
+
+.festival-hero .hero-copy h1 {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+    font-size: clamp(3rem, 4.5vw, 5rem) !important;
+    line-height: 0.94 !important;
+    font-weight: 900 !important;
+    letter-spacing: -0.045em !important;
+}
+
+.festival-hero .hero-script {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(1.75rem, 2.6vw, 2.5rem) !important;
+    font-style: italic;
+    font-weight: 600;
+    line-height: 1.08 !important;
+}
+
+.festival-hero .hero-script,
+.festival-hero .hero-meta,
+.festival-hero .hero-description,
+.festival-hero .hero-month-event,
+.festival-hero .hero-cta,
+.festival-hero .feature-copy h3,
+.festival-hero .feature-copy p {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+}
+
+.festival-hero .hero-meta {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.festival-hero .hero-description {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+.festival-hero .hero-month-event {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    line-height: 1.6;
+}
+
+.festival-hero .hero-cta {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 0.95rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+}
+
+.festival-hero .hero-cta span {
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+.festival-hero .feature-copy h3 {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.festival-hero .feature-copy p {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 0.9rem;
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+.festival-hero .month-list {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.festival-hero .month-nav-btn {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+@media (max-width: 768px) {
+    .festival-hero .hero-copy h1 {
+        font-size: clamp(2.35rem, 9vw, 3.5rem) !important;
+        line-height: 0.98 !important;
+    }
+
+    .festival-hero .hero-script {
+        font-size: clamp(1.45rem, 5vw, 1.9rem) !important;
+    }
+
+    .festival-hero .hero-description {
+        font-size: 1rem;
+    }
+
+    .festival-hero .month-list {
+        font-size: 0.66rem;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1100px) {
+    .festival-hero .hero-copy h1 {
+        font-size: clamp(3.1rem, 5vw, 4.6rem) !important;
+    }
+
+    .festival-hero .hero-script {
+        font-size: clamp(1.65rem, 2.8vw, 2.15rem) !important;
+    }
+}

@@ -642,7 +642,7 @@ html {
 }
 
 .theme-musikahan .hero-shell {
-    background: #F8F0FF;
+    background: #c596ef;
     border-color: rgba(138, 43, 226, 0.5);
 }
 
@@ -901,20 +901,19 @@ html {
 }
 
 .theme-musikahan-blue .hero-copy h1 {
-    font-size: clamp(3.2rem, 6vw, 5.5rem);
-    line-height: 0.95;
-    font-family: Georgia, 'Times New Roman', serif;
-    font-size: clamp(2.1rem, 3.65vw, 3.3rem);
-    letter-spacing: -0.045em;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-image: linear-gradient(105deg, #332b76 0%, #5f47c7 55%, #3f73b8 100%);
+    background-clip: text;
     -webkit-background-clip: text;
     color: transparent;
+    -webkit-text-fill-color: transparent;
 }
 
 .theme-musikahan-blue .hero-script {
-    font-size: clamp(1.35rem, 2vw, 1.75rem);
-    color: #332b76;
+    color: #244a78;
     background: none;
     -webkit-background-clip: unset;
+    -webkit-text-fill-color: #244a78;
 }
 
 .theme-musikahan-blue .hero-meta {
@@ -2979,16 +2978,6 @@ html {
     transform: translateY(-1px);
 }
 
-body:has(.festival-hero.theme-kabibo) .navbar,
-body:has(.festival-hero.theme-kadsag) .navbar {
-    background-color: #fff6fc;
-    box-shadow: 0 2px 12px rgba(77, 22, 141, 0.08);
-}
-
-body:has(.festival-hero.theme-kabibo) .navbar .nav-link,
-body:has(.festival-hero.theme-kadsag) .navbar .nav-link { color: #4d168d; }
-body:has(.festival-hero.theme-kabibo) .navbar .nav-link:hover,
-body:has(.festival-hero.theme-kadsag) .navbar .nav-link:hover { color: #d51a83; }
 
 body:has(.festival-hero.theme-kabibo) .hero-shell,
 body:has(.festival-hero.theme-kadsag) .hero-shell {
@@ -3311,14 +3300,6 @@ body:has(.festival-hero.theme-kadsag) .hero-month-strip::after {
     background-color: #fbf7e9;
 }
 
-body:has(.festival-hero.theme-flores) .navbar {
-    background-color: #fbf7e9;
-    box-shadow: 0 2px 12px rgba(6, 75, 55, 0.08);
-}
-
-body:has(.festival-hero.theme-flores) .navbar .nav-link {
-    color: #064b37;
-}
 
 body:has(.festival-hero.theme-flores) .navbar .nav-link:hover {
     color: #bd8b08;
