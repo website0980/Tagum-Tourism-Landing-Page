@@ -3,6 +3,10 @@ require_once dirname(__DIR__) . '/includes/database_path.php';
 // Add/Edit Restaurant Page - Copy of hotel pattern
 require_once 'config.php';
 requireAuth();
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && !validateCsrfToken((string)($_POST['csrf_token'] ?? ''))) {
+    http_response_code(403);
+    exit('Invalid CSRF token.');
+}
 
 // Temp loadHotels renamed to loadRestaurants in config later
 $restaurants = loadRestaurants();
@@ -189,6 +193,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <?php endif; ?>
 
             <form method="POST" enctype="multipart/form-data" class="admin-form">
+                <?php echo csrfField(); ?>
                 <?php if ($isEdit && $restaurantIndex !== null): ?>
                 <input type="hidden" name="id" value="<?php echo (int) $restaurantIndex; ?>">
                 <?php endif; ?>

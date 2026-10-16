@@ -61,5 +61,55 @@ function setupMenu() {
   updateLandscapeClass();
 }
 
-document.addEventListener('DOMContentLoaded', setupMenu);
+function setupLogoSwap() {
+  const logo = document.querySelector('.logo-swap');
+  if (!logo) return;
+
+  const images = Array.from(logo.querySelectorAll('.logo-swap-image'));
+  if (images.length < 2) return;
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let activeIndex = Math.max(0, images.findIndex(image => image.classList.contains('is-active')));
+  let intervalId = null;
+
+  const swapLogo = () => {
+    images[activeIndex].classList.remove('is-active');
+    activeIndex = (activeIndex + 1) % images.length;
+    images[activeIndex].classList.add('is-active');
+    images.forEach((image, index) => image.setAttribute('aria-hidden', index === activeIndex ? 'false' : 'true'));
+  };
+
+  const stopRotation = () => {
+    if (intervalId !== null) {
+      window.clearInterval(intervalId);
+      intervalId = null;
+    }
+  };
+
+  const startRotation = () => {
+    stopRotation();
+    if (!reducedMotion.matches && !document.hidden) {
+      intervalId = window.setInterval(swapLogo, 6000);
+    }
+  };
+
+  logo.addEventListener('mouseenter', stopRotation);
+  logo.addEventListener('mouseleave', startRotation);
+  logo.addEventListener('focusin', stopRotation);
+  logo.addEventListener('focusout', startRotation);
+  document.addEventListener('visibilitychange', startRotation);
+
+  if (typeof reducedMotion.addEventListener === 'function') {
+    reducedMotion.addEventListener('change', startRotation);
+  } else if (typeof reducedMotion.addListener === 'function') {
+    reducedMotion.addListener(startRotation);
+  }
+
+  startRotation();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  setupMenu();
+  setupLogoSwap();
+});
 

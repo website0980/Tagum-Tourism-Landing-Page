@@ -2,6 +2,10 @@
 // Admin Dashboard - Tagum City
 require_once 'config.php';
 requireAuth();
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && !validateCsrfToken((string)($_POST['csrf_token'] ?? ''))) {
+    http_response_code(403);
+    exit('Invalid CSRF token.');
+}
 header('Cache-Control: no-store, no-cache, must-revalidate');
 header('Pragma: no-cache');
 header('Expires: 0');
@@ -216,6 +220,7 @@ if (isset($_GET['message']) && $currentTab === 'carousel') {
                 <?php if (adminCan('certification')): ?><a href="?tab=certification" class="btn btn-primary tab-btn <?php echo $currentTab === 'certification' ? 'active' : ''; ?>">Certification</a><?php endif; ?>
                 <?php if (adminCan('carousel')): ?><a href="?tab=carousel" class="btn btn-primary tab-btn <?php echo $currentTab === 'carousel' ? 'active' : ''; ?>">Carousel</a><?php endif; ?>
                 <?php if (adminCan('feedback')): ?><a href="feedback-management.php" class="btn btn-primary tab-btn">Feedback Management</a><?php endif; ?>
+                <?php if (adminCan('inquiries')): ?><a href="itinerary-inquiries.php" class="btn btn-primary tab-btn">Itinerary Inquiries</a><?php endif; ?>
                 <?php if (adminCan('reports')): ?><a href="feedback-reports.php" class="btn btn-primary tab-btn">Feedback Reports</a><?php endif; ?>
                 <div class="admin-search-wrapper">
                     <input type="text" id="adminSearch" class="admin-search-input" placeholder="🔍 Search <?php echo ucfirst($currentTab); ?>..." onkeyup="filterAdminTable()">
@@ -259,6 +264,7 @@ if (isset($_GET['message']) && $currentTab === 'carousel') {
                                         </td>
                                         <td>
                                             <form method="POST" style="display: inline;">
+                                                <?php echo csrfField(); ?>
                                                 <input type="hidden" name="action" value="toggle-featured">
                                                 <input type="hidden" name="id" value="<?php echo $destination['id']; ?>">
                                                 <button type="submit" class="featured-btn <?php echo ($destination['featured'] ?? false) ? 'active' : ''; ?>">
@@ -325,6 +331,7 @@ if (isset($_GET['message']) && $currentTab === 'carousel') {
                                         </td>
                                         <td>
                                             <form method="POST" style="display: inline;">
+                                                <?php echo csrfField(); ?>
                                                 <input type="hidden" name="action" value="toggle-featured-experience">
 <input type="hidden" name="id" value="<?php echo $experience['id']; ?>">
                                                 <button type="submit" class="featured-btn <?php echo ($experience['featured'] ?? false) ? 'active' : ''; ?>">
@@ -384,6 +391,7 @@ if (isset($_GET['message']) && $currentTab === 'carousel') {
                                         <td class="action-buttons">
                                             <a href="add-cultural-heritage.php?id=<?php echo $item['id']; ?>" class="btn btn-small btn-edit">Edit</a>
                                             <form method="POST" style="display: inline;" onsubmit="return confirm('Are you sure you want to delete this cultural heritage item?');">
+                                                <?php echo csrfField(); ?>
                                                 <input type="hidden" name="action" value="delete-cultural-heritage">
                                                 <input type="hidden" name="id" value="<?php echo $item['id']; ?>">
                                                 <button type="submit" class="btn btn-small btn-delete">Delete</button>
@@ -740,6 +748,7 @@ if (isset($_GET['message']) && $currentTab === 'carousel') {
                                         <td><?php echo htmlspecialchars($app['application_date']); ?></td>
                                         <td>
                                             <form method="POST" style="display: inline;">
+                                                <?php echo csrfField(); ?>
                                                 <input type="hidden" name="action" value="update-application-status">
                                                 <input type="hidden" name="id" value="<?php echo $app['id']; ?>">
                                                 <select name="status" onchange="this.form.submit()" class="status-select">
@@ -753,6 +762,7 @@ if (isset($_GET['message']) && $currentTab === 'carousel') {
                                             <a href="view-certification.php?id=<?php echo $app['id']; ?>" class="btn btn-small btn-view">View</a>
                                             <button type="button" onclick="window.open('view-certification.php?id=<?php echo $app['id']; ?>', '_blank').print()" class="btn btn-small btn-print">Print</button>
                                             <form method="POST" style="display: inline;" onsubmit="return confirm('Are you sure you want to delete this application?');">
+                                                <?php echo csrfField(); ?>
                                                 <input type="hidden" name="action" value="delete-application">
                                                 <input type="hidden" name="id" value="<?php echo $app['id']; ?>">
                                                 <button type="submit" class="btn btn-small btn-delete">Delete</button>

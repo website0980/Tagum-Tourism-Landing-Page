@@ -20,9 +20,9 @@ USE tagum_media;
 
 ### 3. Test Media Manager
 ```
-start "Admin Module/media-crud.php"
+start "admin/media-manager.php"
 ```
-Login (admin/tagum2026) → Upload files → See dashboard/list
+Configure `TAGUM_MEDIA_DB_HOST`, `TAGUM_MEDIA_DB_NAME`, `TAGUM_MEDIA_DB_USER`, and `TAGUM_MEDIA_DB_PASSWORD` in the PHP server environment. Use a dedicated least-privilege database user, then sign in with an administrator account provisioned through the secured admin setup.
 
 ## Features Implemented
 ✅ **Upload** (image/audio/video) → MySQL + file system  

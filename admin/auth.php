@@ -25,6 +25,7 @@ function adminPermissionModules(): array {
         'certification' => 'Certification',
         'carousel' => 'Carousel',
         'feedback' => 'Feedback',
+        'inquiries' => 'Itinerary Inquiries',
         'reports' => 'Reports',
         'media' => 'Media',
         'user_management' => 'Admin Account Management'
@@ -110,7 +111,7 @@ function ensureAdminAuthSchema(): void {
     foreach (['destinations', 'experiences', 'cultural_heritage', 'events', 'festivals', 'hotels', 'restaurants', 'carousel', 'media'] as $module) {
         $editorPermissions[$module] = 'manage';
     }
-    foreach (['certification', 'feedback', 'reports'] as $module) {
+    foreach (['certification', 'feedback', 'inquiries', 'reports'] as $module) {
         $editorPermissions[$module] = 'view';
     }
     $adminPermissions = array_fill_keys($allModules, 'manage');
@@ -136,15 +137,40 @@ function ensureAdminAuthSchema(): void {
     $migrateUserManager->bindValue(':legacy_permissions', json_encode($legacyUserManagerPermissions, JSON_THROW_ON_ERROR), SQLITE3_TEXT);
     $migrateUserManager->execute();
 
+    $roleResult = $database->query('SELECT id, name, permissions FROM admin_roles WHERE is_super_admin = 0');
+    while ($role = $roleResult->fetchArray(SQLITE3_ASSOC)) {
+        $permissions = json_decode((string)$role['permissions'], true);
+        if (!is_array($permissions)) {
+            continue;
+        }
+        $roleName = strtolower((string)$role['name']);
+        if (array_key_exists('inquiries', $permissions)) {
+            continue;
+        }
+        $permissions['inquiries'] = match ($roleName) {
+            'admin', 'user manager' => 'manage',
+            'editor', 'viewer' => 'view',
+            default => 'none'
+        };
+        $updateRole = $database->prepare('UPDATE admin_roles SET permissions = :permissions WHERE id = :id');
+        $updateRole->bindValue(':permissions', json_encode($permissions, JSON_THROW_ON_ERROR), SQLITE3_TEXT);
+        $updateRole->bindValue(':id', (int)$role['id'], SQLITE3_INTEGER);
+        $updateRole->execute();
+    }
+
     if ((int)$database->querySingle('SELECT COUNT(*) FROM admin_users') === 0) {
-        $configuredEmail = getenv('TAGUM_SUPER_ADMIN_EMAIL');
-        $email = is_string($configuredEmail) && filter_var($configuredEmail, FILTER_VALIDATE_EMAIL) ? $configuredEmail : null;
-        $statement = $database->prepare('INSERT INTO admin_users (username, email, password_hash, role_id) VALUES (:username, :email, :password_hash, :role_id)');
-        $statement->bindValue(':username', ADMIN_USERNAME, SQLITE3_TEXT);
-        $statement->bindValue(':email', $email, $email === null ? SQLITE3_NULL : SQLITE3_TEXT);
-        $statement->bindValue(':password_hash', ADMIN_PASSWORD_HASH, SQLITE3_TEXT);
-        $statement->bindValue(':role_id', (int)$roleQuery, SQLITE3_INTEGER);
-        $statement->execute();
+        $configuredHash = ADMIN_PASSWORD_HASH;
+        $hashInfo = is_string($configuredHash) && $configuredHash !== '' ? password_get_info($configuredHash) : ['algo' => null];
+        if (!empty($hashInfo['algo']) && trim(ADMIN_USERNAME) !== '') {
+            $configuredEmail = getenv('TAGUM_SUPER_ADMIN_EMAIL');
+            $email = is_string($configuredEmail) && filter_var($configuredEmail, FILTER_VALIDATE_EMAIL) ? $configuredEmail : null;
+            $statement = $database->prepare('INSERT INTO admin_users (username, email, password_hash, role_id) VALUES (:username, :email, :password_hash, :role_id)');
+            $statement->bindValue(':username', trim(ADMIN_USERNAME), SQLITE3_TEXT);
+            $statement->bindValue(':email', $email, $email === null ? SQLITE3_NULL : SQLITE3_TEXT);
+            $statement->bindValue(':password_hash', $configuredHash, SQLITE3_TEXT);
+            $statement->bindValue(':role_id', (int)$roleQuery, SQLITE3_INTEGER);
+            $statement->execute();
+        }
     }
 
     $database->close();
@@ -386,6 +412,8 @@ function adminRoutePermission(): ?array {
         'restaurant-gallery.php' => ['restaurants', $method === 'POST' ? 'manage' : 'view'],
         'feedback-details.php' => ['feedback', $method === 'POST' ? 'manage' : 'view'],
         'feedback-management.php' => ['feedback', $method === 'POST' ? 'manage' : 'view'],
+        'itinerary-inquiries.php' => ['inquiries', $method === 'POST' ? 'manage' : 'view'],
+        'itinerary-inquiries-export.php' => ['inquiries', 'manage'],
         'feedback-reports.php' => ['reports', 'view'],
         'generate_comprehensive_report.php' => ['reports', 'view'],
         'final-media-crud.php' => ['media', $method === 'POST' ? 'manage' : 'view'],

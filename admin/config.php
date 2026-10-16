@@ -7,7 +7,10 @@ function initSecureSession() {
     if (session_status() === PHP_SESSION_NONE) {
         ini_set('session.cookie_httponly', 1);
         ini_set('session.use_only_cookies', 1);
+        ini_set('session.use_strict_mode', 1);
         ini_set('session.cookie_samesite', 'Strict');
+        $httpsEnabled = !empty($_SERVER['HTTPS']) && strtolower((string)$_SERVER['HTTPS']) !== 'off';
+        ini_set('session.cookie_secure', $httpsEnabled ? '1' : '0');
         session_start();
     }
 }
@@ -75,9 +78,9 @@ function generateCacheKey($query, $params = []) {
     return $query . json_encode($params);
 }
 
-// Hashed admin credentials (prevents plaintext leakage)
-define('ADMIN_USERNAME', 'PromotionalAdmin');
-define('ADMIN_PASSWORD_HASH', '$2y$12$7AwD6yF6sJjeSAoexv3xveoehQUipErVu0/oxycCfHox1616eJXzO'); // default: Tagum2026
+// Bootstrap credentials are deployment-provided; never commit a usable default password.
+define('ADMIN_USERNAME', getenv('TAGUM_SUPER_ADMIN_USERNAME') ?: 'PromotionalAdmin');
+define('ADMIN_PASSWORD_HASH', getenv('TAGUM_SUPER_ADMIN_PASSWORD_HASH') ?: '');
 
 // Session timeout: 30 minutes of inactivity
 define('SESSION_TIMEOUT', 1800);
@@ -125,6 +128,38 @@ function generateCsrfToken() {
 
 function validateCsrfToken($token) {
     return isset($_SESSION['csrf_token']) && hash_equals($_SESSION['csrf_token'], $token);
+}
+
+function connectLegacyMediaDatabase(): PDO {
+    $host = getenv('TAGUM_MEDIA_DB_HOST');
+    $database = getenv('TAGUM_MEDIA_DB_NAME');
+    $username = getenv('TAGUM_MEDIA_DB_USER');
+    $password = getenv('TAGUM_MEDIA_DB_PASSWORD');
+    if (!$host || !$database || !$username || !$password) {
+        throw new RuntimeException('Legacy media database configuration is incomplete.');
+    }
+    if (!preg_match('/^[a-zA-Z0-9_.:-]+$/', $host) || !preg_match('/^[a-zA-Z0-9_]+$/', $database)) {
+        throw new RuntimeException('Legacy media database configuration is invalid.');
+    }
+
+    $dsn = 'mysql:host=' . $host . ';dbname=' . $database . ';charset=utf8mb4';
+    return new PDO($dsn, $username, $password, [
+        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+        PDO::ATTR_EMULATE_PREPARES => false
+    ]);
+}
+
+function registerLegacyMediaExceptionHandler(): void {
+    set_exception_handler(static function (Throwable $exception): void {
+        error_log('[legacy media endpoint] ' . get_class($exception) . ' in ' . basename($_SERVER['SCRIPT_NAME'] ?? 'unknown'));
+        if (!headers_sent()) {
+            http_response_code(503);
+            header('Content-Type: text/html; charset=UTF-8');
+        }
+        echo '<!doctype html><html lang="en"><meta charset="utf-8"><title>Media service unavailable</title><body><h1>Media service unavailable</h1><p>The media manager is temporarily unavailable. Please contact the site administrator.</p></body></html>';
+        exit;
+    });
 }
 
 function csrfField() {
@@ -477,10 +512,18 @@ function deleteAccommodationApplication($id) {
 
 function validateImageUpload($file) {
     $errors = [];
-    if ($file['error'] !== UPLOAD_ERR_OK) $errors[] = 'Upload error';
-    if ($file['size'] > MAX_FILE_SIZE) $errors[] = 'File too large';
+    if (!isset($file['error'], $file['size'], $file['tmp_name'], $file['name']) || $file['error'] !== UPLOAD_ERR_OK) {
+        $errors[] = 'Upload error';
+        return ['success' => false, 'error' => implode(', ', $errors)];
+    }
+    if ($file['size'] <= 0 || $file['size'] > MAX_FILE_SIZE) $errors[] = 'File too large';
     $ext = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
     if (!in_array($ext, ALLOWED_EXTENSIONS)) $errors[] = 'Invalid file type';
+    $imageInfo = is_uploaded_file($file['tmp_name']) ? @getimagesize($file['tmp_name']) : false;
+    $allowedMimes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+    if (!$imageInfo || !in_array($imageInfo['mime'] ?? '', $allowedMimes, true)) {
+        $errors[] = 'Invalid image content';
+    }
     return ['success' => empty($errors), 'error' => implode(', ', $errors)];
 }
 

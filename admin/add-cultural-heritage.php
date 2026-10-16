@@ -1,6 +1,10 @@
 <?php
 require_once 'config.php';
 requireAuth();
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && !validateCsrfToken((string)($_POST['csrf_token'] ?? ''))) {
+    http_response_code(403);
+    exit('Invalid CSRF token.');
+}
 
 $isEdit = false;
 $heritage = [
@@ -31,18 +35,25 @@ $message = '';
 
 // Handle file upload
 function uploadHeritageImage($file, $existingPath = '') {
-    if ($file['error'] !== UPLOAD_ERR_OK) {
+    if (!isset($file['error'], $file['size'], $file['tmp_name']) || $file['error'] !== UPLOAD_ERR_OK) {
         return ['success' => false, 'error' => 'File upload error'];
     }
     
-    $allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp'];
-    if (!in_array($file['type'], $allowedTypes)) {
-        return ['success' => false, 'error' => 'Invalid file type. Only JPG, PNG, GIF, and WEBP are allowed.'];
-    }
-    
     $maxSize = 5 * 1024 * 1024; // 5MB
-    if ($file['size'] > $maxSize) {
-        return ['success' => false, 'error' => 'File size exceeds 5MB limit.'];
+    if ($file['size'] <= 0 || $file['size'] > $maxSize || !is_uploaded_file($file['tmp_name'])) {
+        return ['success' => false, 'error' => 'File size exceeds 5MB limit or upload is invalid.'];
+    }
+
+    $imageInfo = @getimagesize($file['tmp_name']);
+    $mimeType = $imageInfo['mime'] ?? '';
+    $extensionByMime = [
+        'image/jpeg' => 'jpg',
+        'image/png' => 'png',
+        'image/gif' => 'gif',
+        'image/webp' => 'webp'
+    ];
+    if (!isset($extensionByMime[$mimeType])) {
+        return ['success' => false, 'error' => 'Invalid file type. Only JPG, PNG, GIF, and WEBP are allowed.'];
     }
     
     $uploadDir = '../images/cultural-heritage/';
@@ -50,7 +61,7 @@ function uploadHeritageImage($file, $existingPath = '') {
         mkdir($uploadDir, 0755, true);
     }
     
-    $extension = pathinfo($file['name'], PATHINFO_EXTENSION);
+    $extension = $extensionByMime[$mimeType];
     $filename = uniqid('heritage_') . '.' . $extension;
     $filepath = $uploadDir . $filename;
     
@@ -182,6 +193,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             <!-- Form -->
             <form method="POST" enctype="multipart/form-data" class="destination-form">
+                <?php echo csrfField(); ?>
                 <?php if ($isEdit && $id !== null && $id !== ''): ?>
                 <input type="hidden" name="id" value="<?php echo (int) $id; ?>">
                 <?php endif; ?>

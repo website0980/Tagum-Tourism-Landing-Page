@@ -52,7 +52,8 @@
 
 .destination-selector select {
     flex: 1;
-    min-width: 250px;
+    min-width: min(250px, 100%);
+    max-width: 100%;
     padding: 10px 15px;
     border: 2px solid #2d7a4d;
     border-radius: 6px;

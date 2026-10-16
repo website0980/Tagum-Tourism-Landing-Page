@@ -22,26 +22,33 @@ if (file_exists($dbFile)) {
     }
 }
 
-// Get destination from URL parameter
-$destinationParam = $_GET['destination'] ?? null;
+// Resolve by stable database ID. Keep supporting old slug links.
+$hasDestinationId = array_key_exists('id', $_GET);
+$destinationId = $hasDestinationId ? filter_var($_GET['id'], FILTER_VALIDATE_INT) : null;
+$destinationParam = isset($_GET['destination']) ? (string) $_GET['destination'] : null;
 $selectedDestination = null;
-$selectedIndex = 0;
+$destinationNotFound = false;
 
-// Find the selected destination
-if ($destinationParam !== null && !empty($destinations)) {
-    foreach ($destinations as $index => $dest) {
-        // Match by name (URL-friendly format)
-        $friendlyName = strtolower(str_replace(' ', '-', $dest['name']));
+if ($hasDestinationId) {
+    if ($destinationId !== false && $destinationId !== null && $destinationId > 0) {
+        foreach ($destinations as $dest) {
+            if ((int) $dest['id'] === $destinationId) {
+                $selectedDestination = $dest;
+                break;
+            }
+        }
+    }
+    $destinationNotFound = $selectedDestination === null;
+} elseif ($destinationParam !== null && $destinationParam !== '') {
+    foreach ($destinations as $dest) {
+        $friendlyName = strtolower(str_replace(' ', '-', (string) $dest['name']));
         if ($friendlyName === strtolower($destinationParam)) {
             $selectedDestination = $dest;
-            $selectedIndex = $index;
             break;
         }
     }
-}
-
-// Default to first destination if not found
-if ($selectedDestination === null && !empty($destinations)) {
+    $destinationNotFound = $selectedDestination === null;
+} elseif (!empty($destinations)) {
     $selectedDestination = $destinations[0];
 }
 
@@ -50,6 +57,22 @@ if (empty($destinations)) {
     $selectedDestination = [
         'name' => 'No Destinations',
         'description' => 'No destinations have been added yet. Please check back soon!',
+        'location' => '',
+        'accessibility' => '',
+        'features' => '',
+        'facilities' => '',
+        'entrance_fee' => '',
+        'contact' => '',
+        'best_time' => '',
+        'what_to_pack' => '',
+        'visiting_rules' => '',
+        'image' => '',
+        'featured' => false
+    ];
+} elseif ($destinationNotFound) {
+    $selectedDestination = [
+        'name' => 'Destination Not Found',
+        'description' => 'That destination could not be found. Please choose one from the destination list.',
         'location' => '',
         'accessibility' => '',
         'features' => '',
@@ -95,7 +118,7 @@ if (empty($destinations)) {
                         <optgroup label="⭐ Featured">
                         <?php foreach ($destinations as $dest): ?>
                             <?php if (isset($dest['featured']) && $dest['featured'] === true): ?>
-                                <option value="<?php echo strtolower(str_replace(' ', '-', $dest['name'])); ?>" <?php echo ($dest['name'] === $selectedDestination['name']) ? 'selected' : ''; ?>>
+                                <option value="<?php echo (int) $dest['id']; ?>" <?php echo ((int) $dest['id'] === (int) ($selectedDestination['id'] ?? 0)) ? 'selected' : ''; ?>>
                                     ⭐ <?php echo htmlspecialchars($dest['name']); ?>
                                 </option>
                             <?php endif; ?>
@@ -103,7 +126,7 @@ if (empty($destinations)) {
                         </optgroup>
                         <optgroup label="All Destinations">
                         <?php foreach ($destinations as $dest): ?>
-                            <option value="<?php echo strtolower(str_replace(' ', '-', $dest['name'])); ?>" <?php echo ($dest['name'] === $selectedDestination['name']) ? 'selected' : ''; ?>>
+                            <option value="<?php echo (int) $dest['id']; ?>" <?php echo ((int) $dest['id'] === (int) ($selectedDestination['id'] ?? 0)) ? 'selected' : ''; ?>>
                                 <?php echo htmlspecialchars($dest['name']); ?>
                             </option>
                         <?php endforeach; ?>
@@ -115,6 +138,9 @@ if (empty($destinations)) {
             <!-- Destination Detail -->
             <div class="destination-detail active">
                 <h1><?php echo (isset($selectedDestination['featured']) && $selectedDestination['featured']) ? '⭐ ' : ''; ?><?php echo htmlspecialchars($selectedDestination['name']); ?></h1>
+                <?php if ($destinationNotFound): ?>
+                    <p class="destination-not-found" role="status">Please choose a destination from the list above.</p>
+                <?php endif; ?>
                 <?php
                 if (isset($_SESSION['admin_logged_in']) && $_SESSION['admin_logged_in'] === true):
                 ?>
@@ -218,8 +244,12 @@ if (empty($destinations)) {
     </footer>
 
     <script>
-        function navigateToDestination(destinationName) {
-            window.location.href = '?destination=' + encodeURIComponent(destinationName);
+        function navigateToDestination(destinationId) {
+            if (!destinationId) {
+                window.location.href = window.location.pathname;
+                return;
+            }
+            window.location.href = '?id=' + encodeURIComponent(destinationId);
         }
     </script>
 </body>

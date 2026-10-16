@@ -6,6 +6,7 @@ if ($databasePath === false) {
 unlink($databasePath);
 putenv('TAGUM_DATABASE_PATH=' . $databasePath);
 putenv('TAGUM_SUPER_ADMIN_EMAIL=superadmin@example.test');
+putenv('TAGUM_SUPER_ADMIN_PASSWORD_HASH=' . password_hash('SmokeTest-Super-Admin-Password!', PASSWORD_DEFAULT));
 require_once dirname(__DIR__) . '/admin/config.php';
 require_once dirname(__DIR__) . '/admin/chat_helpers.php';
 
@@ -16,10 +17,35 @@ function authSmokeAssert(bool $condition, string $message): void {
 }
 
 try {
+    $database = adminAuthDatabase();
+    $database->exec('CREATE TABLE admin_roles (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT NOT NULL COLLATE NOCASE UNIQUE,
+        permissions TEXT NOT NULL DEFAULT "{}",
+        is_super_admin INTEGER NOT NULL DEFAULT 0,
+        created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    )');
+    $legacyEditorPermissions = array_fill_keys([
+        'destinations', 'experiences', 'cultural_heritage', 'events', 'festivals', 'hotels',
+        'restaurants', 'certification', 'carousel', 'feedback', 'reports', 'media', 'user_management'
+    ], 'none');
+    foreach (['destinations', 'experiences', 'cultural_heritage', 'events', 'festivals', 'hotels', 'restaurants', 'carousel', 'media'] as $module) {
+        $legacyEditorPermissions[$module] = 'manage';
+    }
+    foreach (['certification', 'feedback', 'reports'] as $module) {
+        $legacyEditorPermissions[$module] = 'view';
+    }
+    $legacyEditor = $database->prepare('INSERT INTO admin_roles (name, permissions, is_super_admin) VALUES (:name, :permissions, 0)');
+    $legacyEditor->bindValue(':name', 'Editor', SQLITE3_TEXT);
+    $legacyEditor->bindValue(':permissions', json_encode($legacyEditorPermissions), SQLITE3_TEXT);
+    $legacyEditor->execute();
+    $database->close();
+
     ensureAdminAuthSchema();
     $superAdmin = getAdminUserByLogin(ADMIN_USERNAME);
     authSmokeAssert($superAdmin !== null && (int)$superAdmin['is_super_admin'] === 1, 'Super Admin bootstrap failed.');
     authSmokeAssert($superAdmin['email'] === 'superadmin@example.test', 'Initial Super Admin email was not applied.');
+    authSmokeAssert(password_verify('SmokeTest-Super-Admin-Password!', $superAdmin['password_hash']), 'Configured bootstrap password hash was not applied.');
     $database = adminAuthDatabase();
     $defaultRoles = [];
     $roleResult = $database->query('SELECT id, name, permissions, is_super_admin FROM admin_roles');
@@ -38,12 +64,17 @@ try {
     $viewerRole = ['is_super_admin' => 0, 'permissions' => $defaultRoles['Viewer']['permissions']];
     $userManagerRole = ['is_super_admin' => 0, 'permissions' => $defaultRoles['User Manager']['permissions']];
     $adminRole = ['is_super_admin' => 0, 'permissions' => $defaultRoles['Admin']['permissions']];
+    authSmokeAssert(adminCan('inquiries', 'view', $editorRole) && !adminCan('inquiries', 'manage', $editorRole), 'Legacy Editor role was not migrated to inquiry view access.');
     authSmokeAssert(adminCan('destinations', 'manage', $editorRole), 'Default Editor role cannot manage content.');
     authSmokeAssert(adminCan('feedback', 'view', $editorRole) && !adminCan('feedback', 'manage', $editorRole), 'Default Editor feedback permissions are incorrect.');
+    authSmokeAssert(adminCan('inquiries', 'view', $editorRole) && !adminCan('inquiries', 'manage', $editorRole), 'Default Editor inquiry permissions are incorrect.');
     authSmokeAssert(adminCan('reports', 'view', $viewerRole) && !adminCan('reports', 'manage', $viewerRole), 'Default Viewer role is not read-only.');
+    authSmokeAssert(adminCan('inquiries', 'view', $viewerRole) && !adminCan('inquiries', 'manage', $viewerRole), 'Default Viewer inquiry permissions are incorrect.');
     authSmokeAssert(adminCan('user_management', 'manage', $userManagerRole), 'User Manager role lacks account-management access.');
     authSmokeAssert(adminCan('destinations', 'manage', $userManagerRole) && adminCan('feedback', 'manage', $userManagerRole), 'User Manager cannot manage the content and feedback modules.');
+    authSmokeAssert(adminCan('inquiries', 'manage', $userManagerRole), 'User Manager cannot manage itinerary inquiries.');
     authSmokeAssert(!adminCan('user_management', 'manage', $adminRole), 'Regular Admin unexpectedly received account-management access.');
+    authSmokeAssert(adminCan('inquiries', 'manage', $adminRole), 'Default Admin cannot manage itinerary inquiries.');
     authSmokeAssert(!shouldRedirectDashboardToAdminAccounts($userManagerRole, ['destinations', 'view']), 'User Manager was redirected from an allowed dashboard tab.');
     authSmokeAssert(!shouldRedirectDashboardToAdminAccounts($userManagerRole, ['user_management', 'manage']), 'User Manager was redirected from an allowed management route.');
     authSmokeAssert(!shouldRedirectDashboardToAdminAccounts($superAdmin, ['destinations', 'view']), 'Super Admin was incorrectly redirected from the dashboard.');
@@ -208,6 +239,16 @@ try {
     $_GET = ['tab' => 'events'];
     $_POST = [];
     authSmokeAssert(adminRoutePermission() === ['events', 'view'], 'Dashboard view route permission failed.');
+    $_SERVER['SCRIPT_NAME'] = '/admin/itinerary-inquiries.php';
+    $_SERVER['REQUEST_METHOD'] = 'GET';
+    authSmokeAssert(adminRoutePermission() === ['inquiries', 'view'], 'Inquiry list route permission failed.');
+    $_SERVER['REQUEST_METHOD'] = 'POST';
+    authSmokeAssert(adminRoutePermission() === ['inquiries', 'manage'], 'Inquiry update route permission failed.');
+    $_SERVER['SCRIPT_NAME'] = '/admin/itinerary-inquiries-export.php';
+    $_SERVER['REQUEST_METHOD'] = 'GET';
+    authSmokeAssert(adminRoutePermission() === ['inquiries', 'manage'], 'Inquiry export route permission failed.');
+    $_SERVER['SCRIPT_NAME'] = '/admin/dashboard.php';
+    $_SERVER['REQUEST_METHOD'] = 'GET';
     $_SERVER['REQUEST_METHOD'] = 'POST';
     $_POST = ['action' => 'delete-application'];
     authSmokeAssert(adminRoutePermission() === ['certification', 'manage'], 'Dashboard action permission did not match the affected module.');
@@ -300,4 +341,5 @@ try {
     }
     putenv('TAGUM_DATABASE_PATH');
     putenv('TAGUM_SUPER_ADMIN_EMAIL');
+    putenv('TAGUM_SUPER_ADMIN_PASSWORD_HASH');
 }

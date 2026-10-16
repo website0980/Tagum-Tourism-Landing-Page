@@ -1,16 +1,23 @@
 <?php
 $isSubdir = (strpos(strtolower($_SERVER['PHP_SELF'] ?? ''), 'module') !== false);
 $isHome = basename($_SERVER['PHP_SELF'] ?? '') === 'index.php';
-$prefix = $isHome ? '' : '../index.php';
+$prefix = $isHome ? '' : ($isSubdir ? '../index.php' : 'index.php');
 $logoPath = $isSubdir ? '../images/TagumTourism.jpg' : 'images/TagumTourism.jpg';
+$cityLogoPath = $isSubdir ? '../images/City of Tagum.png' : 'images/City of Tagum.png';
+$harmonyLogoPath = $isSubdir ? '../images/CITY OF HARMONY LOCAL.png' : 'images/CITY OF HARMONY LOCAL.png';
 $adminPath = $isSubdir ? '../admin/login.php' : 'admin/login.php';
 $jsPath = $isSubdir ? '../js/navbar.js' : 'js/navbar.js';
 ?>
 <link rel="stylesheet" href="<?php echo $isSubdir ? '../css/mobile-navbar.css' : 'css/mobile-navbar.css'; ?>">
+<link rel="stylesheet" href="<?php echo $isSubdir ? '../css/logo-swap.css' : 'css/logo-swap.css'; ?>">
 <nav class="navbar">
     <div class="nav-container">
         <div class="logo" style="display: flex; align-items: center; gap: 10px; min-width: 0;">
-            <img src="<?php echo $logoPath; ?>" alt="Tagum Tourism Logo" class="logo-img" style="height: 48px; width: 48px; object-fit: contain; order:1;">
+            <a class="logo-swap" href="<?php echo $prefix; ?>#home" aria-label="Tagum Tourism home">
+                <img src="<?php echo $logoPath; ?>" alt="Tagum Tourism" class="logo-img logo-swap-image is-active" width="48" height="48" fetchpriority="high">
+                <img src="<?php echo $cityLogoPath; ?>" alt="City of Tagum" class="logo-img logo-swap-image" width="48" height="48" aria-hidden="true">
+                <img src="<?php echo $harmonyLogoPath; ?>" alt="We Are Tagum City of Harmony" class="logo-img logo-swap-image" width="48" height="48" aria-hidden="true">
+            </a>
             <button class="hamburger" aria-label="Toggle Menu" aria-expanded="false" onclick="toggleMobileMenu(event)" style="order:3; margin-left: 8px;">
                 <span></span>
                 <span></span>

@@ -288,6 +288,7 @@ function getStatusBadge($status) {
     <!-- Bulk Actions -->
     <div class="bulk-actions">
         <form method="POST" id="bulkForm">
+            <?php echo csrfField(); ?>
             <select name="bulk_action" id="bulkAction">
                 <option value="">Bulk Action</option>
                 <option value="approve">Approve Selected</option>
@@ -300,6 +301,7 @@ function getStatusBadge($status) {
     <!-- Feedback Table -->
     <div class="feedback-table-container">
         <form method="POST" id="feedbackForm">
+            <?php echo csrfField(); ?>
             <table class="feedback-table">
                 <thead>
                     <tr>

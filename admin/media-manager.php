@@ -1,19 +1,13 @@
 <?php
 require_once 'config.php';
 requireAuth();
-
-// Database connection
-$db_host = 'localhost';
-$db_user = 'root';
-$db_pass = '';
-$db_name = 'tagum_media';
-
-try {
-    $pdo = new PDO("mysql:host=$db_host;dbname=$db_name", $db_user, $db_pass);
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-} catch(PDOException $e) {
-    die("Connection failed: " . $e->getMessage());
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && !validateCsrfToken((string)($_POST['csrf_token'] ?? ''))) {
+    http_response_code(403);
+    exit('Invalid CSRF token.');
 }
+
+registerLegacyMediaExceptionHandler();
+$pdo = connectLegacyMediaDatabase();
 
 // Create table if not exists
 $pdo->exec("CREATE TABLE IF NOT EXISTS media_files (
@@ -142,6 +136,7 @@ $media_files = $stmt->fetchAll();
             <div class="form-section">
                 <h2><?php echo $edit_file ? 'Edit File' : 'Upload New Image'; ?></h2>
                 <form method="POST" enctype="multipart/form-data">
+                    <?php echo csrfField(); ?>
                     <input type="hidden" name="edit_id" value="<?php echo $edit_file['id'] ?? ''; ?>">
                     <?php if ($edit_file): ?>
                         <div class="current-file-info">
@@ -198,6 +193,7 @@ $media_files = $stmt->fetchAll();
                                             <a href="<?php echo htmlspecialchars($file['file_path']); ?>" target="_blank" class="btn btn-small btn-primary">View</a>
                                             <a href="?edit=<?php echo $file['id']; ?>&current_file=<?php echo urlencode($file['file_path']); ?>" class="btn btn-small btn-edit">Edit</a>
                                             <form method="POST" style="display:inline;">
+                                                <?php echo csrfField(); ?>
                                                 <input type="hidden" name="delete_id" value="<?php echo $file['id']; ?>">
                                                 <button type="submit" class="btn btn-small btn-delete" onclick="return confirm('Delete?')">Delete</button>
                                             </form>

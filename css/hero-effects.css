@@ -1,8 +1,7 @@
 /* Decorative month-specific hero accents. These layers never participate in layout. */
 .festival-hero .hero-decor-earth-leaves,
 .festival-hero .hero-decor-butterfly,
-.festival-hero .hero-decor-youth-sparks,
-.festival-hero .hero-decor-durian {
+.festival-hero .hero-decor-youth-sparks {
     display: none;
     position: absolute;
     inset: 0;
@@ -13,15 +12,13 @@
 
 .festival-hero.theme-earth-fest .hero-decor-earth-leaves,
 .festival-hero.theme-binuhat .hero-decor-butterfly,
-.festival-hero.theme-youth-fest .hero-decor-youth-sparks,
-.festival-hero.theme-durian-fest .hero-decor-durian {
+.festival-hero.theme-youth-fest .hero-decor-youth-sparks {
     display: block;
 }
 
 .festival-hero.theme-earth-fest .hero-decor-earth-leaves,
 .festival-hero.theme-binuhat .hero-decor-butterfly,
-.festival-hero.theme-youth-fest .hero-decor-youth-sparks,
-.festival-hero.theme-durian-fest .hero-decor-durian {
+.festival-hero.theme-youth-fest .hero-decor-youth-sparks {
     z-index: 3 !important;
 }
 
@@ -267,65 +264,6 @@
     50% { opacity: 0.78; transform: translateY(-8px) scale(1.08) rotate(12deg); }
 }
 
-/* Durian Festival: a floating spiky fruit emblem and orbiting leaves. */
-.theme-durian-fest .hero-decor-durian {
-    inset: 0;
-    z-index: 3;
-    animation: none;
-}
-
-.theme-durian-fest .hero-decor-durian .durian-fruit {
-    position: absolute;
-    top: 10%;
-    left: 78%;
-    right: auto;
-    bottom: auto;
-    width: 96px;
-    height: 96px;
-    overflow: visible;
-    transform-origin: center;
-    animation: durian-fruit-bob 3s ease-in-out infinite;
-}
-
-.theme-durian-fest .durian-fruit {
-    position: absolute;
-    z-index: 1;
-    inset: 0;
-    display: grid;
-    place-items: center;
-    clip-path: polygon(50% 0%, 56% 12%, 67% 3%, 68% 17%, 82% 8%, 78% 23%, 96% 20%, 87% 35%, 100% 44%, 87% 53%, 98% 67%, 81% 69%, 87% 86%, 70% 80%, 63% 98%, 51% 86%, 41% 100%, 35% 84%, 19% 91%, 23% 74%, 5% 78%, 15% 62%, 0 50%, 14% 41%, 4% 26%, 22% 27%, 18% 10%, 34% 19%, 41% 3%);
-    background: linear-gradient(145deg, #80bd36 0%, #4a7c23 58%, #2d5016 100%);
-    color: #385d12;
-    font-size: 0;
-    filter: drop-shadow(0 3px 5px rgba(45, 80, 22, 0.28));
-}
-
-.theme-durian-fest .hero-decor-durian .durian-fruit::before {
-    position: absolute;
-    inset: 21%;
-    border: 2px solid rgba(74, 124, 35, 0.8);
-    border-radius: 48% 52% 50% 50%;
-    background: radial-gradient(circle at 35% 25%, #fff1a8 0 7%, transparent 8%), linear-gradient(135deg, #ffd700, #b6ce38 65%, #83a928);
-    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.38);
-    content: "";
-}
-
-.theme-durian-fest .durian-leaf {
-    position: absolute;
-    top: 4px;
-    left: 34px;
-    width: 16px;
-    height: 25px;
-    border-radius: 100% 0 100% 0;
-    background: linear-gradient(145deg, #80bd36, #2d5016);
-    transform: rotate(35deg);
-}
-
-@keyframes durian-fruit-bob {
-    0%, 100% { transform: translateY(0) rotate(-4deg); }
-    50% { transform: translateY(-8px) rotate(4deg); }
-}
-
 /* December: staggered fireworks pop behind the slogan, inside its existing box. */
 .theme-kabibo .hero-script {
     position: relative;
@@ -401,7 +339,6 @@
     .theme-youth-fest .youth-spark-2,
     .theme-youth-fest .youth-spark-7,
     .theme-youth-fest .youth-spark-9 { display: none; }
-    .theme-durian-fest .hero-decor-durian .durian-fruit { top: 34%; left: 74%; width: 74px; height: 74px; }
     .theme-kabibo .firework-1 { --burst-left: 27%; --burst-top: 50%; --burst-size: 20px; }
     .theme-kabibo .firework-2 { --burst-left: 72%; --burst-top: 50%; --burst-size: 17px; }
     .theme-kabibo .firework-3 { display: none; }
@@ -419,7 +356,6 @@
     .theme-binuhat .butterfly-wing,
     .theme-binuhat .butterfly-flight,
     .theme-youth-fest .youth-spark,
-    .theme-durian-fest .hero-decor-durian .durian-fruit,
     .theme-kabibo .hero-script-fireworks .firework {
         animation: none;
     }
@@ -436,7 +372,6 @@
     }
 
     .theme-binuhat .butterfly-flight { animation: none; transform: none; top: 5%; left: 21%; }
-    .theme-durian-fest .hero-decor-durian .durian-fruit { animation: none; }
     .theme-youth-fest .youth-spark { opacity: 0.48; }
     .theme-kabibo .hero-script-fireworks .firework { opacity: 0.42; transform: scale(0.8); }
 }

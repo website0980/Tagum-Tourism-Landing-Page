@@ -112,6 +112,7 @@ function renderStars($rating) {
         <div class="detail-section">
             <h3>Moderation Actions</h3>
             <form method="POST" action="feedback-management.php">
+                <?php echo csrfField(); ?>
                 <input type="hidden" name="feedback_id" value="<?php echo $feedback['id']; ?>">
                 <input type="hidden" name="action" id="actionInput">
                 

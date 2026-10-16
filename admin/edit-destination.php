@@ -1,6 +1,10 @@
 <?php
 require_once 'config.php';
 requireAuth();
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && !validateCsrfToken((string)($_POST['csrf_token'] ?? ''))) {
+    http_response_code(403);
+    exit('Invalid CSRF token.');
+}
 
 $pdo = $config['pdo']; // Assume PDO connection in config
 
@@ -119,6 +123,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <?php endif; ?>
 
     <form method="POST" enctype="multipart/form-data">
+        <?php echo csrfField(); ?>
         <input type="hidden" name="id" value="<?php echo (int)$id; ?>">
         <label>Name:</label>
         <input type="text" name="name" value="<?php echo htmlspecialchars($destination['name'] ?? ''); ?>"><br>

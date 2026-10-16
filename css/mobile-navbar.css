@@ -194,6 +194,7 @@
         border-radius: 8px !important;
         box-shadow: 0 2px 8px 0 rgba(0,0,0,0.13) !important;
         border: 1px solid rgba(0,0,0,0.10) !important;
+    }
 
     .logo-img {
         width: 42px !important;
@@ -209,7 +210,7 @@
 
 
 
-.nav-container {
+    .nav-container {
         padding: 0.25rem 0.75rem !important;
         min-height: 50px !important;
         gap: 0.25rem !important;

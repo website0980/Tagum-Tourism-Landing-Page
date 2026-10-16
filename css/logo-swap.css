@@ -1,0 +1,64 @@
+.logo-swap {
+    position: relative;
+    display: inline-block;
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+    order: 1;
+    overflow: visible;
+    border-radius: 50%;
+    isolation: isolate;
+}
+
+.logo-swap-image,
+.logo-swap .logo-img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0;
+    padding: 2px;
+    object-fit: contain;
+    border-radius: 50%;
+    opacity: 0;
+    transform: translateY(5px) scale(.96);
+    transition: opacity 650ms cubic-bezier(.22, .61, .36, 1), transform 650ms cubic-bezier(.22, .61, .36, 1);
+    will-change: opacity, transform;
+}
+
+.logo-swap-image.is-active {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.logo-swap:focus-visible {
+    outline: 3px solid #f4c15d;
+    outline-offset: 4px;
+}
+
+@media (max-width: 991px) {
+    .logo-swap {
+        order: 2;
+        flex-basis: 56px;
+        width: 56px;
+        height: 56px;
+    }
+}
+
+@media (max-width: 600px) {
+    .logo-swap {
+        flex-basis: 52px;
+        width: 52px;
+        height: 52px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .logo-swap-image,
+    .logo-swap .logo-img {
+        transition: none;
+        transform: none;
+        will-change: auto;
+    }
+}

@@ -1,19 +1,13 @@
 <?php
 require_once 'config.php';
 requireAuth();
-
-// Database connection
-$db_host = 'localhost';
-$db_user = 'root';
-$db_pass = '';
-$db_name = 'tagum_media';
-
-try {
-    $pdo = new PDO("mysql:host=$db_host;dbname=$db_name", $db_user, $db_pass);
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-} catch(PDOException $e) {
-    die("Connection failed: " . $e->getMessage());
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && !validateCsrfToken((string)($_POST['csrf_token'] ?? ''))) {
+    http_response_code(403);
+    exit('Invalid CSRF token.');
 }
+
+registerLegacyMediaExceptionHandler();
+$pdo = connectLegacyMediaDatabase();
 
 // Create table if not exists
 $pdo->exec("CREATE TABLE IF NOT EXISTS media_files (
@@ -98,6 +92,7 @@ $media_files = $stmt->fetchAll();
             <?php if($message): echo $message; endif; ?>
 
             <form method="POST" enctype="multipart/form-data">
+                <?php echo csrfField(); ?>
                 <input type="hidden" name="edit_id" value="<?php echo $edit_file['id'] ?? ''; ?>">
                 <input type="hidden" name="current_file" value="<?php echo $edit_file['file_path'] ?? ''; ?>">
 
@@ -128,6 +123,7 @@ $media_files = $stmt->fetchAll();
                         <td>
                             <a href="?edit=<?php echo $file['id']; ?>">Edit</a>
                             <form method="POST" style="display:inline;">
+                                <?php echo csrfField(); ?>
                                 <input type="hidden" name="delete_id" value="<?php echo $file['id']; ?>">
                                 <button onclick="return confirm('Delete?')">Delete</button>
                             </form>

@@ -48,24 +48,10 @@ function exploreImagePath($path) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Explore Tagum City</title>
     <link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/explore-full-page.css">
+    <link rel="stylesheet" href="css/explore-full-page.css">
 </head>
 <body>
-    <!-- Navigation Bar -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="logo">
-<img src="images/City of Tagum.png" alt="Tagum City" class="logo-img">
-                <span class="logo-text">Tagum City</span>
-            </div>
-            <ul class="nav-menu">
-                <li><a href="index.php#home" class="nav-link">Home</a></li>
-                <li><a href="index.php#explore" class="nav-link">Explore</a></li>
-                <li><a href="index.php#experiences" class="nav-link">Experiences</a></li>
-                <li><a href="index.php#plan" class="nav-link">Plan</a></li>
-            </ul>
-        </div>
-    </nav>
+    <?php include __DIR__ . '/navbar.php'; ?>
 
     <!-- Explore Content Section -->
     <section class="explore-full-page">

@@ -4,6 +4,10 @@ require_once dirname(__DIR__) . '/includes/database_path.php';
 require_once 'config.php';
 require_once 'db_experience_helpers.php';
 requireAuth();
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && !validateCsrfToken((string)($_POST['csrf_token'] ?? ''))) {
+    http_response_code(403);
+    exit('Invalid CSRF token.');
+}
 
 
 $isEdit = false;
@@ -123,6 +127,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             <!-- Form -->
             <form method="POST" enctype="multipart/form-data" class="destination-form">
+                <?php echo csrfField(); ?>
                 <?php if ($isEdit && $id !== null && $id !== ''): ?>
                 <input type="hidden" name="id" value="<?php echo (int) $id; ?>">
                 <?php endif; ?>

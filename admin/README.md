@@ -37,7 +37,7 @@ Each destination includes:
 ## Getting Started
 
 ### First Super Admin
-On the first admin login, the system creates the built-in Super Admin account from `ADMIN_USERNAME` and `ADMIN_PASSWORD_HASH` in `config.php`. Sign in with the existing admin credentials, open **Accounts & Roles**, set a verified email address, and change the initial password immediately. The built-in Super Admin role cannot be removed or restricted.
+For a new installation, configure `TAGUM_SUPER_ADMIN_USERNAME` and `TAGUM_SUPER_ADMIN_PASSWORD_HASH` in the PHP server environment before the first admin request. Generate the hash from a strong, unique password with PHP `password_hash()`; do not store the plaintext password or a usable hash in source control. If a valid hash is absent, the application creates its schema but does not create an initial admin account. Configure the environment values, then reload the login page. Existing admin accounts are not changed by these settings. The built-in Super Admin role cannot be removed or restricted.
 
 To populate the initial account email automatically, set `TAGUM_SUPER_ADMIN_EMAIL` in the PHP server environment before the account tables are first created. Existing accounts can have their email changed in **Accounts & Roles**.
 
@@ -171,11 +171,14 @@ Admin users, roles, permissions, and password-change requests are stored in the 
 define('MAX_FILE_SIZE', 5 * 1024 * 1024); // 5MB
 ```
 
+### Legacy Media Database
+The legacy media manager uses a separate MySQL database. Configure `TAGUM_MEDIA_DB_HOST`, `TAGUM_MEDIA_DB_NAME`, `TAGUM_MEDIA_DB_USER`, and `TAGUM_MEDIA_DB_PASSWORD` in the PHP server environment. Use a dedicated least-privilege account; never use MySQL `root` or commit database credentials.
+
 ## Best Practices
 
 1. **Backup Regularly**: Backup the `/assets/data/destinations.json` file
 2. **Image Optimization**: Compress images before upload for better performance
-3. **Change Default Password**: Update credentials immediately after setup
+3. **Protect Admin Credentials**: Keep bootstrap secrets in private server configuration and rotate existing admin passwords if they may have been exposed
 4. **Use HTTPS**: Always use HTTPS in production
 5. **Content Quality**: Use clear, descriptive text and high-quality images
 6. **Regular Updates**: Keep destination information current

@@ -4,6 +4,10 @@ require_once dirname(__DIR__) . '/includes/database_path.php';
 require_once 'config.php';
 require_once dirname(__DIR__) . '/includes/events_helpers.php';
 requireAuth();
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && !validateCsrfToken((string)($_POST['csrf_token'] ?? ''))) {
+    http_response_code(403);
+    exit('Invalid CSRF token.');
+}
 
 $festivals = loadFestivals();
 $events = loadEvents(appDatabasePath());
@@ -128,6 +132,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             <!-- Form -->
             <form method="POST" enctype="multipart/form-data" class="destination-form">
+                <?php echo csrfField(); ?>
                 <?php if ($isEdit && $festivalIndex !== null && $festivalIndex !== ''): ?>
                 <input type="hidden" name="id" value="<?php echo (int) $festivalIndex; ?>">
                 <?php endif; ?>

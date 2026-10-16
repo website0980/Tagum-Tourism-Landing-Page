@@ -1,19 +1,13 @@
 <?php
 require_once 'config.php';
 requireAuth();
-
-// Database connection (update credentials)
-$db_host = 'localhost';
-$db_user = 'root';
-$db_pass = '';
-$db_name = 'tagum_media';
-
-try {
-    $pdo = new PDO("mysql:host=$db_host;dbname=$db_name", $db_user, $db_pass);
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-} catch(PDOException $e) {
-    die("Connection failed: " . $e->getMessage());
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && !validateCsrfToken((string)($_POST['csrf_token'] ?? ''))) {
+    http_response_code(403);
+    exit('Invalid CSRF token.');
 }
+
+registerLegacyMediaExceptionHandler();
+$pdo = connectLegacyMediaDatabase();
 
 // Create table if not exists
     $pdo->exec("CREATE TABLE IF NOT EXISTS media_files (
@@ -58,6 +52,7 @@ $media_files = $stmt->fetchAll();
             <div class="form-section">
                 <h2>Upload New Media</h2>
                 <form method="POST" enctype="multipart/form-data">
+                    <?php echo csrfField(); ?>
                     <?php if (!empty($_GET['current_file'])): ?>
                             <div class="current-file-info">
                                 <img src="<?php echo htmlspecialchars($_GET['current_file']); ?>" alt="Current" style="max-width: 200px; max-height: 150px; border-radius: 8px;">
@@ -108,6 +103,7 @@ $media_files = $stmt->fetchAll();
                                     <td>
                                         <a href="<?php echo htmlspecialchars($file['file_path']); ?>" target="_blank" class="btn btn-small btn-primary">View</a>
                                         <form method="POST" style="display: inline;" onsubmit="return confirm('Delete this file?');">
+                                            <?php echo csrfField(); ?>
                                             <input type="hidden" name="delete_id" value="<?php echo $file['id']; ?>">
                                             <button type="submit" class="btn btn-small btn-delete">Delete</button>
                                         </form>

@@ -159,10 +159,7 @@ function loadGalleryForHotel(int $hotelId): array {
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // basic CSRF protection
-    $tokenOk = true;
-    if (isset($_POST['csrf_token'])) {
-        $tokenOk = validateCsrfToken($_POST['csrf_token']);
-    }
+    $tokenOk = validateCsrfToken((string)($_POST['csrf_token'] ?? ''));
     if (!$tokenOk) {
         $errors[] = 'Invalid CSRF token.';
     } else {

@@ -14,7 +14,7 @@ Here are the recommendations:
 2. Open SQLite database ONCE at the top of index.php instead of 4 separate times (carousel, experiences, featured destinations, plan destinations sections)
 3. Merge ~15 CSS files (style.css, mobile-navbar.css, landscape-navbar.css, explore-style.css, explore-full-page.css, explore-full-page-landscape.css, explore-sidebar-landscape.css, explore-cuisine-landscape.css, cultural-heritage.css, events-calendar.css, experience-details.css, hotels.css, restaurants.css, plan-details.css, admin.css, admin_fixed.css) into 1-2 minified files
 4. Move inline <style> blocks from index.php (hero-accordion-gallery, cultural-heritage-preview, contact-information styles) into the main CSS file
-5. Merge ~12 JS files (script.js, navbar.js, explore-full-page.js, explore-cuisine-landscape.js, explore-script.js, events-calendar.js, explore-event-landscape.js, explore-sidebar-landscape.js, experience-details.js, plan-details.js, accommodation-form.js, admin.js) into 1-2 minified files with defer attribute
+5. Merge the active page scripts (script.js, navbar.js, explore-full-page.js, events-calendar.js, experience-details.js, accommodation-form.js, admin.js) into 1-2 minified files with defer attribute
 6. Move inline JS from index.php (accordion gallery auto-cycling script) into the merged JS file
 7. Convert all .jpg/.png images in images/, destinations/, experiences/, hotels/ folders to WebP format and update file paths in PHP
 8. Combine the 4 SQLite queries in index.php into fewer queries using JOINs or batch fetching

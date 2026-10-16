@@ -1,7 +1,8 @@
 <?php
 require_once dirname(__DIR__) . '/includes/database_path.php';
 error_reporting(E_ALL);
-ini_set('display_errors', 1);
+ini_set('display_errors', '0');
+ini_set('log_errors', '1');
 
 require_once 'config.php';
 require_once dirname(__DIR__) . '/includes/events_helpers.php';
@@ -13,11 +14,13 @@ $dbFile = appDatabasePath();
 function connectDB($dbFile) {
     try {
         if (!file_exists($dbFile)) {
-            throw new Exception("Database file not found.");
+            throw new RuntimeException('Event database is unavailable.');
         }
         return new SQLite3($dbFile);
     } catch (Exception $e) {
-        die("<h3 style='color:red;'>DB Error:</h3><p>{$e->getMessage()}</p>");
+        error_log('[admin/add-events.php] Database connection failed: ' . $e->getMessage());
+        http_response_code(503);
+        die("<h3>Events are temporarily unavailable.</h3><p>Please try again later or contact the site administrator.</p>");
     }
 }
 

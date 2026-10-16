@@ -3,6 +3,10 @@ require_once dirname(__DIR__) . '/includes/database_path.php';
 // Add/Edit Hotel Page - Matches festival pattern
 require_once 'config.php';
 requireAuth();
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && !validateCsrfToken((string)($_POST['csrf_token'] ?? ''))) {
+    http_response_code(403);
+    exit('Invalid CSRF token.');
+}
 
 $hotels = loadHotels();
 
@@ -188,6 +192,7 @@ $stmt = $db->prepare('INSERT INTO hotel_items (name, description, price, categor
 
             <!-- Form -->
             <form method="POST" enctype="multipart/form-data" class="admin-form destination-form">
+                <?php echo csrfField(); ?>
                 <?php if ($isEdit && $hotelIndex !== null): ?>
                 <input type="hidden" name="id" value="<?php echo (int) $hotelIndex; ?>">
                 <?php endif; ?>

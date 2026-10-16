@@ -198,11 +198,6 @@ if (!function_exists('loadHomepageSettings')) {
                 <span class="youth-spark youth-spark-9">✦</span>
                 <span class="youth-spark youth-spark-10">✧</span>
             </div>
-            <div class="hero-decor hero-decor-durian" aria-hidden="true">
-                <span class="durian-fruit"></span>
-                <span class="durian-leaf"></span>
-            </div>
-
             <div class="hero-month-accent" aria-hidden="true"></div>
             <div class="hero-inner">
                 <div class="hero-copy">
@@ -417,49 +412,157 @@ if (!function_exists('loadHomepageSettings')) {
 
     <!-- Featured Destinations Section -->
     <section class="featured" id="featured">
-        <h2>Featured Destinations</h2>
-        <p class="section-subtitle">Discover our top-picked attractions and experiences</p>
-        <div class="featured-grid">
+        <h2>Build Your Tagum Tour</h2>
+        <p class="section-subtitle">Choose a ready-made set or create a custom itinerary from Tagum’s destinations.</p>
 <?php
             $dbFile = appDatabasePath();
-            $featuredDestinations = [];
+            $packageDestinations = [];
             if (file_exists($dbFile)) {
                 try {
                     $db = new SQLite3($dbFile);
-                    $result = $db->query('SELECT * FROM destinations WHERE featured = 1 ORDER BY id DESC');
+                    $result = $db->query('SELECT id, name, description, location, image FROM destinations ORDER BY name COLLATE NOCASE');
                     while ($row = $result->fetchArray(SQLITE3_ASSOC)) {
-                        $featuredDestinations[] = $row;
+                        $packageDestinations[] = $row;
                     }
                     $db->close();
                 } catch (Exception $e) {
-                    // Fallback
+                    $packageDestinations = [];
                 }
             }
-            
-            // Get type icons
-            $typeIcons = [
-                'Natural Wonder' => '🏞️',
-                'Adventure' => '⛰️',
-                'Museum' => '🏛️',
-                'Religious' => '⛪',
-                'Festival' => '🎉'
+
+            $destinationPackages = [
+                'A' => [
+                    'title' => 'City & Culture',
+                    'description' => 'Explore Tagum’s landmarks, culture, and local city life.',
+                    'destinations' => [184, 191, 194, 196, 197, 186],
+                ],
+                'B' => [
+                    'title' => 'Parks & Nature',
+                    'description' => 'Spend time among gardens, parks, and green spaces.',
+                    'destinations' => [185, 189, 192, 195, 193],
+                ],
+                'C' => [
+                    'title' => 'Rivers & Recreation',
+                    'description' => 'Discover riverside escapes and recreation around the city.',
+                    'destinations' => [187, 188, 190, 198],
+                ],
             ];
-            
-            foreach ($featuredDestinations as $dest):
-                $linkName = strtolower(str_replace(' ', '-', $dest['name']));
-                $locationIcon = '<svg class="mini-location-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M32 4C18.3 4 8 14.2 8 27.3c0 17.5 21.2 30.8 24 34.3 2.8-3.5 24-16.8 24-34.3C56 14.2 45.7 4 32 4zm0 15.7a12 12 0 1 1 0 24 12 12 0 0 1 0-24z" fill="#ffffff" stroke="#39d96a" stroke-width="4" stroke-linejoin="round"/><circle cx="32" cy="28.5" r="8.4" fill="#ffffff" stroke="#39d96a" stroke-width="4"/></svg>';
+
+            $destinationById = [];
+            foreach ($packageDestinations as $destination) {
+                $destinationById[(int) $destination['id']] = $destination;
+            }
+            $inquiryStatus = $_SESSION['package_inquiry_status'] ?? '';
+            unset($_SESSION['package_inquiry_status']);
             ?>
-                <a href="Plan Module/destination.php?destination=<?php echo $linkName; ?>" class="featured-card">
-                    <div class="featured-icon"><?php echo $locationIcon; ?></div>
-                    <h3><?php echo htmlspecialchars($dest['name']); ?></h3>
-                    <p><?php echo htmlspecialchars(substr($dest['description'], 0, 100)) . (strlen($dest['description']) > 100 ? '...' : ''); ?></p>
-                    <span class="featured-cta">View Details →</span>
-                </a>
+        <?php if ($inquiryStatus === 'submitted'): ?>
+            <div class="package-alert package-alert-success" role="status">Your itinerary inquiry was submitted.</div>
+        <?php elseif ($inquiryStatus === 'failed'): ?>
+            <div class="package-alert package-alert-error" role="alert">We couldn’t submit your itinerary inquiry right now. Please try again later or contact Tagum Tourism directly.</div>
+        <?php endif; ?>
+
+        <?php if (!empty($packageDestinations)): ?>
+        <div class="destination-package-grid" aria-label="Suggested destination sets">
+            <?php foreach ($destinationPackages as $packageKey => $package):
+                $packageIds = array_values(array_filter($package['destinations'], static function ($id) use ($destinationById) {
+                    return isset($destinationById[$id]);
+                }));
+                if (!$packageIds) continue;
+            ?>
+            <label class="destination-package-card">
+                <input type="radio" name="package_choice" form="destination-package-form" value="<?php echo htmlspecialchars($packageKey, ENT_QUOTES, 'UTF-8'); ?>" data-destination-ids="<?php echo htmlspecialchars(json_encode($packageIds), ENT_QUOTES, 'UTF-8'); ?>" <?php echo $packageKey === 'A' ? 'checked' : ''; ?>>
+                <span class="package-set-label">Set <?php echo htmlspecialchars($packageKey, ENT_QUOTES, 'UTF-8'); ?></span>
+                <strong><?php echo htmlspecialchars($package['title'], ENT_QUOTES, 'UTF-8'); ?></strong>
+                <span><?php echo htmlspecialchars($package['description'], ENT_QUOTES, 'UTF-8'); ?></span>
+                <small><?php echo count($packageIds); ?> suggested destinations · Customize anytime</small>
+            </label>
             <?php endforeach; ?>
-            
-    <?php if (empty($featuredDestinations)): ?>
-                <p style="text-align:center;grid-column:1/-1;">No featured destinations yet.</p>
-            <?php endif; ?>
+            <button type="button" class="destination-package-card package-custom-card" id="start-custom-package" aria-pressed="false">
+                <span class="package-set-label">Your trip</span>
+                <strong>Build your own</strong>
+                <span>Start with an empty itinerary and choose the places you want.</span>
+                <small>Select destinations below</small>
+            </button>
+        </div>
+
+        <div class="package-builder" id="package-builder">
+            <div class="package-builder-heading">
+                <div>
+                    <h3>Customize your destinations</h3>
+                    <p>Choose any places you’d like to include. Open a guide for more information.</p>
+                </div>
+                <span class="package-selection-count" id="package-selection-count" aria-live="polite">0 selected</span>
+            </div>
+            <div class="package-destination-list">
+                <?php foreach ($packageDestinations as $destination):
+                    $destinationId = (int) $destination['id'];
+                    $destinationName = (string) $destination['name'];
+                ?>
+                <div class="package-destination-option">
+                    <input id="package-destination-<?php echo $destinationId; ?>" type="checkbox" name="selected_destination_ids[]" value="<?php echo $destinationId; ?>" form="destination-package-form" data-destination-name="<?php echo htmlspecialchars($destinationName, ENT_QUOTES, 'UTF-8'); ?>">
+                    <label for="package-destination-<?php echo $destinationId; ?>">
+                        <span class="package-destination-check" aria-hidden="true"></span>
+                        <span class="package-destination-name"><?php echo htmlspecialchars($destinationName, ENT_QUOTES, 'UTF-8'); ?></span>
+                    </label>
+                    <a href="Plan Module/destination.php?id=<?php echo $destinationId; ?>" target="_blank" rel="noopener">Guide <span aria-hidden="true">↗</span></a>
+                </div>
+                <?php endforeach; ?>
+            </div>
+
+            <div class="package-itinerary" aria-labelledby="package-itinerary-title">
+                <h3 id="package-itinerary-title">Your itinerary</h3>
+                <p id="package-itinerary-empty">Choose a set or select destinations to build your itinerary.</p>
+                <ul id="package-itinerary-list" aria-live="polite"></ul>
+            </div>
+
+            <form class="package-inquiry-form" id="destination-package-form" action="package-inquiry.php" method="post">
+                <?php echo csrfField(); ?>
+                <input type="hidden" name="package_key" id="package-key" value="A">
+                <div class="package-form-heading">
+                    <h3>Ask about this itinerary</h3>
+                    <p>Send an inquiry to Tagum Tourism. This is not a confirmed reservation.</p>
+                </div>
+                <div class="package-form-grid">
+                    <div class="package-form-field">
+                        <label for="package-name">Full name <span aria-hidden="true">*</span></label>
+                        <input id="package-name" name="visitor_name" type="text" maxlength="100" autocomplete="name" required>
+                    </div>
+                    <div class="package-form-field">
+                        <label for="package-email">Email</label>
+                        <input id="package-email" name="visitor_email" type="email" maxlength="254" autocomplete="email">
+                    </div>
+                    <div class="package-form-field">
+                        <label for="package-phone">Phone number</label>
+                        <input id="package-phone" name="visitor_phone" type="tel" maxlength="30" autocomplete="tel">
+                    </div>
+                    <div class="package-form-field">
+                        <label for="package-date">Preferred visit date</label>
+                        <input id="package-date" name="visit_date" type="date" min="<?php echo date('Y-m-d'); ?>">
+                    </div>
+                    <div class="package-form-field">
+                        <label for="package-party-size">Number of visitors</label>
+                        <input id="package-party-size" name="party_size" type="number" min="1" max="50" value="1" required>
+                    </div>
+                    <div class="package-form-field package-form-field-wide">
+                        <label for="package-notes">Additional notes <span>(optional)</span></label>
+                        <textarea id="package-notes" name="visitor_notes" rows="3" maxlength="1000" placeholder="Share any preferences or questions."></textarea>
+                    </div>
+                </div>
+                <label class="package-privacy-consent">
+                    <input type="checkbox" name="privacy_consent" value="1" required>
+                    <span>I agree that Tagum Tourism may use these details to respond to my itinerary inquiry.</span>
+                </label>
+                <div class="package-honeypot" aria-hidden="true">
+                    <label for="package-website">Leave this field empty</label>
+                    <input id="package-website" name="website" type="text" tabindex="-1" autocomplete="off">
+                </div>
+                <button class="package-submit-button" type="submit" id="package-submit" disabled>Send itinerary inquiry</button>
+                <p class="package-form-note" id="package-contact-note" tabindex="-1">Please provide an email address or phone number so the team can contact you.</p>
+            </form>
+        </div>
+        <?php else: ?>
+            <div class="package-alert" role="status">Destination packages are temporarily unavailable. Please check back soon.</div>
+        <?php endif; ?>
         </div>
     </section>
 
@@ -543,10 +646,10 @@ if (!function_exists('loadHomepageSettings')) {
             ];
             
             foreach ($destinations as $dest):
-                $linkName = strtolower(str_replace(' ', '-', $dest['name']));
+                $destinationId = (int) $dest['id'];
                 $locationIcon = '<svg class="mini-location-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M32 4C18.3 4 8 14.2 8 27.3c0 17.5 21.2 30.8 24 34.3 2.8-3.5 24-16.8 24-34.3C56 14.2 45.7 4 32 4zm0 15.7a12 12 0 1 1 0 24 12 12 0 0 1 0-24z" fill="#ffffff" stroke="#39d96a" stroke-width="4" stroke-linejoin="round"/><circle cx="32" cy="28.5" r="8.4" fill="#ffffff" stroke="#39d96a" stroke-width="4"/></svg>';
             ?>
-                <a href="Plan Module/destination.php?destination=<?php echo $linkName; ?>" class="experience-item">
+                <a href="Plan Module/destination.php?id=<?php echo $destinationId; ?>" class="experience-item">
                     <?php if (!empty($dest['image'])): ?>
                         <img src="<?php echo str_replace('../../', '', htmlspecialchars($dest['image'])); ?>" alt="<?php echo htmlspecialchars($dest['name']); ?>" loading="lazy">
                     <?php else: ?>
@@ -1067,6 +1170,7 @@ if (!function_exists('loadHomepageSettings')) {
         </style>
 
 <script src="js/script.js"></script>
+<script src="js/destination-packages.js" defer></script>
 <script>
     document.addEventListener('DOMContentLoaded', function() {
         const monthButtons = Array.from(document.querySelectorAll('.month-item'));
@@ -1221,6 +1325,9 @@ if (!function_exists('loadHomepageSettings')) {
 
         let selectionSequence = 0;
         let activeMonth = Number((monthButtons.find((button) => button.classList.contains('month-active')) || {}).dataset?.month || 1);
+        let monthRotationTimeout = null;
+        let monthRotationPausedByInteraction = false;
+        const monthRotationDuration = 6000;
 
         function preloadImage(url) {
             return new Promise((resolve) => {
@@ -1247,13 +1354,15 @@ if (!function_exists('loadHomepageSettings')) {
         async function setSelectedMonth(monthNumber, options) {
             const selectedButton = monthButtons.find((button) => Number(button.dataset.month) === monthNumber);
             const profile = heroMonthProfiles[String(monthNumber)];
-            if (!selectedButton || selectedButton.disabled || !profile || monthNumber < 1 || monthNumber > 12) return;
+            if (!selectedButton || selectedButton.disabled || !profile || monthNumber < 1 || monthNumber > 12) return false;
+
+            if (options && options.manual) stopMonthRotation();
 
             profile.theme = heroMonthThemes[String(monthNumber)] || profile.theme;
             const requestSequence = ++selectionSequence;
             const imageSources = Array.isArray(profile.images) ? profile.images : [];
             await Promise.all(imageSources.map(preloadImage));
-            if (requestSequence !== selectionSequence) return;
+            if (requestSequence !== selectionSequence) return false;
 
             activeMonth = monthNumber;
             updateMonthNavigation(selectedButton);
@@ -1270,6 +1379,7 @@ if (!function_exists('loadHomepageSettings')) {
                 if (image && imageSources[index]) image.src = imageSources[index];
             });
             if (options && options.focus) selectedButton.focus();
+            return true;
         }
 
         function findAvailableMonth(startMonth, direction) {
@@ -1281,9 +1391,57 @@ if (!function_exists('loadHomepageSettings')) {
             return null;
         }
 
+        function stopMonthRotation() {
+            if (monthRotationTimeout !== null) {
+                window.clearTimeout(monthRotationTimeout);
+                monthRotationTimeout = null;
+            }
+        }
+
+        function scheduleMonthRotation() {
+            stopMonthRotation();
+            const availableMonths = monthButtons.filter((button) => !button.disabled);
+            if (reducedMotion.matches || document.hidden || monthRotationPausedByInteraction || availableMonths.length < 2) return;
+            monthRotationTimeout = window.setTimeout(async function() {
+                monthRotationTimeout = null;
+                if (reducedMotion.matches || document.hidden || monthRotationPausedByInteraction) return;
+                const nextMonth = findAvailableMonth(activeMonth, 1);
+                if (nextMonth !== null && nextMonth !== activeMonth) {
+                    await setSelectedMonth(nextMonth);
+                }
+                scheduleMonthRotation();
+            }, monthRotationDuration);
+        }
+
+        const monthStrip = document.querySelector('.hero-month-strip');
+        if (heroSection) {
+            const pauseForInteraction = () => {
+                monthRotationPausedByInteraction = true;
+                stopMonthRotation();
+            };
+            const resumeAfterInteraction = () => {
+                window.setTimeout(() => {
+                    monthRotationPausedByInteraction = heroSection.matches(':hover') || heroSection.contains(document.activeElement);
+                    if (!monthRotationPausedByInteraction) scheduleMonthRotation();
+                }, 0);
+            };
+            heroSection.addEventListener('focusin', pauseForInteraction);
+            heroSection.addEventListener('focusout', resumeAfterInteraction);
+            if (monthStrip) {
+                monthStrip.addEventListener('mouseenter', pauseForInteraction);
+                monthStrip.addEventListener('mouseleave', resumeAfterInteraction);
+            }
+        }
+        document.addEventListener('visibilitychange', scheduleMonthRotation);
+        if (typeof reducedMotion.addEventListener === 'function') {
+            reducedMotion.addEventListener('change', scheduleMonthRotation);
+        } else if (typeof reducedMotion.addListener === 'function') {
+            reducedMotion.addListener(scheduleMonthRotation);
+        }
+
         monthButtons.forEach((button) => {
             button.addEventListener('click', function() {
-                setSelectedMonth(Number(this.dataset.month));
+                setSelectedMonth(Number(this.dataset.month), { manual: true });
             });
             button.addEventListener('keydown', function(event) {
                 const currentMonth = Number(this.dataset.month);
@@ -1294,7 +1452,7 @@ if (!function_exists('loadHomepageSettings')) {
                 if (event.key === 'End') targetMonth = monthButtons.slice().reverse().find((item) => !item.disabled)?.dataset.month;
                 if (targetMonth !== null && targetMonth !== undefined) {
                     event.preventDefault();
-                    setSelectedMonth(Number(targetMonth), { focus: true });
+                    setSelectedMonth(Number(targetMonth), { focus: true, manual: true });
                 }
             });
         });
@@ -1302,16 +1460,18 @@ if (!function_exists('loadHomepageSettings')) {
         if (prevButton) {
             prevButton.addEventListener('click', function() {
                 const previousMonth = findAvailableMonth(activeMonth, -1);
-                if (previousMonth !== null) setSelectedMonth(previousMonth);
+                if (previousMonth !== null) setSelectedMonth(previousMonth, { manual: true });
             });
         }
 
         if (nextButton) {
             nextButton.addEventListener('click', function() {
                 const nextMonth = findAvailableMonth(activeMonth, 1);
-                if (nextMonth !== null) setSelectedMonth(nextMonth);
+                if (nextMonth !== null) setSelectedMonth(nextMonth, { manual: true });
             });
         }
+
+        scheduleMonthRotation();
 
         const galleryItems = Array.from(document.querySelectorAll('.gallery-item'));
         const galleryContainer = document.querySelector('.accordion-gallery');

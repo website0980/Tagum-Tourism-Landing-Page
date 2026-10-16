@@ -3,6 +3,10 @@ require_once dirname(__DIR__) . '/includes/database_path.php';
 // Add/Edit Destination Page
 require_once 'config.php';
 requireAuth();
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && !validateCsrfToken((string)($_POST['csrf_token'] ?? ''))) {
+    http_response_code(403);
+    exit('Invalid CSRF token.');
+}
 
 $id = $_GET['id'] ?? $_POST['id'] ?? null;
 $isEdit = ($id !== null);
@@ -136,6 +140,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             <!-- Form -->
             <form method="POST" enctype="multipart/form-data" class="destination-form">
+                <?php echo csrfField(); ?>
 <?php if ($isEdit): ?>
                 <input type="hidden" name="id" value="<?php echo (int) $id; ?>">
                 <?php endif; ?>
