@@ -330,6 +330,24 @@
     }
 }
 
+@media (max-width: 480px) {
+    .feedback-main {
+        padding: 1.5rem 0.75rem;
+    }
+
+    .feedback-header {
+        padding: 1.5rem 1rem;
+    }
+
+    .feedback-form {
+        padding: 1.5rem 1rem;
+    }
+
+    .star {
+        font-size: 1.75rem;
+    }
+}
+
 /* Public Reviews Section */
 .reviews-section {
     padding: 4rem 2rem;

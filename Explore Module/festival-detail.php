@@ -55,6 +55,30 @@
         .back-btn:hover {
             background: var(--dark-green, #145233);
         }
+
+        @media (max-width: 768px) {
+            .event-detail-container {
+                margin: 1.5rem auto;
+                padding: 1.5rem;
+            }
+            .event-image {
+                max-height: 320px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .event-detail-container {
+                margin: 1rem auto;
+                padding: 1rem;
+                border-radius: 8px;
+            }
+            .event-image {
+                max-height: 240px;
+            }
+            .event-section {
+                padding: 1.1rem;
+            }
+        }
     </style>
 </head>
 <body>

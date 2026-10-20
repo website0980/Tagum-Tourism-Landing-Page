@@ -73,6 +73,19 @@
             height: 100%;
             width: 100%;
         }
+
+        @media (max-width: 768px) {
+            .event-map-container {
+                height: 300px;
+                margin: 1.5rem 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .event-map-container {
+                height: 240px;
+            }
+        }
     </style>
 </head>
 <body>

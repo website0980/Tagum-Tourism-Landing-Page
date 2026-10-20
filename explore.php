@@ -58,7 +58,7 @@ function exploreImagePath($path) {
         <div class="explore-container">
             <!-- Breadcrumb Navigation -->
             <div class="breadcrumb">
-                <a href="../index.php">Home</a> / <span>Explore Tagum City</span>
+                <a href="index.php">Home</a> / <span>Explore Tagum City</span>
             </div>
 
             <!-- Section Tabs -->

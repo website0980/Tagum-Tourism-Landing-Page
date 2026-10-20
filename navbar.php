@@ -7,6 +7,12 @@ $cityLogoPath = $isSubdir ? '../images/City of Tagum.png' : 'images/City of Tagu
 $harmonyLogoPath = $isSubdir ? '../images/CITY OF HARMONY LOCAL.png' : 'images/CITY OF HARMONY LOCAL.png';
 $adminPath = $isSubdir ? '../admin/login.php' : 'admin/login.php';
 $jsPath = $isSubdir ? '../js/navbar.js' : 'js/navbar.js';
+
+// Only surface the Admin link to signed-in administrators.
+if (session_status() === PHP_SESSION_NONE && !headers_sent()) {
+    session_start();
+}
+$showAdminLink = !empty($_SESSION['admin_logged_in']);
 ?>
 <link rel="stylesheet" href="<?php echo $isSubdir ? '../css/mobile-navbar.css' : 'css/mobile-navbar.css'; ?>">
 <link rel="stylesheet" href="<?php echo $isSubdir ? '../css/logo-swap.css' : 'css/logo-swap.css'; ?>">
@@ -35,7 +41,9 @@ $jsPath = $isSubdir ? '../js/navbar.js' : 'js/navbar.js';
             <li><a href="<?php echo $prefix; ?>#hotels-restaurants" class="nav-link hotels-restaurants-link">Hotels & Restaurants</a></li>
             <li><a href="<?php echo $prefix; ?>#contact" class="nav-link">Contact</a></li>
 
+            <?php if ($showAdminLink): ?>
             <li><a href="<?php echo $adminPath; ?>" class="admin-btn nav-link">Admin</a></li>
+            <?php endif; ?>
         </ul>
     </div>
 </nav>

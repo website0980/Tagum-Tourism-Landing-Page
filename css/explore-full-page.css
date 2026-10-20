@@ -180,14 +180,14 @@
 /* Cuisine Grid Styles - For cultural sites & festivals */
 .cuisine-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr));
     gap: 1.5rem;
     margin: 2rem auto 0;
     max-width: 1100px;
 }
 
 .cuisine-grid.landscape-grid {
-    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
     gap: 1.8rem;
 }
 
@@ -331,7 +331,7 @@
 
 .events-month-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
     gap: 1.5rem;
     margin-top: 1.5rem;
 }
@@ -844,7 +844,11 @@
     .explore-full-page {
         padding: 1rem 0.5rem;
     }
-    
+
+    .carousel-track {
+        padding: 0.75rem 0.75rem;
+    }
+
     .carousel-btn {
         display: none;
     }

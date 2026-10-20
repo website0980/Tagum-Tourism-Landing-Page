@@ -828,6 +828,25 @@ if (!function_exists('loadHomepageSettings')) {
                 font-size: 0.85rem;
             }
         }
+        /* Short landscape phones: don't let min-height exceed the viewport */
+        @media (max-height: 520px) and (orientation: landscape) {
+            .hero-accordion-gallery {
+                height: auto;
+                min-height: 0;
+                max-height: none;
+                aspect-ratio: auto;
+            }
+            .accordion-gallery {
+                min-height: 260px;
+            }
+        }
+        @media (max-width: 480px) {
+            .hero-accordion-gallery {
+                height: 58vh;
+                min-height: 320px;
+                max-height: 460px;
+            }
+        }
         .cultural-heritage-preview {
             padding: 4rem 2rem;
             background-color: transparent;
@@ -1346,9 +1365,6 @@ if (!function_exists('loadHomepageSettings')) {
                 button.setAttribute('aria-pressed', isActive ? 'true' : 'false');
                 button.tabIndex = isActive ? 0 : -1;
             });
-            if (selectedButton && window.matchMedia('(max-width: 768px)').matches) {
-                selectedButton.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'nearest', inline: 'center' });
-            }
         }
 
         async function setSelectedMonth(monthNumber, options) {
@@ -1378,7 +1394,7 @@ if (!function_exists('loadHomepageSettings')) {
             heroImages.forEach((image, index) => {
                 if (image && imageSources[index]) image.src = imageSources[index];
             });
-            if (options && options.focus) selectedButton.focus();
+            if (options && options.focus) selectedButton.focus({ preventScroll: true });
             return true;
         }
 

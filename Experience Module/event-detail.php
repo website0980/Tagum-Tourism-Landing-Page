@@ -119,6 +119,11 @@ if ($event) {
             height: 100%;
         }
 
+        .event-map-container {
+            width: 100%;
+            height: 350px;
+        }
+
         .event-map-wrap iframe {
             width: 100%;
             height: 320px;
@@ -150,6 +155,30 @@ if ($event) {
         @media (max-width: 900px) {
             .event-detail-grid {
                 grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .event-map-wrap {
+                height: 280px;
+            }
+            .event-map-wrap iframe {
+                height: 260px;
+            }
+            .event-map-container {
+                height: 280px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .event-map-wrap {
+                height: 240px;
+            }
+            .event-map-wrap iframe {
+                height: 220px;
+            }
+            .event-map-container {
+                height: 240px;
             }
         }
     </style>
@@ -202,7 +231,7 @@ if ($event) {
                         <p><?php echo htmlspecialchars($event['location'] ?? 'Location not available'); ?></p>
                     </div>
                     <div class="event-map-wrap">
-<div class="event-map-container" id="map-container" style="height: 350px;"></div>
+<div class="event-map-container" id="map-container"></div>
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
     <script>
 (function() {

@@ -31,7 +31,7 @@
 
 .cultural-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
     gap: 2.5rem;
     margin-bottom: 3rem;
 }
@@ -162,7 +162,7 @@
 
 @media (max-width: 1024px) {
     .cultural-grid {
-        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr));
         gap: 2rem;
     }
 }
@@ -201,5 +201,36 @@
         width: 100px;
         height: 100px;
         aspect-ratio: 1 / 1;
+    }
+}
+
+@media (max-width: 480px) {
+    .cultural-heritage {
+        padding: 1.5rem 0.75rem;
+    }
+
+    .cultural-header h1 {
+        font-size: 1.6rem;
+    }
+
+    .cultural-image {
+        height: 200px;
+    }
+
+    .cultural-content {
+        padding: 1.25rem;
+    }
+
+    .cultural-content h2 {
+        font-size: 1.3rem;
+    }
+
+    .cultural-gallery-grid {
+        grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    }
+
+    .cultural-gallery-grid img {
+        width: 80px;
+        height: 80px;
     }
 }

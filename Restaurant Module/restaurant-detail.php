@@ -292,6 +292,18 @@ if ($restaurant) {
             .restaurant-photo-modal-nav.prev { left: 10px; }
             .restaurant-photo-modal-nav.next { right: 10px; }
         }
+
+        @media (max-width: 768px) {
+            .restaurant-map-wrap iframe {
+                height: 260px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .restaurant-map-wrap iframe {
+                height: 220px;
+            }
+        }
     </style>
 </head>
 <body>
