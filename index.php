@@ -23,6 +23,14 @@ if (!function_exists('loadHomepageSettings')) {
     <?php
     $eventMap = [];
     $carouselImageSets = [];
+    // Event names hidden from the homepage hero month line.
+    $heroEventExclusions = [
+        'City Nature Challenge',
+        '𝐌𝐀𝐀𝐍𝐘𝐀𝐆: 𝐖𝐇𝐄𝐑𝐄 𝐂𝐑𝐄𝐀𝐓𝐈𝐕𝐈𝐓𝐘 𝐌𝐄𝐄𝐓𝐒 𝐒𝐔𝐒𝐓𝐀𝐈𝐍𝐀𝐁𝐈𝐋𝐈𝐓𝐘',
+        'The Future of Digital Transformation',
+        'Japanese Ballet',
+        'Hospital Week Fun Run 2026',
+    ];
     $homepageSettings = loadHomepageSettings();
     $defaultMonth = (int) ($homepageSettings['default_month'] ?? 1);
     if ($defaultMonth < 1 || $defaultMonth > 12) {
@@ -35,13 +43,24 @@ if (!function_exists('loadHomepageSettings')) {
             $eventsResult = $db->query('SELECT name, event_date FROM events WHERE TRIM(COALESCE(event_date, "")) != "" ORDER BY event_date ASC');
             while ($eventRow = $eventsResult->fetchArray(SQLITE3_ASSOC)) {
                 $eventDate = trim((string) ($eventRow['event_date'] ?? ''));
+                $eventName = trim((string) ($eventRow['name'] ?? ''));
                 $ts = strtotime($eventDate);
                 if ($ts === false) {
                     continue;
                 }
+                $isExcluded = false;
+                foreach ($heroEventExclusions as $excludedName) {
+                    if ($excludedName !== '' && str_contains($eventName, $excludedName)) {
+                        $isExcluded = true;
+                        break;
+                    }
+                }
+                if ($isExcluded) {
+                    continue;
+                }
                 $monthNum = (int) date('n', $ts);
                 $eventMap[$monthNum][] = [
-                    'name' => trim((string) ($eventRow['name'] ?? '')),
+                    'name' => $eventName,
                     'date' => $eventDate,
                 ];
             }
@@ -89,6 +108,14 @@ if (!function_exists('loadHomepageSettings')) {
             $heroMonthProfiles[(string) $fallbackMonth]['features'] = getHeroThemeFeatures($fixedTheme);
         }
     }
+
+    // Force the homepage hero button label for April–December (overrides stored package values).
+    foreach (range(4, 12) as $ctaMonth) {
+        if (isset($heroMonthProfiles[(string) $ctaMonth])) {
+            $heroMonthProfiles[(string) $ctaMonth]['cta'] = 'EXPLORE MORE';
+        }
+    }
+
     $activeHeroProfile = $heroMonthProfiles[(string) $defaultMonth];
     $selectedImages = $activeHeroProfile['images'] ?? [];
     $featuredImage = htmlspecialchars($selectedImages[0] ?? $fallbackHeroImages[0], ENT_QUOTES, 'UTF-8');

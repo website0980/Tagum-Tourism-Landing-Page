@@ -160,16 +160,16 @@ function getHeroThemeFeatures(string $theme): array
 
         case 'theme-soft':
             return [
-                ['icon' => '✿', 'title' => 'HERITAGE', 'text' => 'Local traditions passed down through generations.'],
-                ['icon' => '◎', 'title' => 'COMMUNITY', 'text' => 'Barangay events that welcome visitors and residents.'],
-                ['icon' => '✧', 'title' => 'CELEBRATION', 'text' => 'Music, food, and culture in the spring air.'],
+                ['icon' => '🏛️', 'title' => 'HERITAGE', 'text' => 'Local traditions passed down through generations.'],
+                ['icon' => '👨‍👩‍👧‍👦', 'title' => 'COMMUNITY', 'text' => 'Barangay events that welcome visitors and residents.'],
+                ['icon' => '🎉', 'title' => 'CELEBRATION', 'text' => 'Music, food, and culture in the spring air.'],
             ];
 
         case 'theme-araw-green':
             return [
-                ['icon' => '▣', 'title' => 'FOUNDING', 'text' => 'Honoring the day Tagum City was founded.'],
-                ['icon' => '✦', 'title' => 'CELEBRATION', 'text' => 'Fireworks, parades, and city-wide festivities.'],
-                ['icon' => '◎', 'title' => 'COMMUNITY', 'text' => 'Tagumenyos coming together in shared pride.'],
+                ['icon' => '🏛️', 'title' => 'FOUNDING', 'text' => 'Honoring the day Tagum City was founded.'],
+                ['icon' => '🎆', 'title' => 'CELEBRATION', 'text' => 'Fireworks, parades, and city-wide festivities.'],
+                ['icon' => '🤝', 'title' => 'COMMUNITY', 'text' => 'Tagumenyos coming together in shared pride.'],
             ];
 
         case 'theme-flores':
@@ -209,16 +209,16 @@ function getHeroThemeFeatures(string $theme): array
 
         case 'theme-kadsag':
             return [
-                ['icon' => '⟡', 'title' => 'HERITAGE', 'text' => 'Honoring our indigenous roots and ancestral traditions.'],
-                ['icon' => '✦', 'title' => 'CULTURE', 'text' => 'Preserving cultural practices through dance and ritual.'],
-                ['icon' => '◎', 'title' => 'IDENTITY', 'text' => 'Celebrating our unique identity as Tagumenyos.'],
+                ['icon' => '🪶', 'title' => 'HERITAGE', 'text' => 'Honoring our indigenous roots and ancestral traditions.'],
+                ['icon' => '💃', 'title' => 'CULTURE', 'text' => 'Preserving cultural practices through dance and ritual.'],
+                ['icon' => '🤝', 'title' => 'IDENTITY', 'text' => 'Celebrating our unique identity as Tagumenyos.'],
             ];
 
         case 'theme-indayog':
             return [
-                ['icon' => '✿', 'title' => 'CELEBRATE', 'text' => 'Celebrating Tagum’s cultural roots through dance and artistry.'],
-                ['icon' => '✦', 'title' => 'PRESERVE', 'text' => 'Honoring traditions and heritage carried across generations.'],
-                ['icon' => '◎', 'title' => 'UNITE', 'text' => 'Bringing communities together through shared identity.'],
+                ['icon' => '💃', 'title' => 'CELEBRATE', 'text' => 'Celebrating Tagum’s cultural roots through dance and artistry.'],
+                ['icon' => '🪶', 'title' => 'PRESERVE', 'text' => 'Honoring traditions and heritage carried across generations.'],
+                ['icon' => '🤝', 'title' => 'UNITE', 'text' => 'Bringing communities together through shared identity.'],
             ];
 
         case 'theme-durian-fest':
@@ -230,16 +230,16 @@ function getHeroThemeFeatures(string $theme): array
 
         case 'theme-november-fest':
             return [
-                ['icon' => '⟡', 'title' => 'HUMBA', 'text' => 'Local flavors. Global appeal.'],
-                ['icon' => '✦', 'title' => 'FILM FEST', 'text' => 'Local stories. Global dreams.'],
-                ['icon' => '◎', 'title' => 'TREE LIGHTING', 'text' => 'Brighter lights. Stronger together.'],
+                ['icon' => '🍲', 'title' => 'HUMBA', 'text' => 'Local flavors. Global appeal.'],
+                ['icon' => '🎬', 'title' => 'FILM FEST', 'text' => 'Local stories. Global dreams.'],
+                ['icon' => '🎄', 'title' => 'TREE LIGHTING', 'text' => 'Brighter lights. Stronger together.'],
             ];
 
         case 'theme-kabibo':
             return [
-                ['icon' => '⟡', 'title' => 'FESTIVAL', 'text' => 'Vibrant street dancing and cultural performances.'],
-                ['icon' => '✦', 'title' => 'CELEBRATION', 'text' => 'Fun-filled activities for everyone.'],
-                ['icon' => '◎', 'title' => 'FIREWORKS', 'text' => 'Dazzling display lighting up the night sky.'],
+                ['icon' => '🎉', 'title' => 'FESTIVAL', 'text' => 'Vibrant street dancing and cultural performances.'],
+                ['icon' => '🎊', 'title' => 'CELEBRATION', 'text' => 'Fun-filled activities for everyone.'],
+                ['icon' => '🎆', 'title' => 'FIREWORKS', 'text' => 'Dazzling display lighting up the night sky.'],
             ];
 
         case 'theme-chinese-new-year':

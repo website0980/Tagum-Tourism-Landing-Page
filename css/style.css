@@ -4196,6 +4196,8 @@ body:has(.festival-hero.theme-flores) .navbar .nav-link:hover {
         font-size: 0.66rem;
         padding: 0.25rem 0.1rem 0.5rem;
         overflow: visible;
+        order: 1;
+        flex: 1 0 100%;
     }
 
     .month-list .month-item {
@@ -4213,11 +4215,14 @@ body:has(.festival-hero.theme-flores) .navbar .nav-link:hover {
     }
 
     .hero-month-strip {
+        flex-wrap: wrap;
+        justify-content: center;
         gap: 0.5rem;
         padding: 0.85rem 0.9rem 0.95rem;
     }
 
     .month-nav-btn {
+        order: 2;
         width: 34px;
         height: 34px;
     }

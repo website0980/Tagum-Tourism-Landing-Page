@@ -376,3 +376,100 @@
     .theme-kabibo .hero-script-fireworks .firework { opacity: 0.42; transform: scale(0.8); }
 }
 
+/* ==========================================================================
+   Navbar consistency — the top navigation must look identical in EVERY month.
+   Per-theme rules in monthly-hero-themes.css / kabibo-palette.css / style.css
+   tint the navbar background, link text and hamburger for certain months
+   (e.g. October "Indayog" turns the links purple). This block is loaded last
+   and uses an id selector so it wins the cascade: Home -> Contact always keep
+   the base dark-gray text (dark-green on hover), never a per-month color.
+   ========================================================================== */
+body:has(.festival-hero) .navbar.navbar {
+    background-color: var(--white) !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+}
+
+body #mobile-menu .nav-link,
+body #mobile-menu .nav-link.admin-btn {
+    color: var(--dark-gray) !important;
+}
+
+body #mobile-menu .nav-link:hover,
+body #mobile-menu .nav-link:focus-visible,
+body #mobile-menu .nav-link.admin-btn:hover,
+body #mobile-menu .nav-link.admin-btn:focus-visible {
+    color: var(--dark-green) !important;
+}
+
+/* Mobile drawer panel + hamburger keep the neutral base look too. */
+body #mobile-menu.nav-menu {
+    background: rgba(255, 255, 255, 0.98) !important;
+}
+
+body:has(.festival-hero) .navbar .hamburger span {
+    background: #374151 !important;
+}
+
+/* ==========================================================================
+   Mobile hero animations — restore the decorative motion on phones/tablets.
+   Several @media (max-width: 1100px / 768px) rules across style.css and
+   monthly-hero-themes.css hide the hero's decorative layers (music notes,
+   lanterns, leaves, sparks, fireworks) on small screens. This block is loaded
+   last and re-enables them so the hero keeps animating on mobile.
+   ========================================================================== */
+@media (max-width: 1100px) {
+    .festival-hero.theme-musikahan .music-note,
+    .festival-hero.theme-musikahan-blue .music-note,
+    .festival-hero.theme-araw-green .leaf,
+    .festival-hero.theme-chinese-new-year .cny-lantern {
+        display: block;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Indayog (Oct) and Flores (May) leaves are visible on desktop but were
+       hidden on mobile — restore them. (Kabibo/Kadsag leaves stay hidden at
+       every size by design, so they are intentionally not listed here.) */
+    .festival-hero.theme-indayog .hero-decor-leaves,
+    .festival-hero.theme-flores .hero-decor-leaves {
+        display: block !important;
+    }
+
+    .festival-hero.theme-youth-fest .youth-spark-2,
+    .festival-hero.theme-youth-fest .youth-spark-7,
+    .festival-hero.theme-youth-fest .youth-spark-9,
+    .festival-hero.theme-kabibo .firework-3 {
+        display: block;
+    }
+}
+
+/* ==========================================================================
+   Mobile month strip — keep it inside the shell and keep the arrows centred.
+   Two separate cascade problems made the strip look wrong on phones:
+
+   1) The per-theme `margin-inline: -2.1rem` (≈ -33.6px) on
+      `.hero-month-strip` is calibrated to the DESKTOP shell padding of 2.1rem.
+      The mobile shell padding is only 1rem, so the strip was pushed ~16.6px
+      past the shell's left/right edges and `overflow: hidden` clipped the
+      first/last month and the strip's rounded corners. That rule is declared
+      ~15 times per stylesheet across two files, and only January
+      (theme-chinese-new-year) had a mobile correction.
+   2) October (indayog) and December (kabibo) declare `.month-list { flex: 1 }`,
+      whose specificity (0,3,0) beat the mobile `.month-list { flex: 1 0 100% }`
+      (0,1,0). flex-basis fell back to 0%, so the month grid shrank to its
+      content and the nav arrows stayed beside it instead of dropping onto
+      their own centred row like every other month.
+
+   This block is loaded last, so it wins the cascade for all twelve months.
+   ========================================================================== */
+@media (max-width: 768px) {
+    .festival-hero .hero-month-strip {
+        margin-inline: -1rem !important;
+        border-radius: 0 0 24px 24px !important;
+    }
+
+    .festival-hero .month-list {
+        flex: 1 0 100% !important;
+    }
+}
+
