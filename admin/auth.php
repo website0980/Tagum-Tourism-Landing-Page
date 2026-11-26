@@ -96,6 +96,34 @@ function ensureAdminAuthSchema(): void {
         FOREIGN KEY (sender_user_id) REFERENCES admin_users(id) ON DELETE CASCADE
     )');
     $database->exec('CREATE INDEX IF NOT EXISTS idx_admin_chat_messages_conversation ON admin_chat_messages(conversation_id, id)');
+    $database->exec('CREATE TABLE IF NOT EXISTS admin_login_attempts (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        ip TEXT NOT NULL DEFAULT "",
+        username TEXT NOT NULL DEFAULT "",
+        success INTEGER NOT NULL DEFAULT 0,
+        attempted_at INTEGER NOT NULL
+    )');
+    $database->exec('CREATE INDEX IF NOT EXISTS idx_admin_login_attempts_ip ON admin_login_attempts(ip, attempted_at)');
+    $database->exec('CREATE INDEX IF NOT EXISTS idx_admin_login_attempts_username ON admin_login_attempts(username, attempted_at)');
+    $database->exec('CREATE TABLE IF NOT EXISTS admin_activity_log (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        user_id INTEGER,
+        username TEXT NOT NULL DEFAULT "",
+        role_name TEXT NOT NULL DEFAULT "",
+        action TEXT NOT NULL,
+        module TEXT NOT NULL DEFAULT "",
+        entity_type TEXT,
+        entity_id TEXT,
+        summary TEXT NOT NULL DEFAULT "",
+        details TEXT,
+        ip TEXT NOT NULL DEFAULT "",
+        user_agent TEXT NOT NULL DEFAULT "",
+        created_at INTEGER NOT NULL,
+        FOREIGN KEY (user_id) REFERENCES admin_users(id) ON DELETE SET NULL
+    )');
+    $database->exec('CREATE INDEX IF NOT EXISTS idx_admin_activity_log_created ON admin_activity_log(created_at)');
+    $database->exec('CREATE INDEX IF NOT EXISTS idx_admin_activity_log_user ON admin_activity_log(user_id)');
+    $database->exec('CREATE INDEX IF NOT EXISTS idx_admin_activity_log_module ON admin_activity_log(module)');
 
     $roleQuery = $database->querySingle('SELECT id FROM admin_roles WHERE is_super_admin = 1');
     if (!$roleQuery) {
@@ -199,6 +227,202 @@ function getAdminUserByLogin(string $login): ?array {
     $result = $statement->execute()->fetchArray(SQLITE3_ASSOC);
     $database->close();
     return $result ?: null;
+}
+
+// ---------------------------------------------------------------------------
+// Brute-force protection (DB-backed, IP + account aware)
+// ---------------------------------------------------------------------------
+
+// Stricter policy: 3 failed attempts within a 30-minute window trigger a
+// 30-minute lockout for that IP address and/or username.
+const LOGIN_MAX_ATTEMPTS = 3;
+const LOGIN_WINDOW = 1800;
+const LOGIN_LOCKOUT = 1800;
+
+// Resolve the client IP. Only REMOTE_ADDR is trusted; proxy headers are
+// attacker-controlled and must not be used for security decisions.
+function clientIp(): string {
+    $ip = (string)($_SERVER['REMOTE_ADDR'] ?? '');
+    return $ip !== '' ? $ip : 'unknown';
+}
+
+function recordLoginAttempt(string $ip, string $username, bool $success): void {
+    try {
+        ensureAdminAuthSchema();
+        $database = adminAuthDatabase();
+        $statement = $database->prepare('INSERT INTO admin_login_attempts (ip, username, success, attempted_at) VALUES (:ip, :username, :success, :attempted_at)');
+        $statement->bindValue(':ip', $ip, SQLITE3_TEXT);
+        $statement->bindValue(':username', $username, SQLITE3_TEXT);
+        $statement->bindValue(':success', $success ? 1 : 0, SQLITE3_INTEGER);
+        $statement->bindValue(':attempted_at', time(), SQLITE3_INTEGER);
+        $statement->execute();
+        $database->close();
+    } catch (Throwable $exception) {
+        // Never let logging break the login flow.
+    }
+}
+
+function countRecentFailedAttempts(string $ip, string $username, int $window = LOGIN_WINDOW): int {
+    try {
+        ensureAdminAuthSchema();
+        $database = adminAuthDatabase();
+        $statement = $database->prepare('SELECT COUNT(*) FROM admin_login_attempts
+            WHERE success = 0 AND attempted_at >= :since
+                AND (ip = :ip OR (username != "" AND username = :username COLLATE NOCASE))');
+        $statement->bindValue(':since', time() - $window, SQLITE3_INTEGER);
+        $statement->bindValue(':ip', $ip, SQLITE3_TEXT);
+        $statement->bindValue(':username', $username, SQLITE3_TEXT);
+        $count = (int)$statement->execute()->fetchArray(SQLITE3_NUM)[0];
+        $database->close();
+        return $count;
+    } catch (Throwable $exception) {
+        return 0;
+    }
+}
+
+function isLoginLockedOut(string $ip, string $username): bool {
+    return countRecentFailedAttempts($ip, $username) >= LOGIN_MAX_ATTEMPTS;
+}
+
+function clearLoginAttempts(string $ip, string $username): void {
+    try {
+        ensureAdminAuthSchema();
+        $database = adminAuthDatabase();
+        $statement = $database->prepare('DELETE FROM admin_login_attempts
+            WHERE ip = :ip OR (username != "" AND username = :username COLLATE NOCASE)');
+        $statement->bindValue(':ip', $ip, SQLITE3_TEXT);
+        $statement->bindValue(':username', $username, SQLITE3_TEXT);
+        $statement->execute();
+        $database->close();
+    } catch (Throwable $exception) {
+        // Ignore.
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Audit logging (who changed what, when)
+// ---------------------------------------------------------------------------
+
+function adminActivityActions(): array {
+    return [
+        'login_success' => 'Signed in',
+        'login_failed' => 'Failed sign-in',
+        'logout' => 'Signed out',
+        'create' => 'Created',
+        'update' => 'Updated',
+        'delete' => 'Deleted',
+        'toggle' => 'Toggled',
+        'role_create' => 'Created role',
+        'role_update' => 'Updated role',
+        'role_delete' => 'Deleted role',
+        'user_create' => 'Created admin account',
+        'user_update' => 'Updated admin account',
+        'user_deactivate' => 'Deactivated admin account',
+        'user_activate' => 'Reactivated admin account',
+        'user_delete' => 'Deleted admin account',
+        'password_request_complete' => 'Completed password request'
+    ];
+}
+
+function adminActivityModules(): array {
+    $modules = adminPermissionModules();
+    $modules['auth'] = 'Authentication';
+    $modules['accounts'] = 'Accounts & Roles';
+    return $modules;
+}
+
+// Record an admin action. Never throws: a logging failure must not break the
+// page that triggered it.
+function logAdminActivity(string $action, string $module, ?string $entityType = null, $entityId = null, string $summary = '', array $details = []): void {
+    try {
+        ensureAdminAuthSchema();
+        $user = currentAdminUser();
+        $database = adminAuthDatabase();
+        $statement = $database->prepare('INSERT INTO admin_activity_log
+            (user_id, username, role_name, action, module, entity_type, entity_id, summary, details, ip, user_agent, created_at)
+            VALUES (:user_id, :username, :role_name, :action, :module, :entity_type, :entity_id, :summary, :details, :ip, :user_agent, :created_at)');
+        $userId = $user ? (int)$user['id'] : null;
+        $statement->bindValue(':user_id', $userId, $userId === null ? SQLITE3_NULL : SQLITE3_INTEGER);
+        $statement->bindValue(':username', $user ? (string)$user['username'] : (string)($_SESSION['admin_username'] ?? ''), SQLITE3_TEXT);
+        $statement->bindValue(':role_name', $user ? (string)($user['role_name'] ?? '') : '', SQLITE3_TEXT);
+        $statement->bindValue(':action', $action, SQLITE3_TEXT);
+        $statement->bindValue(':module', $module, SQLITE3_TEXT);
+        $statement->bindValue(':entity_type', $entityType, $entityType === null ? SQLITE3_NULL : SQLITE3_TEXT);
+        $statement->bindValue(':entity_id', $entityId === null ? null : (string)$entityId, $entityId === null ? SQLITE3_NULL : SQLITE3_TEXT);
+        $statement->bindValue(':summary', $summary, SQLITE3_TEXT);
+        $statement->bindValue(':details', $details ? json_encode($details, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) : null, $details ? SQLITE3_TEXT : SQLITE3_NULL);
+        $statement->bindValue(':ip', clientIp(), SQLITE3_TEXT);
+        $statement->bindValue(':user_agent', substr((string)($_SERVER['HTTP_USER_AGENT'] ?? ''), 0, 255), SQLITE3_TEXT);
+        $statement->bindValue(':created_at', time(), SQLITE3_INTEGER);
+        $statement->execute();
+        $database->close();
+    } catch (Throwable $exception) {
+        // Never let audit logging break the request.
+    }
+}
+
+function buildAdminActivityFilterSql(array $filters, array &$params): string {
+    $where = [];
+    if (!empty($filters['user_id'])) {
+        $where[] = 'user_id = :user_id';
+        $params[':user_id'] = (int)$filters['user_id'];
+    }
+    if (!empty($filters['module'])) {
+        $where[] = 'module = :module';
+        $params[':module'] = (string)$filters['module'];
+    }
+    if (!empty($filters['action'])) {
+        $where[] = 'action = :action';
+        $params[':action'] = (string)$filters['action'];
+    }
+    if (!empty($filters['date_from'])) {
+        $where[] = 'created_at >= :date_from';
+        $params[':date_from'] = (int)$filters['date_from'];
+    }
+    if (!empty($filters['date_to'])) {
+        $where[] = 'created_at <= :date_to';
+        $params[':date_to'] = (int)$filters['date_to'];
+    }
+    if (!empty($filters['search'])) {
+        $where[] = '(summary LIKE :search OR username LIKE :search OR entity_id LIKE :search)';
+        $params[':search'] = '%' . $filters['search'] . '%';
+    }
+    return $where ? ' WHERE ' . implode(' AND ', $where) : '';
+}
+
+function countAdminActivityLog(array $filters = []): int {
+    ensureAdminAuthSchema();
+    $database = adminAuthDatabase();
+    $params = [];
+    $sql = 'SELECT COUNT(*) FROM admin_activity_log' . buildAdminActivityFilterSql($filters, $params);
+    $statement = $database->prepare($sql);
+    foreach ($params as $name => $value) {
+        $statement->bindValue($name, $value, is_int($value) ? SQLITE3_INTEGER : SQLITE3_TEXT);
+    }
+    $count = (int)$statement->execute()->fetchArray(SQLITE3_NUM)[0];
+    $database->close();
+    return $count;
+}
+
+function getAdminActivityLog(array $filters = [], int $limit = 50, int $offset = 0): array {
+    ensureAdminAuthSchema();
+    $database = adminAuthDatabase();
+    $params = [];
+    $sql = 'SELECT * FROM admin_activity_log' . buildAdminActivityFilterSql($filters, $params)
+        . ' ORDER BY created_at DESC, id DESC LIMIT :limit OFFSET :offset';
+    $statement = $database->prepare($sql);
+    foreach ($params as $name => $value) {
+        $statement->bindValue($name, $value, is_int($value) ? SQLITE3_INTEGER : SQLITE3_TEXT);
+    }
+    $statement->bindValue(':limit', max(1, $limit), SQLITE3_INTEGER);
+    $statement->bindValue(':offset', max(0, $offset), SQLITE3_INTEGER);
+    $result = $statement->execute();
+    $rows = [];
+    while ($row = $result->fetchArray(SQLITE3_ASSOC)) {
+        $rows[] = $row;
+    }
+    $database->close();
+    return $rows;
 }
 
 function submitAdminPasswordChangeRequest(string $identifier): bool {
@@ -384,6 +608,7 @@ function adminRoutePermission(): ?array {
                 'toggle-featured' => 'destinations',
                 'toggle-featured-experience' => 'experiences',
                 'toggle-carousel-active' => 'carousel',
+                'update-homepage-settings' => 'carousel',
                 'update-application-status' => 'certification',
                 'delete-application' => 'certification',
                 'delete-cultural-heritage' => 'cultural_heritage'
@@ -400,6 +625,7 @@ function adminRoutePermission(): ?array {
         'add-carousel-slide.php' => ['carousel', 'manage'],
         'delete-carousel-slide.php' => ['carousel', 'manage'],
         'hero-packages.php' => ['carousel', 'manage'],
+        'upload-hero-package-image.php' => ['carousel', 'manage'],
         'add-cultural-heritage.php' => ['cultural_heritage', 'manage'],
         'add-destination.php' => ['destinations', 'manage'],
         'edit-destination.php' => ['destinations', 'manage'],
@@ -485,12 +711,4 @@ function requireAuth(): void {
     }
 
     renderAdminAccessDenied('You do not have access to this module', 'Your account role does not include permission to open this admin module.');
-}
-
-function requireSuperAdmin(): void {
-    requireAuth();
-    $user = currentAdminUser();
-    if (!$user || (int)$user['is_super_admin'] !== 1) {
-        renderAdminAccessDenied('Super Admin access is required', 'Only a Super Admin can manage accounts and roles.');
-    }
 }

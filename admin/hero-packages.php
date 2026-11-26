@@ -47,6 +47,29 @@ $package = array_merge([
 ], $package);
 $imageFields = ['image_1', 'image_2', 'image_3'];
 $errors = [];
+$pendingImagePaths = array_fill_keys($imageFields, '');
+
+function resolveUploadedHeroPackageImage(string $path): ?string {
+    $prefix = HERO_PACKAGES_IMAGES_URL;
+    if ($path === '' || strpos($path, $prefix) !== 0) {
+        return null;
+    }
+
+    $filename = substr($path, strlen($prefix));
+    if ($filename === '' || basename($filename) !== $filename) {
+        return null;
+    }
+
+    $directory = realpath(HERO_PACKAGES_IMAGES_DIR);
+    $resolved = $directory !== false
+        ? realpath($directory . DIRECTORY_SEPARATOR . $filename)
+        : false;
+    if ($resolved === false || dirname($resolved) !== $directory || !is_file($resolved)) {
+        return null;
+    }
+
+    return $prefix . $filename;
+}
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!validateCsrfToken($_POST['csrf_token'] ?? '')) {
@@ -73,7 +96,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $uploadedImages = [];
     foreach ($imageFields as $field) {
-        if (isset($_FILES[$field]) && $_FILES[$field]['error'] === UPLOAD_ERR_OK) {
+        $postedImagePath = trim((string) ($_POST[$field . '_uploaded_path'] ?? ''));
+        if ($postedImagePath !== '') {
+            $resolvedImagePath = resolveUploadedHeroPackageImage($postedImagePath);
+            if ($resolvedImagePath === null) {
+                $errors[] = 'A replacement image could not be verified. Please upload it again.';
+            } else {
+                $pendingImagePaths[$field] = $resolvedImagePath;
+                $uploadedImages[$field] = ['success' => true, 'path' => $resolvedImagePath];
+            }
+        } elseif (isset($_FILES[$field]) && $_FILES[$field]['error'] === UPLOAD_ERR_OK) {
             $validation = validateImageUpload($_FILES[$field]);
             if (!$validation['success']) {
                 $errors[] = $validation['error'];
@@ -200,25 +232,36 @@ $monthName = date('F', mktime(0, 0, 0, $packageMonth, 1, 2026));
                                     <strong>Picture <?php echo $index + 1; ?></strong>
                                     <span><?php echo $index === 0 ? 'Main picture' : ($index === 1 ? 'Side picture' : 'Supporting picture'); ?></span>
                                 </div>
-                                <?php $imagePath = $package[$field] ?? ''; ?>
+                                <?php $imagePath = $pendingImagePaths[$field] ?: ($package[$field] ?? ''); ?>
                                 <?php if ($imagePath): ?>
                                     <div class="package-image-preview">
-                                        <img src="<?php echo htmlspecialchars(adminImagePath($imagePath)); ?>" alt="Current <?php echo $monthName; ?> picture <?php echo $index + 1; ?>">
+                                        <img data-image-preview src="<?php echo htmlspecialchars(adminImagePath($imagePath)); ?>" alt="Current <?php echo $monthName; ?> picture <?php echo $index + 1; ?>">
+                                    </div>
+                                <?php else: ?>
+                                    <div class="package-image-preview" hidden>
+                                        <img data-image-preview alt="Selected <?php echo $monthName; ?> picture <?php echo $index + 1; ?>">
                                     </div>
                                 <?php endif; ?>
-                                <span class="package-image-status" data-image-status="<?php echo $imagePath ? 'uploaded' : 'empty'; ?>">
-                                    <?php echo $imagePath ? '✓ Image already uploaded' : '○ No image uploaded'; ?>
+                                <span class="package-image-status<?php echo $pendingImagePaths[$field] ? ' is-uploaded' : ''; ?>" data-image-status="<?php echo $pendingImagePaths[$field] ? 'ready' : ($imagePath ? 'uploaded' : 'empty'); ?>" role="status" aria-live="polite">
+                                    <?php
+                                    if ($pendingImagePaths[$field]) {
+                                        echo '✓ Replacement uploaded — ready to save';
+                                    } else {
+                                        echo $imagePath ? '✓ Image already uploaded' : '○ No image uploaded';
+                                    }
+                                    ?>
                                 </span>
                                 <label class="package-upload-label" for="<?php echo $field; ?>">
                                     <?php echo $imagePath ? 'Replace picture' : 'Upload picture'; ?>
                                     <input id="<?php echo $field; ?>" name="<?php echo $field; ?>" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
                                 </label>
+                                <input type="hidden" name="<?php echo $field; ?>_uploaded_path" value="<?php echo htmlspecialchars($pendingImagePaths[$field], ENT_QUOTES, 'UTF-8'); ?>">
                                 <small>JPG, PNG, WebP, or GIF. Maximum 10 MB.</small>
                             </div>
                         <?php endforeach; ?>
 
                         <div class="hero-package-actions">
-                            <button type="submit" class="btn btn-primary">Save <?php echo $monthName; ?> Package</button>
+                            <button type="submit" class="btn btn-primary" data-save-button>Save <?php echo $monthName; ?> Package</button>
                             <a href="dashboard.php?tab=carousel" class="btn btn-secondary">Cancel</a>
                         </div>
                     </section>
@@ -229,26 +272,122 @@ $monthName = date('F', mktime(0, 0, 0, $packageMonth, 1, 2026));
 
     <script>
         document.querySelectorAll('.hero-package-form').forEach((form) => {
-            const submitButton = form.querySelector('button[type="submit"]');
+            const submitButton = form.querySelector('[data-save-button]');
+            const defaultButtonText = submitButton.textContent;
+            const activeUploads = new Set();
 
             form.querySelectorAll('input[type="file"]').forEach((input) => {
-                input.addEventListener('change', () => {
-                    const status = input.closest('.package-image-slot').querySelector('[data-image-status]');
-                    if (input.files.length > 0) {
-                        status.dataset.imageStatus = 'uploading';
-                        status.textContent = '⏳ Uploading image…';
-                        status.classList.add('is-uploading');
+                const slot = input.closest('.package-image-slot');
+                const status = slot.querySelector('[data-image-status]');
+                const preview = slot.querySelector('.package-image-preview');
+                const previewImage = preview.querySelector('[data-image-preview]');
+                const uploadedPath = slot.querySelector(`input[name="${input.name}_uploaded_path"]`);
+                let request = null;
+                let previewUrl = null;
+                const handleUploadFailure = (message) => {
+                    input.value = '';
+                    if (previewUrl) URL.revokeObjectURL(previewUrl);
+                    previewUrl = null;
+                    preview.hidden = !previewImage.dataset.originalSrc;
+                    if (previewImage.dataset.originalSrc) {
+                        previewImage.src = previewImage.dataset.originalSrc;
+                    } else {
+                        previewImage.removeAttribute('src');
                     }
+                    status.dataset.imageStatus = uploadedPath.value ? 'ready' : (previewImage.dataset.originalSrc ? 'uploaded' : 'empty');
+                    status.textContent = message || (uploadedPath.value
+                        ? 'Upload failed. The previous replacement is still ready to save.'
+                        : 'Upload failed. The current picture is unchanged.');
+                    status.classList.remove('is-uploading', 'is-uploaded');
+                    status.classList.add('is-error');
+                    activeUploads.delete(input);
+                    request = null;
+                    if (activeUploads.size === 0) {
+                        submitButton.disabled = false;
+                        submitButton.textContent = defaultButtonText;
+                    }
+                };
+
+                input.addEventListener('change', () => {
+                    const file = input.files[0];
+                    if (!file) return;
+
+                    if (request) request.abort();
+                    if (previewUrl) URL.revokeObjectURL(previewUrl);
+                    previewUrl = URL.createObjectURL(file);
+                    previewImage.src = previewUrl;
+                    preview.hidden = false;
+                    status.dataset.imageStatus = 'uploading';
+                    status.textContent = 'Uploading replacement: 0%';
+                    status.classList.add('is-uploading');
+                    status.classList.remove('is-uploaded', 'is-error');
+                    activeUploads.add(input);
+                    submitButton.disabled = true;
+                    submitButton.textContent = 'Uploading picture…';
+
+                    const data = new FormData();
+                    data.append('image_file', file);
+                    data.append('csrf_token', form.querySelector('input[name="csrf_token"]').value);
+
+                    request = new XMLHttpRequest();
+                    request.open('POST', 'upload-hero-package-image.php');
+                    request.timeout = 120000;
+                    request.upload.addEventListener('progress', (event) => {
+                        if (event.lengthComputable) {
+                            if (event.loaded >= event.total) {
+                                status.textContent = 'Upload sent; verifying image…';
+                            } else {
+                                status.textContent = `Uploading replacement: ${Math.round((event.loaded / event.total) * 100)}%`;
+                            }
+                        }
+                    });
+                    request.addEventListener('load', () => {
+                        let response = {};
+                        try {
+                            response = JSON.parse(request.responseText);
+                        } catch (error) {
+                            response = {};
+                        }
+                        if (request.status >= 200 && request.status < 300 && response.success && response.path) {
+                            uploadedPath.value = response.path;
+                            input.value = '';
+                            previewImage.src = `../${response.path}`;
+                            previewImage.dataset.originalSrc = previewImage.src;
+                            status.dataset.imageStatus = 'ready';
+                            status.textContent = '✓ Replacement uploaded — ready to save';
+                            status.classList.remove('is-uploading', 'is-error');
+                            status.classList.add('is-uploaded');
+                            activeUploads.delete(input);
+                            request = null;
+                            if (activeUploads.size === 0) {
+                                submitButton.disabled = false;
+                                submitButton.textContent = defaultButtonText;
+                            }
+                        } else {
+                            handleUploadFailure(response.error);
+                        }
+                    });
+                    request.addEventListener('error', () => handleUploadFailure());
+                    request.addEventListener('timeout', () => handleUploadFailure(uploadedPath.value
+                        ? 'Upload timed out. The previous replacement is still ready to save.'
+                        : 'Upload timed out. The current picture is unchanged.'));
+                    request.send(data);
                 });
+
+                if (previewImage.getAttribute('src')) {
+                    previewImage.dataset.originalSrc = previewImage.src;
+                }
             });
 
-            form.addEventListener('submit', () => {
-                form.querySelectorAll('[data-image-status="uploading"]').forEach((status) => {
-                    status.textContent = '⏳ Uploading image…';
-                    status.classList.add('is-uploading');
-                });
+            form.addEventListener('submit', (event) => {
+                const unuploadedSelection = Array.from(form.querySelectorAll('input[type="file"]'))
+                    .some((input) => input.files.length > 0);
+                if (activeUploads.size > 0 || unuploadedSelection) {
+                    event.preventDefault();
+                    return;
+                }
                 submitButton.disabled = true;
-                submitButton.textContent = 'Uploading package…';
+                submitButton.textContent = 'Saving package…';
             });
         });
     </script>

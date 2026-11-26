@@ -36,6 +36,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     (string)($_POST['temporary_password'] ?? '')
                 );
                 $message = 'Temporary password set. Give it to the account owner through a verified secure channel.';
+                logAdminActivity('password_request_complete', 'accounts', 'password_request', (int)($_POST['request_id'] ?? 0), 'Completed password-change request #' . (int)($_POST['request_id'] ?? 0));
             } elseif (!$isSuperAdmin && in_array($action, ['save_role', 'delete_role'], true)) {
                 throw new RuntimeException('Only a Super Admin can create, edit, or delete roles.');
             } elseif ($action === 'save_role') {
@@ -61,6 +62,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $statement->bindValue(':permissions', $permissions, SQLITE3_TEXT);
                 $statement->execute();
                 $message = $roleId > 0 ? 'Role updated.' : 'Role created.';
+                logAdminActivity($roleId > 0 ? 'role_update' : 'role_create', 'accounts', 'role', $roleId > 0 ? $roleId : $database->lastInsertRowID(), ($roleId > 0 ? 'Updated role "' : 'Created role "') . $name . '"');
             } elseif ($action === 'delete_role') {
                 $roleId = (int)($_POST['role_id'] ?? 0);
                 $statement = $database->prepare('SELECT is_super_admin FROM admin_roles WHERE id = :id');
@@ -75,6 +77,33 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $delete->bindValue(':id', $roleId, SQLITE3_INTEGER);
                 $delete->execute();
                 $message = 'Role deleted.';
+                logAdminActivity('role_delete', 'accounts', 'role', $roleId, 'Deleted role #' . $roleId);
+            } elseif ($action === 'deactivate_user' || $action === 'activate_user') {
+                $userId = (int)($_POST['user_id'] ?? 0);
+                $activate = $action === 'activate_user';
+                $lookup = $database->prepare('SELECT u.*, r.is_super_admin, r.permissions FROM admin_users u JOIN admin_roles r ON r.id = u.role_id WHERE u.id = :id');
+                $lookup->bindValue(':id', $userId, SQLITE3_INTEGER);
+                $target = $lookup->execute()->fetchArray(SQLITE3_ASSOC);
+                if (!$target) {
+                    throw new RuntimeException('Account not found.');
+                }
+                if (!$isSuperAdmin && ((int)$target['id'] === (int)$currentUser['id']
+                    || (int)$target['is_super_admin'] === 1
+                    || adminCan('user_management', 'manage', $target))) {
+                    throw new RuntimeException('User Managers cannot change their own account, Super Admins, or other User Managers.');
+                }
+                if ((int)$target['id'] === (int)$currentUser['id']) {
+                    throw new RuntimeException('You cannot deactivate your own account.');
+                }
+                if (!$activate && (int)$target['is_super_admin'] === 1 && $countOtherSuperAdmins($database, $userId) === 0) {
+                    throw new RuntimeException('At least one active Super Admin must remain.');
+                }
+                $update = $database->prepare('UPDATE admin_users SET is_active = :is_active, updated_at = CURRENT_TIMESTAMP WHERE id = :id');
+                $update->bindValue(':is_active', $activate ? 1 : 0, SQLITE3_INTEGER);
+                $update->bindValue(':id', $userId, SQLITE3_INTEGER);
+                $update->execute();
+                $message = $activate ? 'Admin account reactivated.' : 'Admin account deactivated.';
+                logAdminActivity($activate ? 'user_activate' : 'user_deactivate', 'accounts', 'admin_user', $userId, ($activate ? 'Reactivated admin account "' : 'Deactivated admin account "') . $target['username'] . '"');
             } elseif ($action === 'save_user') {
                 $userId = (int)($_POST['user_id'] ?? 0);
                 $isNew = $userId === 0;
@@ -97,7 +126,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $emailInput = trim((string)($_POST['email'] ?? ''));
                 $email = $emailInput === '' ? null : $emailInput;
                 $roleId = (int)($_POST['role_id'] ?? ($existingUser['role_id'] ?? 0));
-                $isActive = $isNew ? 1 : ((string)($_POST['is_active'] ?? '0') === '1' ? 1 : 0);
+                $isActive = $isNew ? 1 : (isset($_POST['is_active']) ? ((string)$_POST['is_active'] === '1' ? 1 : 0) : (int)$existingUser['is_active']);
                 $password = (string)($_POST['password'] ?? '');
                 if (!preg_match('/\A[a-zA-Z0-9._-]{3,60}\z/', $username)) {
                     throw new RuntimeException('Usernames must be 3 to 60 characters and use letters, numbers, dots, underscores, or hyphens.');
@@ -152,6 +181,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $statement->bindValue(':is_active', $isActive, SQLITE3_INTEGER);
                 $statement->execute();
                 $message = $isNew ? 'Admin account created.' : 'Admin account updated.';
+                logAdminActivity($isNew ? 'user_create' : 'user_update', 'accounts', 'admin_user', $isNew ? $database->lastInsertRowID() : $userId, ($isNew ? 'Created admin account "' : 'Updated admin account "') . $username . '"');
             } else {
                 throw new RuntimeException('Unknown management action.');
             }
@@ -219,7 +249,7 @@ if ($isSuperAdmin) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Accounts and Roles - Tourism Admin</title>
-    <link rel="stylesheet" href="../../css/admin.css">
+    <link rel="stylesheet" href="../css/admin.css">
     <style>
         .access-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; }
         .access-form { border: 1px solid #d1d5db; border-radius: 8px; padding: 1rem; margin: 1rem 0; }
@@ -355,12 +385,24 @@ if ($isSuperAdmin) {
                                 <?php endif; ?>
                             </td>
                             <td>
-                                <input type="hidden" form="user-form-<?php echo (int)$account['id']; ?>" name="is_active" value="0">
-                                <label><input type="checkbox" form="user-form-<?php echo (int)$account['id']; ?>" name="is_active" value="1" <?php echo (int)$account['is_active'] === 1 ? 'checked' : ''; ?> <?php echo (int)$account['id'] === (int)$currentUser['id'] ? 'disabled' : ''; ?>> Active</label>
-                                <?php if ((int)$account['id'] === (int)$currentUser['id']): ?><input type="hidden" form="user-form-<?php echo (int)$account['id']; ?>" name="is_active" value="1"><?php endif; ?>
+                                <?php if ((int)$account['is_active'] === 1): ?>
+                                    <span class="status-active">Active</span>
+                                <?php else: ?>
+                                    <span class="status-inactive">Deactivated</span>
+                                <?php endif; ?>
                             </td>
                             <td><input class="form-control" form="user-form-<?php echo (int)$account['id']; ?>" type="password" name="password" minlength="12" autocomplete="new-password" placeholder="Leave blank to keep"></td>
-                            <td><button class="btn btn-primary" form="user-form-<?php echo (int)$account['id']; ?>" type="submit">Save</button></td>
+                            <td>
+                                <button class="btn btn-primary" form="user-form-<?php echo (int)$account['id']; ?>" type="submit">Save</button>
+                                <?php if ((int)$account['id'] !== (int)$currentUser['id']): ?>
+                                <form method="POST" style="display:inline" onsubmit="return confirm('<?php echo (int)$account['is_active'] === 1 ? 'Deactivate' : 'Reactivate'; ?> this account?');">
+                                    <?php echo csrfField(); ?>
+                                    <input type="hidden" name="action" value="<?php echo (int)$account['is_active'] === 1 ? 'deactivate_user' : 'activate_user'; ?>">
+                                    <input type="hidden" name="user_id" value="<?php echo (int)$account['id']; ?>">
+                                    <button class="btn btn-primary" type="submit"><?php echo (int)$account['is_active'] === 1 ? 'Deactivate' : 'Reactivate'; ?></button>
+                                </form>
+                                <?php endif; ?>
+                            </td>
                         <?php endif; ?>
                     </tr>
                 <?php endforeach; ?>

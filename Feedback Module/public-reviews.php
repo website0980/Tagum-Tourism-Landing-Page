@@ -140,7 +140,7 @@ function renderStars($rating) {
     <?php if (empty($reviews)): ?>
         <div class="no-reviews">
             <p>No reviews yet. Be the first to share your experience!</p>
-            <a href="feedback-form.php?type=<?php echo $establishmentType; ?>&id=<?php echo $establishmentId; ?>" class="btn btn-primary">Write a Review</a>
+            <a href="feedback-form.php?type=<?php echo rawurlencode($establishmentType); ?>&id=<?php echo (int)$establishmentId; ?>" class="btn btn-primary">Write a Review</a>
         </div>
     <?php else: ?>
         <div class="reviews-grid">
@@ -173,7 +173,7 @@ function renderStars($rating) {
         </div>
         
         <div class="reviews-actions">
-            <a href="feedback-form.php?type=<?php echo $establishmentType; ?>&id=<?php echo $establishmentId; ?>" class="btn btn-primary">Write a Review</a>
+            <a href="feedback-form.php?type=<?php echo rawurlencode($establishmentType); ?>&id=<?php echo (int)$establishmentId; ?>" class="btn btn-primary">Write a Review</a>
         </div>
     <?php endif; ?>
 </main>

@@ -1,15 +1,32 @@
 <?php
+if (session_status() === PHP_SESSION_NONE) {
+    ini_set('session.use_only_cookies', '1');
+    ini_set('session.use_strict_mode', '1');
+    ini_set('session.cookie_httponly', '1');
+    ini_set('session.cookie_samesite', 'Lax');
+    session_start();
+}
+
 require_once dirname(__DIR__) . '/includes/database_path.php';
 require_once __DIR__ . '/../database/setup_feedback.php';
 ensureFeedbackTable();
 
-$establishmentType = $_GET['type'] ?? 'hotel';
-$establishmentId = $_GET['id'] ?? 0;
-$establishmentName = $_GET['name'] ?? 'Establishment';
+$allowedRecommendations = ['Definitely Yes', 'Probably Yes', 'Not Sure', 'Probably No', 'Definitely No'];
+
+$establishmentType = (string)($_GET['type'] ?? $_POST['establishment_type'] ?? 'hotel');
+$establishmentId = (int)($_GET['id'] ?? $_POST['establishment_id'] ?? 0);
+$establishmentName = trim((string)($_GET['name'] ?? 'Establishment'));
 
 // Validate establishment type
-if (!in_array($establishmentType, ['hotel', 'restaurant'])) {
+if (!in_array($establishmentType, ['hotel', 'restaurant'], true)) {
     $establishmentType = 'hotel';
+}
+if ($establishmentId < 0) {
+    $establishmentId = 0;
+}
+
+if (empty($_SESSION['public_feedback_csrf'])) {
+    $_SESSION['public_feedback_csrf'] = bin2hex(random_bytes(32));
 }
 
 $errors = [];
@@ -17,23 +34,39 @@ $success = false;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $overallRating = $_POST['overall_rating'] ?? '';
-    $comment = $_POST['comment'] ?? '';
+    $comment = trim((string)($_POST['comment'] ?? ''));
     $anonymous = isset($_POST['anonymous']) ? 1 : 0;
-    $email = $_POST['email'] ?? '';
-    $recommendation = $_POST['recommendation'] ?? '';
+    $email = trim((string)($_POST['email'] ?? ''));
+    $recommendation = trim((string)($_POST['recommendation'] ?? ''));
     $dataPrivacyConsent = isset($_POST['data_privacy_consent']) ? 1 : 0;
+    $csrfToken = (string)($_POST['csrf_token'] ?? '');
+    $honeypot = trim((string)($_POST['website'] ?? ''));
+
+    if ($honeypot !== '') {
+        $errors[] = 'Unable to submit feedback at this time. Please try again later.';
+    }
+
+    $sessionToken = (string)($_SESSION['public_feedback_csrf'] ?? '');
+    if ($sessionToken === '' || $csrfToken === '' || !hash_equals($sessionToken, $csrfToken)) {
+        $errors[] = 'Your session expired. Please refresh the page and try again.';
+    }
+
+    $lastSubmittedAt = (int)($_SESSION['public_feedback_last_submit'] ?? 0);
+    if (time() - $lastSubmittedAt < 20) {
+        $errors[] = 'Please wait a few seconds before submitting another feedback response.';
+    }
 
     // Validation
-    if (empty($overallRating) || !is_numeric($overallRating) || $overallRating < 1 || $overallRating > 5) {
+    if (empty($overallRating) || !ctype_digit((string)$overallRating) || (int)$overallRating < 1 || (int)$overallRating > 5) {
         $errors[] = 'Please select an overall rating.';
     }
 
-    if (empty($email) || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $errors[] = 'Please enter a valid email address.';
     }
 
-    if (empty($recommendation)) {
-        $errors[] = 'Please select a recommendation option.';
+    if ($recommendation === '' || !in_array($recommendation, $allowedRecommendations, true)) {
+        $errors[] = 'Please select a valid recommendation option.';
     }
 
     if (!$dataPrivacyConsent) {
@@ -51,7 +84,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         ');
 
         $stmt->bindValue(1, $establishmentType, SQLITE3_TEXT);
-        $stmt->bindValue(2, (int)$establishmentId, SQLITE3_INTEGER);
+        $stmt->bindValue(2, $establishmentId, SQLITE3_INTEGER);
         $stmt->bindValue(3, (int)$overallRating, SQLITE3_INTEGER);
         $stmt->bindValue(4, $comment, SQLITE3_TEXT);
         $stmt->bindValue(5, $anonymous, SQLITE3_INTEGER);
@@ -64,6 +97,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         if ($result) {
             $success = true;
+            $_SESSION['public_feedback_last_submit'] = time();
+            $_SESSION['public_feedback_csrf'] = bin2hex(random_bytes(32));
         } else {
             $errors[] = 'An error occurred while submitting your feedback. Please try again.';
         }
@@ -112,8 +147,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <?php endif; ?>
 
             <form method="POST" class="feedback-form" id="feedbackForm">
-                <input type="hidden" name="establishment_type" value="<?php echo htmlspecialchars($establishmentType); ?>">
+                <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION['public_feedback_csrf'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
+                <input type="hidden" name="establishment_type" value="<?php echo htmlspecialchars($establishmentType, ENT_QUOTES, 'UTF-8'); ?>">
                 <input type="hidden" name="establishment_id" value="<?php echo (int)$establishmentId; ?>">
+                <div style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="true">
+                    <label for="website">Website</label>
+                    <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+                </div>
 
                 <!-- Overall Rating -->
                 <div class="form-section">

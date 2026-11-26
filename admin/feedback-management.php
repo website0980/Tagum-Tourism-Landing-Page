@@ -11,10 +11,16 @@ $db = new SQLite3($dbFile);
 
 // Handle bulk actions
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['bulk_action'])) {
+    $csrf = (string)($_POST['csrf_token'] ?? '');
+    if (!validateCsrfToken($csrf)) {
+        http_response_code(403);
+        exit('Invalid or expired session. Please refresh and try again.');
+    }
+
     $action = $_POST['bulk_action'];
     $selectedIds = $_POST['selected_ids'] ?? [];
     
-    if (!empty($selectedIds) && in_array($action, ['approve', 'reject'])) {
+    if (!empty($selectedIds) && in_array($action, ['approve', 'reject'], true)) {
         $placeholders = implode(',', array_fill(0, count($selectedIds), '?'));
         $status = $action === 'approve' ? 'Approved' : 'Rejected';
         
@@ -34,11 +40,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['bulk_action'])) {
 
 // Handle individual actions
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
+    $csrf = (string)($_POST['csrf_token'] ?? '');
+    if (!validateCsrfToken($csrf)) {
+        http_response_code(403);
+        exit('Invalid or expired session. Please refresh and try again.');
+    }
+
     $feedbackId = $_POST['feedback_id'] ?? 0;
     $action = $_POST['action'];
-    $moderatorNotes = $_POST['moderator_notes'] ?? '';
+    $moderatorNotes = (string)($_POST['moderator_notes'] ?? '');
     
-    if (in_array($action, ['approve', 'reject'])) {
+    if (in_array($action, ['approve', 'reject'], true)) {
         $status = $action === 'approve' ? 'Approved' : 'Rejected';
         
         $stmt = $db->prepare('

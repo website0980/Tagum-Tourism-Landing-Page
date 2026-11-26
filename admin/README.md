@@ -11,7 +11,10 @@ The Admin Module is a secure destination management system that allows administr
 - Automatic redirect to login for unauthorized access
 - Logout functionality
 - Super Admin-managed accounts and custom module permissions
-- Single-use, expiring password-reset links by email
+- Brute-force protection: DB-backed throttling by IP **and** account (3 failed attempts within 30 minutes triggers a 30-minute lockout)
+- Audit trail: every sign-in, sign-out, failed attempt, content change, and account/role change is recorded in `admin_activity_log` and viewable by a Super Admin at `activity-log.php`
+
+> **Note on password reset:** Password changes are handled through a Super Admin-mediated request queue (`forgot-password.php` → `admin_password_change_requests` → completed by a Super Admin in `access-management.php`). There are **no** emailed single-use reset links; `reset-password.php` is a redirect stub. The earlier claim of "single-use, expiring password-reset links by email" was inaccurate and has been removed.
 
 ### 2. **Destination Management**
 - **Add New Destinations**: Create new tourist locations with comprehensive information

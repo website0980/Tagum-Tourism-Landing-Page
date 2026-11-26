@@ -10,6 +10,7 @@ if (!function_exists('loadHomepageSettings')) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tagum Tourism</title>
+    <meta name="description" content="Discover Tagum City tourism highlights including destinations, festivals, hotels, restaurants, cultural heritage, and travel experiences.">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/monthly-hero-themes.css">
     <link rel="stylesheet" href="css/kabibo-palette.css">
@@ -27,6 +28,7 @@ if (!function_exists('loadHomepageSettings')) {
     $heroEventExclusions = [
         'City Nature Challenge',
         '𝐌𝐀𝐀𝐍𝐘𝐀𝐆: 𝐖𝐇𝐄𝐑𝐄 𝐂𝐑𝐄𝐀𝐓𝐈𝐕𝐈𝐓𝐘 𝐌𝐄𝐄𝐓𝐒 𝐒𝐔𝐒𝐓𝐀𝐈𝐍𝐀𝐁𝐈𝐋𝐈𝐓𝐘',
+        'MAANYAG: WHERE CREATIVITY MEETS SUSTAINABILITY',
         'The Future of Digital Transformation',
         'Japanese Ballet',
         'Hospital Week Fun Run 2026',
@@ -109,7 +111,7 @@ if (!function_exists('loadHomepageSettings')) {
         }
     }
 
-    // Force the homepage hero button label for April–December (overrides stored package values).
+    // Force the homepage hero button label for April-December (overrides stored package values).
     foreach (range(4, 12) as $ctaMonth) {
         if (isset($heroMonthProfiles[(string) $ctaMonth])) {
             $heroMonthProfiles[(string) $ctaMonth]['cta'] = 'EXPLORE MORE';
@@ -181,10 +183,10 @@ if (!function_exists('loadHomepageSettings')) {
                 </div>
             </div>
             <div class="hero-decor hero-decor-music" aria-hidden="true">
-                <div class="music-note" aria-hidden="true">♪</div>
-                <div class="music-note" aria-hidden="true">♫</div>
-                <div class="music-note" aria-hidden="true">♩</div>
-                <div class="music-note" aria-hidden="true">♬</div>
+                <div class="music-note" aria-hidden="true">&#9834;</div>
+                <div class="music-note" aria-hidden="true">&#9835;</div>
+                <div class="music-note" aria-hidden="true">&#9833;</div>
+                <div class="music-note" aria-hidden="true">&#9836;</div>
             </div>
             <div class="hero-decor hero-decor-leaves" aria-hidden="true">
                 <div class="leaf leaf-1" aria-hidden="true"></div>

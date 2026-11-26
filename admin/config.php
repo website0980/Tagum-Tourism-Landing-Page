@@ -336,6 +336,7 @@ function saveFestivals(array $festivals) {
 
         $db->close();
         clearCache('loadFestivals');
+        logAdminActivity('update', 'festivals', 'festival', null, 'Saved ' . count($festivals) . ' festival record(s)');
         return true;
     } catch (Exception $e) {
         return false;
@@ -493,6 +494,7 @@ function updateApplicationStatus($id, $status) {
         $stmt->bindValue(2, $id, SQLITE3_INTEGER);
         $stmt->execute();
         $db->close();
+        logAdminActivity('update', 'certification', 'accommodation_application', $id, 'Updated application status to "' . $status . '"');
         return true;
     } catch (Exception $e) { return false; }
 }
@@ -506,6 +508,7 @@ function deleteAccommodationApplication($id) {
         $stmt->bindValue(1, $id, SQLITE3_INTEGER);
         $stmt->execute();
         $db->close();
+        logAdminActivity('delete', 'certification', 'accommodation_application', $id, 'Deleted accommodation application #' . $id);
         return true;
     } catch (Exception $e) { return false; }
 }
@@ -816,6 +819,7 @@ function deleteHotel($id) {
         $stmt->execute();
         $db->close();
         clearCache('loadHotels');
+        logAdminActivity('delete', 'hotels', 'hotel', $id, 'Deleted hotel #' . $id);
         return true;
     } catch (Exception $e) {
         return false;
@@ -832,6 +836,7 @@ function toggleHotelFeatured($id) {
         $stmt->execute();
         $db->close();
         clearCache('loadHotels');
+        logAdminActivity('toggle', 'hotels', 'hotel', $id, 'Toggled featured status for hotel #' . $id);
         return true;
     } catch (Exception $e) {
         return false;
@@ -856,6 +861,7 @@ function deleteRestaurant($id) {
         $stmt->execute();
         $db->close();
         clearCache('loadRestaurants');
+        logAdminActivity('delete', 'restaurants', 'restaurant', $id, 'Deleted restaurant #' . $id);
         return true;
     } catch (Exception $e) {
         return false;
@@ -872,6 +878,7 @@ function toggleRestaurantFeatured($id) {
         $stmt->execute();
         $db->close();
         clearCache('loadRestaurants');
+        logAdminActivity('toggle', 'restaurants', 'restaurant', $id, 'Toggled featured status for restaurant #' . $id);
         return true;
     } catch (Exception $e) {
         return false;
@@ -902,6 +909,7 @@ function saveDestination($data, $id = null) {
             $newId = $db->lastInsertRowID();
             $db->close();
             clearCache('loadDestinations');
+            logAdminActivity('create', 'destinations', 'destination', $newId, 'Created destination "' . ($data['name'] ?? '') . '"');
             return $newId;
         } else {
             // UPDATE existing
@@ -923,6 +931,7 @@ function saveDestination($data, $id = null) {
             $affected = $db->changes();
             $db->close();
             clearCache('loadDestinations');
+            logAdminActivity('update', 'destinations', 'destination', $id, 'Updated destination "' . ($data['name'] ?? '') . '"');
             return $affected > 0;
         }
     } catch (Exception $e) {
@@ -940,6 +949,7 @@ function toggleDestinationFeatured($id) {
         $stmt->execute();
         $db->close();
         clearCache('loadDestinations');
+        logAdminActivity('toggle', 'destinations', 'destination', $id, 'Toggled featured status for destination #' . $id);
         return true;
     } catch (Exception $e) {
         return false;
@@ -965,6 +975,7 @@ function deleteDestination($id) {
         $stmt->execute();
         $db->close();
         clearCache('loadDestinations');
+        logAdminActivity('delete', 'destinations', 'destination', $id, 'Deleted destination #' . $id);
         return true;
     } catch (Exception $e) {
         return false;
@@ -981,6 +992,7 @@ function saveExperiences($experiences) {
     $file = EXPERIENCES_FILE;
     $json = json_encode($experiences, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
     if (file_put_contents($file, $json) !== false) {
+        logAdminActivity('update', 'experiences', 'experience', null, 'Saved ' . count($experiences) . ' experience record(s)');
         return true;
     }
     return false;
@@ -1127,6 +1139,7 @@ function saveHomepageSettings(array $data): bool {
         $stmt->bindValue(9, $heroMeta3, SQLITE3_TEXT);
         $stmt->execute();
         $db->close();
+        logAdminActivity('update', 'carousel', 'homepage_settings', 1, 'Updated homepage hero settings');
         return true;
     } catch (Exception $e) {
         return false;
@@ -1197,6 +1210,9 @@ function loadHeroPackages(): array {
 }
 
 function saveHeroPackageImage($file) {
+    if (!isset($file['size']) || (int) $file['size'] <= 0 || (int) $file['size'] > 10 * 1024 * 1024) {
+        return ['success' => false, 'error' => 'Image must be larger than 0 bytes and no more than 10 MB.'];
+    }
     $validation = validateImageUpload($file);
     if (!$validation['success']) return $validation;
     if (!is_dir(HERO_PACKAGES_IMAGES_DIR)) mkdir(HERO_PACKAGES_IMAGES_DIR, 0755, true);
@@ -1232,6 +1248,7 @@ function saveHeroPackage(array $data): bool {
             $stmt->execute();
             $affected = $db->changes();
             $db->close();
+            logAdminActivity('update', 'carousel', 'hero_package', $month, 'Updated hero package for month ' . $month);
             return $affected > 0;
         }
         $stmt = $db->prepare('INSERT INTO hero_packages (package_month, active, title, script, description, meta_1, meta_2, meta_3, cta, theme, image_1, image_2, image_3) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
@@ -1246,6 +1263,7 @@ function saveHeroPackage(array $data): bool {
         $stmt->execute();
         $insertedId = $db->lastInsertRowID();
         $db->close();
+        logAdminActivity('create', 'carousel', 'hero_package', $month, 'Created hero package for month ' . $month);
         return $insertedId > 0;
     } catch (Exception $e) {
         return false;
@@ -1386,6 +1404,7 @@ function saveCarouselSlide($data, $id = null) {
             $stmt->execute();
             $newId = $db->lastInsertRowID();
             $db->close();
+            logAdminActivity('create', 'carousel', 'carousel_slide', $newId, 'Created carousel slide "' . ($data['title'] ?? '') . '"');
             return $newId;
         }
         $stmt = $db->prepare('UPDATE carousel_slides SET tagline=?, title=?, description=?, image=?, btn_primary_text=?, btn_primary_link=?, btn_secondary_text=?, btn_secondary_link=?, sort_order=?, active=?, event_month=? WHERE id=?');
@@ -1404,6 +1423,7 @@ function saveCarouselSlide($data, $id = null) {
         $stmt->execute();
         $affected = $db->changes();
         $db->close();
+        logAdminActivity('update', 'carousel', 'carousel_slide', $id, 'Updated carousel slide "' . ($data['title'] ?? '') . '"');
         return $affected > 0;
     } catch (Exception $e) {
         return false;
@@ -1427,6 +1447,7 @@ function deleteCarouselSlide($id) {
         $stmt->bindValue(1, (int)$id, SQLITE3_INTEGER);
         $stmt->execute();
         $db->close();
+        logAdminActivity('delete', 'carousel', 'carousel_slide', $id, 'Deleted carousel slide #' . $id);
         return true;
     } catch (Exception $e) {
         return false;
@@ -1443,6 +1464,7 @@ function toggleCarouselSlideActive($id) {
         $stmt->bindValue(1, (int)$id, SQLITE3_INTEGER);
         $stmt->execute();
         $db->close();
+        logAdminActivity('toggle', 'carousel', 'carousel_slide', $id, 'Toggled active status for carousel slide #' . $id);
         return true;
     } catch (Exception $e) {
         return false;
@@ -1450,6 +1472,9 @@ function toggleCarouselSlideActive($id) {
 }
 
 function logout($redirect = true) {
+    if (!empty($_SESSION['admin_logged_in'])) {
+        logAdminActivity('logout', 'auth', 'admin_user', $_SESSION['admin_user_id'] ?? null, 'Signed out');
+    }
     $_SESSION = [];
     if (ini_get('session.use_cookies')) {
         $params = session_get_cookie_params();

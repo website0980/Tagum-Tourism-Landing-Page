@@ -63,7 +63,7 @@ if ($conversationId) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Super Admin Support Chat - Tourism Admin</title>
-    <link rel="stylesheet" href="../../css/admin.css">
+    <link rel="stylesheet" href="../css/admin.css">
     <style>
         .support-chat-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; min-height: 600px; }
         .support-chat-layout.is-super-admin { grid-template-columns: minmax(220px, 300px) minmax(0, 1fr); }

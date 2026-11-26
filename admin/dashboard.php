@@ -84,6 +84,7 @@ case 'toggle-featured':
             if ($id !== null && isset($experiences[$id])) {
                 $experiences[$id]['featured'] = !($experiences[$id]['featured'] ?? false);
                 saveExperiences($experiences);
+                logAdminActivity('toggle', 'experiences', 'experience', $id, 'Toggled featured status for experience #' . $id);
                 $message = 'Featured status updated!';
                 $messageType = 'success';
             }
@@ -105,6 +106,7 @@ case 'toggle-featured':
             ]);
             if ($saved) {
                 $homepageSettings = loadHomepageSettings();
+                logAdminActivity('update', 'carousel', 'homepage_settings', 1, 'Updated homepage hero settings');
                 $message = 'Homepage settings updated successfully!';
                 $messageType = 'success';
             } else {
@@ -139,6 +141,7 @@ case 'toggle-featured':
                 });
                 $culturalHeritage = array_values($culturalHeritage);
                 file_put_contents('../Cultural Heritage Module/cultural-heritage.json', json_encode($culturalHeritage, JSON_PRETTY_PRINT));
+                logAdminActivity('delete', 'cultural_heritage', 'cultural_heritage', $id, 'Deleted cultural heritage item #' . $id);
                 $message = 'Cultural heritage item deleted.';
                 $messageType = 'success';
                 $culturalHeritage = json_decode(file_get_contents('../Cultural Heritage Module/cultural-heritage.json'), true) ?? [];
@@ -172,14 +175,14 @@ if (isset($_GET['message']) && $currentTab === 'carousel') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard - Tagum City</title>
-    <link rel="stylesheet" href="../../css/admin.css">
+    <link rel="stylesheet" href="../css/admin.css">
 </head>
 <body>
     <!-- Admin Header -->
     <header class="admin-header">
         <div class="admin-header-content">
             <div class="admin-title">
-                <img src="../../images/TagumTourism.jpg" alt="Tagum City Logo" class="admin-logo" loading="lazy">
+                <img src="../images/TagumTourism.jpg" alt="Tagum City Logo" class="admin-logo" loading="lazy">
                 <span>Tourism Admin Dashboard</span>
             </div>
             <div class="admin-nav">
@@ -187,6 +190,7 @@ if (isset($_GET['message']) && $currentTab === 'carousel') {
                 <a href="support-chat.php" class="btn btn-primary tab-btn">Support Chat</a>
                 <?php if ((int)currentAdminUser()['is_super_admin'] === 1): ?>
                     <a href="access-management.php" class="btn btn-primary tab-btn">Accounts &amp; Roles</a>
+                    <a href="activity-log.php" class="btn btn-primary tab-btn">Activity Log</a>
                     <?php if ($pendingPasswordChangeCount > 0): ?>
                         <a href="access-management.php#password-requests" class="btn btn-primary tab-btn">Password Requests (<?php echo $pendingPasswordChangeCount; ?>)</a>
                     <?php endif; ?>
@@ -222,6 +226,7 @@ if (isset($_GET['message']) && $currentTab === 'carousel') {
                 <?php if (adminCan('feedback')): ?><a href="feedback-management.php" class="btn btn-primary tab-btn">Feedback Management</a><?php endif; ?>
                 <?php if (adminCan('inquiries')): ?><a href="itinerary-inquiries.php" class="btn btn-primary tab-btn">Itinerary Inquiries</a><?php endif; ?>
                 <?php if (adminCan('reports')): ?><a href="feedback-reports.php" class="btn btn-primary tab-btn">Feedback Reports</a><?php endif; ?>
+                <?php if ((int)currentAdminUser()['is_super_admin'] === 1): ?><a href="activity-log.php" class="btn btn-primary tab-btn">Activity Log</a><?php endif; ?>
                 <div class="admin-search-wrapper">
                     <input type="text" id="adminSearch" class="admin-search-input" placeholder="🔍 Search <?php echo ucfirst($currentTab); ?>..." onkeyup="filterAdminTable()">
                 </div>

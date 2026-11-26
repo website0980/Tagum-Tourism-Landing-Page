@@ -22,9 +22,45 @@ $pdo->exec("CREATE TABLE IF NOT EXISTS media_files (
 $message = '';
 $edit_file = null;
 
+function legacyMediaBaseDir(): string {
+    $base = realpath(__DIR__ . '/../assets/media');
+    return $base !== false ? $base : '';
+}
+
+function normalizeLegacyMediaPath($path): string {
+    $path = trim((string)$path);
+    if ($path === '') {
+        return '';
+    }
+    $base = legacyMediaBaseDir();
+    if ($base === '') {
+        return '';
+    }
+    $candidate = basename(str_replace('\\', '/', $path));
+    if ($candidate === '' || $candidate === '.' || $candidate === '..') {
+        return '';
+    }
+    $full = $base . DIRECTORY_SEPARATOR . $candidate;
+    $real = realpath($full);
+    if ($real === false || strpos($real, $base) !== 0 || !is_file($real)) {
+        return '';
+    }
+    return '../assets/media/' . $candidate;
+}
+
+function resolveLegacyMediaFile($path): string {
+    $normalized = normalizeLegacyMediaPath($path);
+    if ($normalized === '') {
+        return '';
+    }
+    $base = legacyMediaBaseDir();
+    $candidate = basename($normalized);
+    return $base !== '' ? ($base . DIRECTORY_SEPARATOR . $candidate) : '';
+}
+
 // Handle Edit Form: load existing file
 if(isset($_GET['edit'])) {
-    $edit_id = $_GET['edit'];
+    $edit_id = (int)$_GET['edit'];
     $stmt = $pdo->prepare("SELECT * FROM media_files WHERE id=?");
     $stmt->execute([$edit_id]);
     $edit_file = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -34,19 +70,27 @@ if(isset($_GET['edit'])) {
 if($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // Default to existing file if editing
-    $file_path = $_POST['current_file'] ?? '';
+    $file_path = '';
+    if ($edit_file && isset($edit_file['file_path'])) {
+        $file_path = normalizeLegacyMediaPath($edit_file['file_path']);
+    }
+    $postedCurrent = normalizeLegacyMediaPath($_POST['current_file'] ?? '');
+    if ($postedCurrent !== '') {
+        $file_path = $postedCurrent;
+    }
     $type = $edit_file['type'] ?? 'image';
+    $name = trim((string)($_POST['name'] ?? ''));
 
     // Uploads disabled - image upload removed
 
     // Insert or Update DB
     if(isset($_POST['edit_id']) && !empty($_POST['edit_id'])) {
         $stmt = $pdo->prepare("UPDATE media_files SET name=?, type=?, file_path=? WHERE id=?");
-        $stmt->execute([$_POST['name'], $type, $file_path, $_POST['edit_id']]);
+        $stmt->execute([$name, $type, $file_path, (int)$_POST['edit_id']]);
         $message = '<div class="alert alert-success">File updated successfully!</div>';
     } else {
         $stmt = $pdo->prepare("INSERT INTO media_files (name,type,file_path) VALUES (?,?,?)");
-        $stmt->execute([$_POST['name'], $type, $file_path]);
+        $stmt->execute([$name, $type, $file_path]);
         $message = '<div class="alert alert-success">File uploaded successfully!</div>';
     }
 }
@@ -54,11 +98,14 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
 // Handle Delete
 if(isset($_POST['delete_id'])) {
     $stmt = $pdo->prepare("SELECT file_path FROM media_files WHERE id=?");
-    $stmt->execute([$_POST['delete_id']]);
+    $stmt->execute([(int)$_POST['delete_id']]);
     $row = $stmt->fetch();
-    if($row && file_exists($row['file_path'])) unlink($row['file_path']);
+    if($row) {
+        $abs = resolveLegacyMediaFile($row['file_path'] ?? '');
+        if ($abs !== '' && file_exists($abs)) unlink($abs);
+    }
     $stmt = $pdo->prepare("DELETE FROM media_files WHERE id=?");
-    $stmt->execute([$_POST['delete_id']]);
+    $stmt->execute([(int)$_POST['delete_id']]);
     $message = '<div class="alert alert-success">File deleted!</div>';
 }
 
@@ -94,7 +141,7 @@ $media_files = $stmt->fetchAll();
             <form method="POST" enctype="multipart/form-data">
                 <?php echo csrfField(); ?>
                 <input type="hidden" name="edit_id" value="<?php echo $edit_file['id'] ?? ''; ?>">
-                <input type="hidden" name="current_file" value="<?php echo $edit_file['file_path'] ?? ''; ?>">
+                <input type="hidden" name="current_file" value="<?php echo htmlspecialchars(normalizeLegacyMediaPath($edit_file['file_path'] ?? ''), ENT_QUOTES, 'UTF-8'); ?>">
 
                 <label>Name:</label>
                 <input type="text" name="name" value="<?php echo htmlspecialchars($edit_file['name'] ?? ''); ?>" optional>

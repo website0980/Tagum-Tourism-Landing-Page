@@ -640,6 +640,10 @@ body {
     background: #e5ebe7;
 }
 
+.package-image-preview[hidden] {
+    display: none;
+}
+
 .package-image-preview img {
     width: 100%;
     height: 100%;
@@ -658,6 +662,10 @@ body {
 
 .package-image-status.is-uploading {
     color: #8a5a00;
+}
+
+.package-image-status.is-error {
+    color: #a12622;
 }
 
 .package-image-status.is-uploading::before {

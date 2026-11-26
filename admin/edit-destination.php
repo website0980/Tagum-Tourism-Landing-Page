@@ -40,16 +40,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $uploaded_tmp_path = null;
     $uploaded_new_rel_path = null;
     $uploaded_new_abs_path = null;
+    $upload_ext = '';
 
     // Validate upload (do not move/delete anything yet)
     if ($has_upload) {
-        if ($_FILES['image_file']['error'] !== UPLOAD_ERR_OK) {
+        $file = $_FILES['image_file'];
+        if (($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {
             $errors[] = 'File upload error';
+        } elseif (!is_uploaded_file((string)($file['tmp_name'] ?? ''))) {
+            $errors[] = 'Invalid uploaded file';
+        } elseif (($file['size'] ?? 0) <= 0 || (defined('MAX_FILE_SIZE') && (int)$file['size'] > MAX_FILE_SIZE)) {
+            $errors[] = 'File is too large or empty';
         } else {
-            $file_ext = strtolower(pathinfo((string)$_FILES['image_file']['name'], PATHINFO_EXTENSION));
+            $upload_ext = strtolower(pathinfo((string)($file['name'] ?? ''), PATHINFO_EXTENSION));
             $allowed = ['jpg', 'jpeg', 'png', 'gif', 'webp'];
-            if (!in_array($file_ext, $allowed, true)) {
+            $allowedMimes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+            $imageInfo = @getimagesize((string)$file['tmp_name']);
+            $mime = is_array($imageInfo) ? (string)($imageInfo['mime'] ?? '') : '';
+
+            if (!in_array($upload_ext, $allowed, true)) {
                 $errors[] = 'Invalid file type';
+            } elseif (!$imageInfo || !in_array($mime, $allowedMimes, true)) {
+                $errors[] = 'Invalid image content';
             }
         }
     }
@@ -62,8 +74,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $upload_dir = __DIR__ . '/../../uploads/';
                 if (!is_dir($upload_dir)) mkdir($upload_dir, 0755, true);
 
-                $file_ext = strtolower(pathinfo((string)$_FILES['image_file']['name'], PATHINFO_EXTENSION));
-                $new_filename = bin2hex(random_bytes(16)) . '.' . $file_ext;
+                $new_filename = bin2hex(random_bytes(16)) . '.' . $upload_ext;
                 $uploaded_new_abs_path = $upload_dir . $new_filename;
                 $uploaded_new_rel_path = 'uploads/' . $new_filename;
                 $uploaded_tmp_path = (string)$_FILES['image_file']['tmp_name'];
@@ -111,13 +122,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </head>
 <body>
     <?php if ($message): ?>
-        <p style="color:green;"><?php echo $message; ?></p>
+        <p style="color:green;"><?php echo htmlspecialchars($message, ENT_QUOTES, 'UTF-8'); ?></p>
     <?php endif; ?>
 
     <?php if (!empty($errors)): ?>
         <ul style="color:red;">
             <?php foreach ($errors as $error): ?>
-                <li><?php echo $error; ?></li>
+                <li><?php echo htmlspecialchars((string)$error, ENT_QUOTES, 'UTF-8'); ?></li>
             <?php endforeach; ?>
         </ul>
     <?php endif; ?>

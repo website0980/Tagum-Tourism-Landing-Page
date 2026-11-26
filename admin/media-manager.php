@@ -40,51 +40,75 @@ if(isset($_GET['edit'])) {
 
     // Re-enabled for media picker integration
     if($_SERVER['REQUEST_METHOD'] === 'POST') {
-        $file_path = $_POST['current_file'] ?? ''; // stored as web path (e.g. ../assets/media/abc.jpg)
+        $file_path = $edit_file['file_path'] ?? '';
+        $postedCurrent = mediaWebPathToAbsPath((string)($_POST['current_file'] ?? ''));
+        if ($postedCurrent !== '') {
+            $file_path = '../assets/media/' . basename($postedCurrent);
+        }
         $type = $edit_file['type'] ?? 'image';
+        $name = trim((string)($_POST['name'] ?? ''));
+        $mutationAllowed = true;
+        $oldAbsToDelete = '';
 
         if(isset($_FILES['file_upload']) && $_FILES['file_upload']['error'] == 0) {
             $file = $_FILES['file_upload'];
             $upload_dir_abs = __DIR__ . '/../../assets/media/';
             $upload_dir_web = '../assets/media/';
-            if(!is_dir($upload_dir_abs)) mkdir($upload_dir_abs, 0777, true);
+            if(!is_dir($upload_dir_abs)) mkdir($upload_dir_abs, 0755, true);
 
             $file_ext = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
             $allowed_types = ['jpg','jpeg','png','gif'];
             $allowed_mimes = ['image/jpeg','image/png','image/gif'];
 
-            $finfo = finfo_open(FILEINFO_MIME_TYPE);
-            $mime = finfo_file($finfo, $file['tmp_name']);
-            finfo_close($finfo);
+            $tmpName = (string)($file['tmp_name'] ?? '');
+            $size = (int)($file['size'] ?? 0);
+            $imageInfo = is_uploaded_file($tmpName) ? @getimagesize($tmpName) : false;
+            $finfo = function_exists('finfo_open') ? finfo_open(FILEINFO_MIME_TYPE) : false;
+            $mime = $finfo && is_string($tmpName) ? finfo_file($finfo, $tmpName) : '';
+            if ($finfo) finfo_close($finfo);
 
-            if(in_array($file_ext, $allowed_types) && in_array($mime, $allowed_mimes)) {
+            if (!is_uploaded_file($tmpName)) {
+                $mutationAllowed = false;
+                $message = '<div class="alert alert-error">Invalid uploaded file.</div>';
+            } elseif ($size <= 0 || $size > MAX_FILE_SIZE) {
+                $mutationAllowed = false;
+                $message = '<div class="alert alert-error">File is empty or exceeds the allowed size.</div>';
+            } elseif (!in_array($file_ext, $allowed_types, true) || !$imageInfo ||
+                !in_array((string)($imageInfo['mime'] ?? ''), $allowed_mimes, true) ||
+                !in_array((string)$mime, $allowed_mimes, true)) {
+                $mutationAllowed = false;
+                $message = '<div class="alert alert-error">Images only (JPG, PNG, or GIF).</div>';
+            } else {
                 $type = 'image';
-                $file_name = uniqid() . '_' . time() . '.' . $file_ext;
-                $file_path_abs = $upload_dir_abs . $file_name;
+                $file_name = bin2hex(random_bytes(16)) . '.' . $file_ext;
+                $upload_dir_real = realpath($upload_dir_abs);
+                $file_path_abs = $upload_dir_real !== false
+                    ? $upload_dir_real . DIRECTORY_SEPARATOR . $file_name
+                    : '';
                 $file_path = $upload_dir_web . $file_name;
 
-                if(move_uploaded_file($file['tmp_name'], $file_path_abs)) {
+                if ($file_path_abs !== '' && move_uploaded_file($tmpName, $file_path_abs)) {
                     if(isset($_POST['edit_id']) && !empty($_POST['current_file'])) {
                         $old_abs = mediaWebPathToAbsPath((string)$_POST['current_file']);
-                        if ($old_abs && file_exists($old_abs)) {
-                            unlink($old_abs);
-                        }
+                        if ($old_abs && file_exists($old_abs)) $oldAbsToDelete = $old_abs;
                     }
                 } else {
+                    $mutationAllowed = false;
                     $message = '<div class="alert alert-error">Upload failed!</div>';
                 }
-            } else {
-                $message = '<div class="alert alert-error">Images only!</div>';
             }
         }
 
-        if(isset($_POST['edit_id']) && !empty($_POST['edit_id'])) {
+        if ($mutationAllowed && isset($_POST['edit_id']) && !empty($_POST['edit_id'])) {
             $stmt = $pdo->prepare("UPDATE media_files SET name=?, type=?, file_path=? WHERE id=?");
-            $stmt->execute([$_POST['name'], $type, $file_path, $_POST['edit_id']]);
+            $stmt->execute([$name, $type, $file_path, (int)$_POST['edit_id']]);
+            if ($oldAbsToDelete !== '' && realpath($oldAbsToDelete) !== false) {
+                @unlink($oldAbsToDelete);
+            }
             $message = '<div class="alert alert-success">Updated!</div>';
-        } else {
+        } elseif ($mutationAllowed) {
             $stmt = $pdo->prepare("INSERT INTO media_files (name,type,file_path) VALUES (?,?,?)");
-            $stmt->execute([$_POST['name'], $type, $file_path]);
+            $stmt->execute([$name, $type, $file_path]);
             $message = '<div class="alert alert-success">Uploaded! ID: ' . $pdo->lastInsertId() . '</div>';
         }
     }
