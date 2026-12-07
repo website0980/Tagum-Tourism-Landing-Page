@@ -90,6 +90,7 @@ $categories = array_values($categories);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Events & Festivals Calendar - Tagum City</title>
+    <?php include dirname(__DIR__) . '/includes/public_meta.php'; ?>
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/events-calendar.css">
     <link rel="stylesheet" href="../css/mobile-navbar.css">

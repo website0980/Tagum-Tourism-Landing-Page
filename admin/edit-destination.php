@@ -144,7 +144,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         <?php if ($current_image): ?>
             <div>
-                <img src="../<?php echo htmlspecialchars($current_image); ?>" style="max-width:200px;">
+                <img src="../<?php echo htmlspecialchars($current_image); ?>" alt="Current destination image" style="max-width:200px;">
                 <p>Current: <?php echo basename($current_image); ?></p>
             </div>
         <?php endif; ?>

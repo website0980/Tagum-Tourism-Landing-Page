@@ -8,6 +8,7 @@ $tab = $_GET['tab'] ?? '';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Events - Tagum City</title>
+    <?php include dirname(__DIR__) . '/includes/public_meta.php'; ?>
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/explore-full-page.css">
     <style>
@@ -93,7 +94,7 @@ $tab = $_GET['tab'] ?? '';
             ?>
         <?php else: ?>
             <div class="experience-item no-data">
-                <img src="../assets/images/experience-default.jpg" alt="No data" loading="lazy">
+                <img src="../images/TagumTourism.jpg" alt="Tagum Tourism" loading="lazy">
                 <h3>No Events Found</h3>
                 <p>Add events from admin panel.</p>
             </div>

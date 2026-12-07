@@ -33,14 +33,27 @@ $errors = [];
 $success = false;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $overallRating = $_POST['overall_rating'] ?? '';
-    $comment = trim((string)($_POST['comment'] ?? ''));
+    $ratingInput = $_POST['overall_rating'] ?? '';
+    $commentInput = $_POST['comment'] ?? '';
     $anonymous = isset($_POST['anonymous']) ? 1 : 0;
-    $email = trim((string)($_POST['email'] ?? ''));
-    $recommendation = trim((string)($_POST['recommendation'] ?? ''));
+    $emailInput = $_POST['email'] ?? '';
+    $recommendationInput = $_POST['recommendation'] ?? '';
     $dataPrivacyConsent = isset($_POST['data_privacy_consent']) ? 1 : 0;
-    $csrfToken = (string)($_POST['csrf_token'] ?? '');
-    $honeypot = trim((string)($_POST['website'] ?? ''));
+    $csrfInput = $_POST['csrf_token'] ?? '';
+    $csrfToken = is_string($csrfInput) ? $csrfInput : '';
+    $honeypotInput = $_POST['website'] ?? '';
+    $honeypot = is_string($honeypotInput) ? trim($honeypotInput) : 'invalid';
+    $comment = is_string($commentInput) ? trim($commentInput) : '';
+    $email = is_string($emailInput) ? trim($emailInput) : '';
+    $recommendation = is_string($recommendationInput) ? trim($recommendationInput) : '';
+
+    if (!is_string($commentInput) || !is_string($emailInput) || !is_string($recommendationInput)) {
+        $errors[] = 'Please check the submitted form values.';
+    }
+    if (!is_string($ratingInput) && !is_int($ratingInput)) {
+        $errors[] = 'Please select a valid overall rating.';
+    }
+    $overallRating = is_string($ratingInput) || is_int($ratingInput) ? $ratingInput : '';
 
     if ($honeypot !== '') {
         $errors[] = 'Unable to submit feedback at this time. Please try again later.';
@@ -63,6 +76,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $errors[] = 'Please enter a valid email address.';
+    }
+    if (strlen($email) > 254 || strlen($comment) > 3000) {
+        $errors[] = 'Please keep the email address and comment within the allowed length.';
     }
 
     if ($recommendation === '' || !in_array($recommendation, $allowedRecommendations, true)) {
@@ -111,6 +127,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Share Your Feedback - <?php echo htmlspecialchars($establishmentName); ?></title>
+    <?php include dirname(__DIR__) . '/includes/public_meta.php'; ?>
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/mobile-navbar.css">
     <link rel="stylesheet" href="../css/feedback.css">
@@ -181,6 +198,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         name="comment" 
                         class="form-textarea" 
                         rows="4"
+                        maxlength="3000"
                         placeholder="Tell us about your experience. Your comments help us improve our services."
                     ></textarea>
                 </div>
@@ -203,6 +221,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         name="email" 
                         class="form-input" 
                         required
+                        maxlength="254"
                         placeholder="your.email@example.com"
                     >
                     <p class="form-help">Your email address is required to verify your feedback, reduce fraudulent or duplicate submissions, and maintain the integrity of our review system. Your email address will never be displayed publicly.</p>

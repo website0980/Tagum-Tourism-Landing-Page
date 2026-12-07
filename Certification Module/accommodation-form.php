@@ -1,4 +1,16 @@
 <?php
+if (session_status() === PHP_SESSION_NONE) {
+    ini_set('session.use_only_cookies', '1');
+    ini_set('session.use_strict_mode', '1');
+    ini_set('session.cookie_httponly', '1');
+    ini_set('session.cookie_samesite', 'Lax');
+    $httpsEnabled = !empty($_SERVER['HTTPS']) && strtolower((string) $_SERVER['HTTPS']) !== 'off';
+    ini_set('session.cookie_secure', $httpsEnabled ? '1' : '0');
+    session_start();
+}
+if (empty($_SESSION['accommodation_csrf'])) {
+    $_SESSION['accommodation_csrf'] = bin2hex(random_bytes(32));
+}
 require_once __DIR__ . '/process-application.php';
 require_once dirname(__DIR__) . '/includes/module_links.php';
 
@@ -37,6 +49,7 @@ $today = date('Y-m-d');
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo htmlspecialchars($trackTitle, ENT_QUOTES, 'UTF-8'); ?> - Tagum City</title>
+    <?php include dirname(__DIR__) . '/includes/public_meta.php'; ?>
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/mobile-navbar.css">
     <link rel="stylesheet" href="../css/accommodation-form.css">
@@ -61,7 +74,12 @@ $today = date('Y-m-d');
             </div>
         <?php endif; ?>
 
-        <form method="POST" action="accommodation-form.php" class="cert-application-form" id="certApplicationForm" novalidate>
+        <form method="POST" action="accommodation-form.php" class="cert-application-form" id="certApplicationForm">
+            <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION['accommodation_csrf'], ENT_QUOTES, 'UTF-8'); ?>">
+            <div class="cert-honeypot" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden;">
+                <label for="website">Leave this field empty</label>
+                <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+            </div>
             <header class="cert-form-header">
                 <div class="cert-form-header-top">
                     <img src="../images/TagumTourism.jpg" alt="City of Tagum" class="cert-form-logo" loading="lazy">

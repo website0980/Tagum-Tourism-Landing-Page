@@ -55,6 +55,7 @@ if ($event) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo htmlspecialchars($pageTitle); ?></title>
+    <?php include dirname(__DIR__) . '/includes/public_meta.php'; ?>
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/experience-details.css">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
@@ -272,14 +273,14 @@ if ($event) {
                     </div>
 
                     <div class="experience-actions">
-                        <a href="../Experience Module/events.php" class="smooth-scroll btn btn-secondary">← Back to Events</a>
+                        <a href="../Explore Module/events.php" class="smooth-scroll btn btn-secondary">← Back to Events</a>
                     </div>
                 </article>
             <?php else: ?>
                 <div class="not-found">
                     <h1>Event Not Found</h1>
                     <p>The event you're looking for does not exist.</p>
-                    <a href="../Experience Module/events.php" class="smooth-scroll btn btn-primary">← Back to Events</a>
+                    <a href="../Explore Module/events.php" class="smooth-scroll btn btn-primary">← Back to Events</a>
                 </div>
             <?php endif; ?>
         </div>

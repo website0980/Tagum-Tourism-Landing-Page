@@ -9,8 +9,8 @@ if (!function_exists('loadHomepageSettings')) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tagum Tourism</title>
-    <meta name="description" content="Discover Tagum City tourism highlights including destinations, festivals, hotels, restaurants, cultural heritage, and travel experiences.">
+    <title>Tagum Tourism | Discover Tagum City</title>
+    <?php include __DIR__ . '/includes/public_meta.php'; ?>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/monthly-hero-themes.css">
     <link rel="stylesheet" href="css/kabibo-palette.css">
@@ -402,7 +402,7 @@ if (!function_exists('loadHomepageSettings')) {
                     <?php if (!empty($exp['image'])): ?>
                         <img src="<?php echo htmlspecialchars($exp['image']); ?>" alt="<?php echo htmlspecialchars($exp['name']); ?>" loading="lazy">
                     <?php else: ?>
-                        <img src="assets/images/experience-default.jpg" alt="<?php echo htmlspecialchars($exp['name']); ?>" loading="lazy">
+                        <img src="images/experiences/experience_1773714351_69b8bbaf9e35e.jpg" alt="<?php echo htmlspecialchars($exp['name']); ?>" loading="lazy">
                     <?php endif; ?>
                     <h3><?php echo isset($exp['featured']) && $exp['featured'] === true ? '<span class="mini-star-wrap"><svg class="mini-star-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M32 9l7 15 17 2-12 11 3 17-15-8-15 8 3-17L8 26l17-2L32 9z" fill="none" stroke="#39d96a" stroke-width="4" stroke-linejoin="round"/></svg></span>' : ''; ?><?php echo htmlspecialchars($exp['name']); ?></h3>
                     <p><?php echo htmlspecialchars($exp['description']); ?></p>
@@ -412,25 +412,25 @@ if (!function_exists('loadHomepageSettings')) {
             
             <?php if (empty($displayExperiences)): ?>
             <a href="Experience Module/experience.php?type=river-tours" class="experience-item">
-                <img src="assets/images/experience-1.jpg" alt="River Tours" loading="lazy">
+                <img src="images/destinations/dest_1778551592_6a028b28b3383.jpg" alt="River tour on the Tagum waterways" loading="lazy">
                 <h3>River Tours</h3>
                 <p>Navigate pristine waterways with expert guides.</p>
                 <span class="experience-cta">View Details →</span>
             </a>
             <a href="Experience Module/experience.php?type=mountain-hiking" class="experience-item">
-                <img src="assets/images/experience-2.jpg" alt="Hiking" loading="lazy">
+                <img src="images/destinations/dest_1778551538_6a028af239ba1.jpg" alt="Scenic forest pavilion in Tagum" loading="lazy">
                 <h3>Mountain Hiking</h3>
                 <p>Trek through lush forests and scenic trails.</p>
                 <span class="experience-cta">View Details →</span>
             </a>
             <a href="Experience Module/experience.php?type=cultural-events" class="experience-item">
-                <img src="assets/images/experience-3.jpg" alt="Cultural Events" loading="lazy">
+                <img src="images/festivals/festival_1773298265_69b26259a2b5c.jpeg" alt="Festival in Tagum City" loading="lazy">
                 <h3>Cultural Events</h3>
                 <p>Participate in local festivals and celebrations.</p>
                 <span class="experience-cta">View Details →</span>
             </a>
             <a href="Experience Module/experience.php?type=food-tours" class="experience-item">
-                <img src="assets/images/experience-4.jpg" alt="Food Tours" loading="lazy">
+                <img src="images/restaurants/restaurant_1774934896_69cb5b70ece2c.jpg" alt="Local restaurant in Tagum" loading="lazy">
                 <h3>Food Tours</h3>
                 <p>Taste the flavors of authentic local cuisine.</p>
                 <span class="experience-cta">View Details →</span>
@@ -616,7 +616,7 @@ if (!function_exists('loadHomepageSettings')) {
                     <?php if (!empty($item['image'])): ?>
                         <img src="<?php echo htmlspecialchars($item['image']); ?>" alt="<?php echo htmlspecialchars($item['title'] ?? 'Cultural Heritage'); ?>" loading="lazy">
                     <?php else: ?>
-                        <img src="assets/images/cultural-heritage-default.jpg" alt="<?php echo htmlspecialchars($item['title'] ?? 'Cultural Heritage'); ?>" loading="lazy">
+                        <img src="images/Background for slide 2 .jpg" alt="<?php echo htmlspecialchars($item['title'] ?? 'Cultural Heritage'); ?>" loading="lazy">
                     <?php endif; ?>
                     <div class="cultural-heritage-content">
                         <?php if (!empty($item['category'])): ?>
@@ -682,7 +682,7 @@ if (!function_exists('loadHomepageSettings')) {
                     <?php if (!empty($dest['image'])): ?>
                         <img src="<?php echo str_replace('../../', '', htmlspecialchars($dest['image'])); ?>" alt="<?php echo htmlspecialchars($dest['name']); ?>" loading="lazy">
                     <?php else: ?>
-                        <img src="assets/images/destination-default.jpg" alt="<?php echo htmlspecialchars($dest['name']); ?>" loading="lazy">
+                        <img src="images/destinations/dest_1778551486_6a028abed84a2.jpg" alt="<?php echo htmlspecialchars($dest['name']); ?>" loading="lazy">
                     <?php endif; ?>
                     <h3><?php echo ($dest['featured'] == 1) ? '<span class="mini-star-wrap"><svg class="mini-star-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M32 9l7 15 17 2-12 11 3 17-15-8-15 8 3-17L8 26l17-2L32 9z" fill="none" stroke="#39d96a" stroke-width="4" stroke-linejoin="round"/></svg></span>' : ''; ?><?php echo htmlspecialchars($dest['name']); ?></h3>
                     <p><?php echo htmlspecialchars(substr($dest['description'], 0, 100)) . (strlen($dest['description']) > 100 ? '...' : ''); ?></p>
@@ -691,30 +691,7 @@ if (!function_exists('loadHomepageSettings')) {
             <?php endforeach; ?>
             
             <?php if (empty($destinations)): ?>
-            <a href="Plan Module/destination.php?destination=pumauna-waterfalls" class="experience-item">
-                <img src="assets/images/destinations/pumauna-waterfalls.jpg" alt="Pumauna Waterfalls" loading="lazy">
-                <h3>Pumauna Waterfalls</h3>
-                <p>Magnificent cascade with natural pools and scenic hiking trails.</p>
-                <span class="experience-cta">View Details →</span>
-            </a>
-            <a href="Plan Module/destination.php?destination=azuela-springs" class="experience-item">
-                <img src="assets/images/destinations/azuela-springs.jpg" alt="Azuela Springs" loading="lazy">
-                <h3>Azuela Springs</h3>
-                <p>Crystal clear natural pools fed by underground springs.</p>
-                <span class="experience-cta">View Details →</span>
-            </a>
-            <a href="Plan Module/destination.php?destination=mt-kampalilis" class="experience-item">
-                <img src="assets/images/destinations/mt-kampalilis.jpg" alt="Mt. Kampalilis" loading="lazy">
-                <h3>Mt. Kampalilis</h3>
-                <p>Challenge yourself with a scenic mountain trek to 1,240m peak.</p>
-                <span class="experience-cta">View Details →</span>
-            </a>
-            <a href="Plan Module/destination.php?destination=tagum-river" class="experience-item">
-                <img src="assets/images/destinations/tagum-river.jpg" alt="Tagum River" loading="lazy">
-                <h3>Tagum River</h3>
-                <p>Pristine waterway perfect for boating, fishing, and relaxation.</p>
-                <span class="experience-cta">View Details →</span>
-            </a>
+                <p class="empty-state">Destination information is being updated. Please check back soon.</p>
             <?php endif; ?>
         </div>
     </section>

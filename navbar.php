@@ -40,6 +40,7 @@ $showAdminLink = !empty($_SESSION['admin_logged_in']);
             <li><a href="<?php echo $prefix; ?>#plan" class="nav-link">Plan</a></li>
             <li><a href="<?php echo $prefix; ?>#hotels-restaurants" class="nav-link hotels-restaurants-link">Hotels & Restaurants</a></li>
             <li><a href="<?php echo $prefix; ?>#contact" class="nav-link">Contact</a></li>
+            <li><a href="<?php echo $isSubdir ? '../terms.php' : 'terms.php'; ?>" class="nav-link">Terms of Use</a></li>
 
             <?php if ($showAdminLink): ?>
             <li><a href="<?php echo $adminPath; ?>" class="admin-btn nav-link">Admin</a></li>

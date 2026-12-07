@@ -165,7 +165,14 @@ function validateAccommodationApplication(array $data) {
     if (!in_array($data['application_type'] ?? '', ['new', 'renewal'], true)) {
         $errors[] = 'Please select New Application or Renewal.';
     }
-    if (empty($data['application_date'])) {
+    $applicationDate = DateTimeImmutable::createFromFormat('!Y-m-d', (string) ($data['application_date'] ?? ''));
+    $dateErrors = DateTimeImmutable::getLastErrors();
+    if (
+        empty($data['application_date']) ||
+        !$applicationDate ||
+        ($dateErrors !== false && ($dateErrors['warning_count'] > 0 || $dateErrors['error_count'] > 0)) ||
+        $applicationDate->format('Y-m-d') !== ($data['application_date'] ?? '')
+    ) {
         $errors[] = 'Date of application is required.';
     }
     if (empty($data['establishment_name'])) {
@@ -179,6 +186,22 @@ function validateAccommodationApplication(array $data) {
     }
     if (empty($data['category'])) {
         $errors[] = 'Please select an establishment category.';
+    }
+    if (!empty($data['email']) && (!filter_var($data['email'], FILTER_VALIDATE_EMAIL) || strlen($data['email']) > 254)) {
+        $errors[] = 'Please enter a valid email address.';
+    }
+    foreach (['total_rooms', 'total_capacity', 'total_employees', 'male_employees', 'female_employees'] as $field) {
+        $value = $data[$field] ?? null;
+        if ($value !== null && $value !== '' && (!ctype_digit((string) $value) || (int) $value < 0)) {
+            $errors[] = 'Room, capacity, and employee counts must be non-negative whole numbers.';
+            break;
+        }
+    }
+    foreach (['establishment_name' => 200, 'owner_name' => 200, 'address' => 500, 'telephone' => 40, 'mobile_number' => 40, 'facebook' => 500, 'year_started' => 4, 'previous_certificate' => 100] as $field => $maxLength) {
+        if (strlen((string) ($data[$field] ?? '')) > $maxLength) {
+            $errors[] = 'One or more form fields exceed the allowed length.';
+            break;
+        }
     }
     if ((trim($data['category'] ?? '') === 'Others' || stripos(trim($data['category'] ?? ''), 'Others -') === 0) && empty(trim($data['other_category_text'] ?? ''))) {
         $errors[] = 'Please specify the establishment category when Others is selected.';

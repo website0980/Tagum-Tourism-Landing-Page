@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Restaurants - Tagum City</title>
+    <?php include dirname(__DIR__) . '/includes/public_meta.php'; ?>
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/explore-full-page.css">
     <link rel="stylesheet" href="../css/restaurants.css">
@@ -72,7 +73,7 @@ require_once dirname(__DIR__) . '/includes/listing_images.php';
                 <?php if (!empty($restaurant['image'])): ?>
                     <img src="<?php echo htmlspecialchars(listingImagePath($restaurant['image'] ?? ''), ENT_QUOTES, 'UTF-8'); ?>" alt="<?php echo htmlspecialchars($restaurant['name'] ?? '', ENT_QUOTES, 'UTF-8'); ?>" loading="lazy" decoding="async" width="640" height="480">
                 <?php else: ?>
-                    <img src="../assets/images/experience-default.jpg" alt="<?php echo htmlspecialchars($restaurant['category'] ?? '', ENT_QUOTES, 'UTF-8'); ?>" loading="lazy">
+                    <img src="../images/TagumTourism.jpg" alt="Tagum Tourism" loading="lazy">
                 <?php endif; ?>
                 <h3><?php echo htmlspecialchars($restaurant['name'] ?? '', ENT_QUOTES, 'UTF-8'); ?></h3>
                 <p><?php echo htmlspecialchars(substr($restaurant['description'] ?? '', 0, 100)); ?></p>
@@ -110,7 +111,7 @@ require_once dirname(__DIR__) . '/includes/listing_images.php';
             <?php endforeach; ?>
             <?php if (empty($restaurants)): ?>
             <div class="experience-item no-data">
-                <img src="../assets/images/experience-default.jpg" alt="No data" loading="lazy">
+                <img src="../images/TagumTourism.jpg" alt="Tagum Tourism" loading="lazy">
                 <h3>No Restaurants Found</h3>
                 <p>Add restaurants from admin panel.</p>
             </div>

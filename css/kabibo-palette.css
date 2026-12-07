@@ -4,13 +4,13 @@
     --festival-shell-border: rgba(242, 41, 168, 0.5);
     --festival-green-deep: #244A78;
     --festival-green-mid: #244A78;
-    --festival-green-soft: #9B5DE5;
+    --festival-green-soft: #B78FF0;
     --festival-green-text: #ffffff;
-    --festival-gold: #F229A8;
-    --festival-gold-deep: #9B5DE5;
-    --festival-gold-soft: #9B5DE5;
+    --festival-gold: #FF69BC;
+    --festival-gold-deep: #B78FF0;
+    --festival-gold-soft: #B78FF0;
     --festival-cream: #101D32;
-    --festival-muted: #9B5DE5;
+    --festival-muted: #B78FF0;
     background-color: #101D32;
     background-image: radial-gradient(ellipse at 15% 78%, rgba(242, 41, 168, 0.12), transparent 29%), radial-gradient(ellipse at 88% 75%, rgba(155, 93, 229, 0.11), transparent 31%);
 }
@@ -31,14 +31,14 @@
 }
 
 .theme-kabibo .hero-copy h1 {
-    background: linear-gradient(105deg, #9B5DE5 0%, #9B5DE5 48%, #F229A8 100%);
+    background: linear-gradient(105deg, #B78FF0 0%, #B78FF0 48%, #FF69BC 100%);
     background-clip: text;
     -webkit-background-clip: text;
 }
 
 .theme-kabibo .hero-script,
 .theme-kabibo .hero-month-event {
-    color: #F229A8;
+    color: #FF69BC;
 }
 
 .theme-kabibo .hero-script {
@@ -48,11 +48,11 @@
 }
 
 .theme-kabibo .hero-meta {
-    color: #9B5DE5;
+    color: #B78FF0;
 }
 
 .theme-kabibo .meta-separator {
-    color: #F229A8;
+    color: #FF69BC;
 }
 
 .theme-kabibo .hero-cta {
@@ -62,7 +62,7 @@
 }
 
 .theme-kabibo .hero-cta:hover {
-    background: linear-gradient(110deg, #244A78, #9B5DE5);
+    background: linear-gradient(110deg, #244A78, #3A5F94);
     color: #fff;
     box-shadow: 0 12px 24px rgba(155, 93, 229, 0.3);
 }
@@ -74,17 +74,17 @@
 
 .theme-kabibo .feature-icon-pink {
     background: rgba(242, 41, 168, 0.16);
-    color: #F229A8;
+    color: #FF69BC;
 }
 
 .theme-kabibo .feature-icon-mint {
     background: rgba(155, 93, 229, 0.14);
-    color: #9B5DE5;
+    color: #B78FF0;
 }
 
 .theme-kabibo .feature-icon-gold {
     background: rgba(242, 41, 168, 0.18);
-    color: #9B5DE5;
+    color: #B78FF0;
 }
 
 .theme-kabibo .hero-features {
@@ -103,7 +103,7 @@
 
 .theme-kabibo .month-item:hover,
 .theme-kabibo .month-item:focus-visible {
-    color: #F229A8;
+    color: #FF69BC;
 }
 
 .theme-kabibo .month-item.month-active,
@@ -119,12 +119,12 @@
 
 .theme-kabibo .month-nav-btn {
     border-color: rgba(155, 93, 229, 0.8);
-    color: #9B5DE5;
+    color: #B78FF0;
 }
 
 .theme-kabibo .month-nav-btn:hover,
 .theme-kabibo .month-nav-btn:focus-visible {
-    background: #9B5DE5;
+    background: #B78FF0;
     color: #101D32;
 }
 

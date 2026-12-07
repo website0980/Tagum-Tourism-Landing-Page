@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /cache/
+Disallow: /database/
+Disallow: /Feedback%20Module/feedback-form.php
+Disallow: /Certification%20Module/accommodation-form.php
+Sitemap: https://tagumtourism.gov.ph/sitemap.xml
