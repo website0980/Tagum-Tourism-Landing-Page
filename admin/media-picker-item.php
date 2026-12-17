@@ -9,7 +9,7 @@
     <input type="hidden" name="item_image[]" value="<?php echo htmlspecialchars($itemImage); ?>">
     <?php if (!empty($itemImage)): ?>
         <div class="current-image-wrap">
-            <img src="<?php echo htmlspecialchars($itemImage); ?>" alt="Current" style="max-width:200px; border-radius:8px;">
+            <img src="<?php echo htmlspecialchars($itemImage); ?>" alt="Current item image preview" style="max-width:200px; border-radius:8px;">
             <p class="current-filename">Current: <?php echo htmlspecialchars(basename($itemImage)); ?></p>
             <p>To keep, leave empty. To replace, upload new below.</p>
     <button type="button" class="btn btn-primary item-upload-btn" data-target="item-image-file">Replace</button>
@@ -42,7 +42,11 @@ document.addEventListener('DOMContentLoaded', function() {
             if (file) {
                 const reader = new FileReader();
                 reader.onload = function(ev) {
-                    input.closest('.media-picker-item').querySelector('.item-image-preview').innerHTML = `<img src="${ev.target.result}" style="max-width:200px;"> Selected: ${file.name}`;
+                    const image = document.createElement('img');
+                    image.src = ev.target.result;
+                    image.alt = `Selected item image preview: ${file.name}`;
+                    image.style.maxWidth = '200px';
+                    input.closest('.media-picker-item').querySelector('.item-image-preview').replaceChildren(image, document.createTextNode(` Selected: ${file.name}`));
                 };
                 reader.readAsDataURL(file);
             }
@@ -63,7 +67,11 @@ document.addEventListener('DOMContentLoaded', function() {
                 if (file) {
                     const reader = new FileReader();
                     reader.onload = function(ev) {
-                        newInput.closest('.media-picker-item').querySelector('.item-image-preview').innerHTML = `<img src="${ev.target.result}" style="max-width:200px;"> Selected: ${file.name}`;
+                        const image = document.createElement('img');
+                        image.src = ev.target.result;
+                        image.alt = `Selected item image preview: ${file.name}`;
+                        image.style.maxWidth = '200px';
+                        newInput.closest('.media-picker-item').querySelector('.item-image-preview').replaceChildren(image, document.createTextNode(` Selected: ${file.name}`));
                     };
                     reader.readAsDataURL(file);
                 }

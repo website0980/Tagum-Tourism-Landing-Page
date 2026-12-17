@@ -227,7 +227,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                     <?php if (!empty($heritage['image'])): ?>
                     <div class="current-image">
-                        <img src="<?php echo htmlspecialchars($heritage['image']); ?>" alt="Current image" loading="lazy">
+                        <img src="<?php echo htmlspecialchars($heritage['image']); ?>" alt="Current image for <?php echo htmlspecialchars($heritage['title'] ?? 'cultural heritage'); ?>" loading="lazy">
                         <p>Current image: <?php echo htmlspecialchars($heritage['image']); ?></p>
                     </div>
                     <?php endif; ?>
@@ -242,8 +242,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <div class="current-gallery">
                         <p>Current gallery images:</p>
                         <div class="gallery-preview">
-                            <?php foreach ($heritage['images'] as $img): ?>
-                                <img src="<?php echo htmlspecialchars($img); ?>" alt="Gallery image" loading="lazy">
+                            <?php foreach ($heritage['images'] as $imageIndex => $img): ?>
+                                <img src="<?php echo htmlspecialchars($img); ?>" alt="<?php echo htmlspecialchars(($heritage['title'] ?? 'Cultural heritage') . ' gallery image ' . ($imageIndex + 1), ENT_QUOTES, 'UTF-8'); ?>" loading="lazy">
                             <?php endforeach; ?>
                         </div>
                     </div>

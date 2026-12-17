@@ -50,9 +50,9 @@
                                 <div class="cultural-gallery">
                                     <h3 class="cultural-gallery-title">Gallery</h3>
                                     <div class="cultural-gallery-grid">
-                                        <?php foreach ($item['images'] as $img): ?>
+                                        <?php foreach ($item['images'] as $imageIndex => $img): ?>
                                             <?php if (!empty($img)): ?>
-                                                <img src="<?php echo htmlspecialchars('../' . $img); ?>" alt="Gallery image" loading="lazy">
+                                                <img src="<?php echo htmlspecialchars('../' . $img); ?>" alt="<?php echo htmlspecialchars(($item['title'] ?? 'Cultural heritage') . ' gallery image ' . ($imageIndex + 1), ENT_QUOTES, 'UTF-8'); ?>" loading="lazy">
                                             <?php endif; ?>
                                         <?php endforeach; ?>
                                     </div>

@@ -93,7 +93,7 @@ blockquote {
 }
 
 /* NOTE: The mobile nav drawer (positioning, slide-in, link styling) is owned by
-   css/mobile-navbar.css at max-width: 991px. Only the hamburger animation lives
+   css/mobile-navbar.css at max-width: 1200px. Only the hamburger animation lives
    here to avoid two competing implementations. */
 @media (max-width: 768px) {
     .hamburger {
@@ -115,7 +115,7 @@ blockquote {
 }
 
 /* NOTE: Landscape mobile nav (compact logo, drawer positioning, link styling) is
-   owned by css/mobile-navbar.css at max-width: 991px + orientation: landscape.
+   owned by css/mobile-navbar.css at max-width: 1200px + orientation: landscape.
    The duplicate block that lived here was removed to avoid competing rules. */
 
 .logo {

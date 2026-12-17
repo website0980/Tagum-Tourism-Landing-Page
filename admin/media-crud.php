@@ -55,7 +55,7 @@ $media_files = $stmt->fetchAll();
                     <?php echo csrfField(); ?>
                     <?php if (!empty($_GET['current_file'])): ?>
                             <div class="current-file-info">
-                                <img src="<?php echo htmlspecialchars($_GET['current_file']); ?>" alt="Current" style="max-width: 200px; max-height: 150px; border-radius: 8px;">
+                                <img src="<?php echo htmlspecialchars($_GET['current_file']); ?>" alt="Current image preview for <?php echo htmlspecialchars(basename($_GET['current_file']), ENT_QUOTES, 'UTF-8'); ?>" style="max-width: 200px; max-height: 150px; border-radius: 8px;">
                                 <p><strong>Current file:</strong> <?php echo htmlspecialchars(basename($_GET['current_file'])); ?></p>
                                 <input type="hidden" name="current_file" value="<?php echo htmlspecialchars($_GET['current_file']); ?>">
                             </div>
@@ -91,7 +91,7 @@ $media_files = $stmt->fetchAll();
                                     <td><?php echo $file['id']; ?></td>
                                     <td class="table-image">
                                         <?php if ($file['type'] === 'image'): ?>
-                                            <img src="<?php echo htmlspecialchars($file['file_path']); ?>" alt="Preview">
+                                            <img src="<?php echo htmlspecialchars($file['file_path']); ?>" alt="<?php echo htmlspecialchars($file['name'] . ' media preview', ENT_QUOTES, 'UTF-8'); ?>">
                                         <?php else: ?>
                                             <span class="media-icon"><?php echo strtoupper($file['type'][0]); ?></span>
                                         <?php endif; ?>

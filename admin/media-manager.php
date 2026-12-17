@@ -164,7 +164,7 @@ $media_files = $stmt->fetchAll();
                     <input type="hidden" name="edit_id" value="<?php echo $edit_file['id'] ?? ''; ?>">
                     <?php if ($edit_file): ?>
                         <div class="current-file-info">
-                            <img src="<?php echo htmlspecialchars($edit_file['file_path']); ?>" alt="Current" style="max-width:200px;">
+                            <img src="<?php echo htmlspecialchars($edit_file['file_path']); ?>" alt="Current image preview for <?php echo htmlspecialchars(basename($edit_file['file_path']), ENT_QUOTES, 'UTF-8'); ?>" style="max-width:200px;">
                             <p>Current: <?php echo htmlspecialchars(basename($edit_file['file_path'])); ?></p>
                         </div>
                     <?php endif; ?>
@@ -204,7 +204,7 @@ $media_files = $stmt->fetchAll();
                                         <td><?php echo $file['id']; ?></td>
                                         <td class="table-image">
                                             <?php if ($file['type'] === 'image'): ?>
-                                                <img src="<?php echo htmlspecialchars($file['file_path']); ?>" alt="Preview" style="max-width:60px;height:60px;object-fit:cover;border-radius:4px;">
+                                                <img src="<?php echo htmlspecialchars($file['file_path']); ?>" alt="<?php echo htmlspecialchars($file['name'] . ' media preview', ENT_QUOTES, 'UTF-8'); ?>" style="max-width:60px;height:60px;object-fit:cover;border-radius:4px;">
                                             <?php else: ?>
                                                 <span class="media-icon"><?php echo strtoupper(substr($file['type'], 0, 1)); ?></span>
                                             <?php endif; ?>

@@ -16,7 +16,6 @@ document.addEventListener('DOMContentLoaded', function() {
     // Handle image errors with logging
     document.querySelectorAll('img').forEach(img => {
         if (!img.getAttribute('src')) {
-            img.style.display = 'none';
             return;
         }
         img.addEventListener('error', function() {

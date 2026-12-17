@@ -16,13 +16,14 @@ $showAdminLink = !empty($_SESSION['admin_logged_in']);
 ?>
 <link rel="stylesheet" href="<?php echo $isSubdir ? '../css/mobile-navbar.css' : 'css/mobile-navbar.css'; ?>">
 <link rel="stylesheet" href="<?php echo $isSubdir ? '../css/logo-swap.css' : 'css/logo-swap.css'; ?>">
+<link rel="stylesheet" href="<?php echo $isSubdir ? '../css/accessibility-contrast.css' : 'css/accessibility-contrast.css'; ?>">
 <nav class="navbar">
     <div class="nav-container">
         <div class="logo" style="display: flex; align-items: center; gap: 10px; min-width: 0;">
             <a class="logo-swap" href="<?php echo $prefix; ?>#home" aria-label="Tagum Tourism home">
                 <img src="<?php echo $logoPath; ?>" alt="Tagum Tourism" class="logo-img logo-swap-image is-active" width="48" height="48" fetchpriority="high">
-                <img src="<?php echo $cityLogoPath; ?>" alt="City of Tagum" class="logo-img logo-swap-image" width="48" height="48" aria-hidden="true">
-                <img src="<?php echo $harmonyLogoPath; ?>" alt="We Are Tagum City of Harmony" class="logo-img logo-swap-image" width="48" height="48" aria-hidden="true">
+                <img src="<?php echo $cityLogoPath; ?>" alt="" class="logo-img logo-swap-image" width="48" height="48" aria-hidden="true">
+                <img src="<?php echo $harmonyLogoPath; ?>" alt="" class="logo-img logo-swap-image" width="48" height="48" aria-hidden="true">
             </a>
             <button class="hamburger" aria-label="Toggle Menu" aria-expanded="false" onclick="toggleMobileMenu(event)" style="order:3; margin-left: 8px;">
                 <span></span>

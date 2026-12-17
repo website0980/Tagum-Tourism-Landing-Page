@@ -153,6 +153,7 @@ if (!function_exists('loadHomepageSettings')) {
     $heroMonthEventLine = trim((string) ($activeHeroProfile['monthEvent'] ?? ''));
     $heroFeatures = $activeHeroProfile['features'] ?? [];
     $heroMonthLabel = strtoupper(date('M', mktime(0, 0, 0, $defaultMonth, 1, 2026)));
+    $heroImageAlt = trim(implode(' ', array_map('strval', $heroTitleLines)));
     ?>
     <section class="festival-hero <?php echo htmlspecialchars($heroTheme); ?> month-motion month-motion-<?php echo (int) $defaultMonth; ?>" id="home">
         <div class="hero-shell">
@@ -259,14 +260,14 @@ if (!function_exists('loadHomepageSettings')) {
                 <div class="hero-visual" aria-label="Festival imagery">
                     <div class="hero-decor-music-staff" aria-hidden="true"></div>
                     <div class="hero-main-image">
-                            <img src="<?php echo $featuredImage; ?>" alt="Featured Tagum tourism image" loading="eager">
+                            <img src="<?php echo $featuredImage; ?>" alt="<?php echo htmlspecialchars($heroImageAlt . ' festival feature image', ENT_QUOTES, 'UTF-8'); ?>" loading="eager">
                     </div>
                     <div class="hero-side-stack">
                         <div class="hero-side-card">
-                            <img src="<?php echo $secondaryImage; ?>" alt="Additional Tagum tourism image" loading="lazy">
+                            <img src="<?php echo $secondaryImage; ?>" alt="<?php echo htmlspecialchars('Additional ' . $heroImageAlt . ' festival image', ENT_QUOTES, 'UTF-8'); ?>" loading="lazy">
                         </div>
                         <div class="hero-side-card">
-                            <img src="<?php echo $tertiaryImage; ?>" alt="Additional Tagum tourism image" loading="lazy">
+                            <img src="<?php echo $tertiaryImage; ?>" alt="<?php echo htmlspecialchars('Another ' . $heroImageAlt . ' festival image', ENT_QUOTES, 'UTF-8'); ?>" loading="lazy">
                         </div>
                     </div>
                 </div>
@@ -631,7 +632,7 @@ if (!function_exists('loadHomepageSettings')) {
             <?php if (empty($displayHeritage)): ?>
                 <div style="text-align:center;grid-column:1/-1;padding: 2rem;background: #f9f9f9;border-radius: 8px;">
                     <p style="font-size: 1.1rem;color: #666;margin-bottom: 0.5rem;">🏛️ There is no available data at the moment.</p>
-                    <p style="font-size: 0.95rem;color: #888;">The information is still on going research.</p>
+                    <p style="font-size: 0.95rem;color: #5f6673;">The information is still on going research.</p>
                 </div>
             <?php endif; ?>
         </div>
@@ -1398,7 +1399,11 @@ if (!function_exists('loadHomepageSettings')) {
             }
 
             heroImages.forEach((image, index) => {
-                if (image && imageSources[index]) image.src = imageSources[index];
+                if (image && imageSources[index]) {
+                    image.src = imageSources[index];
+                    const title = (profile.titleLines || []).join(' ').trim();
+                    image.alt = `${title || 'Tagum tourism'} ${index === 0 ? 'featured' : 'additional'} festival image`;
+                }
             });
             if (options && options.focus) selectedButton.focus({ preventScroll: true });
             return true;

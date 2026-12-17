@@ -10,7 +10,7 @@
     <input type="hidden" name="image" value="<?php echo htmlspecialchars($storedImage ?? $image ?? ''); ?>">
     <?php if (!empty($image)): ?>
         <div class="current-image-wrap">
-            <img src="<?php echo htmlspecialchars($image); ?>" alt="Current" style="max-width:200px; border-radius:8px; display:block;" loading="lazy">
+            <img src="<?php echo htmlspecialchars($image); ?>" alt="Current image preview" style="max-width:200px; border-radius:8px; display:block;" loading="lazy">
             <p class="current-filename">Current file: <?php echo htmlspecialchars(basename($image)); ?></p>
             <p class="image-option-hint">To <strong>keep</strong> this image, leave the file field empty and save. To <strong>replace</strong> it, choose a new file below.</p>
             <button type="button" class="btn btn-primary" onclick="document.getElementById('image-file').click();">Replace with new image</button>
@@ -33,7 +33,13 @@ document.getElementById('image-file').onchange = function(e) {
     if (file) {
         const reader = new FileReader();
         reader.onload = function(ev) {
-            document.getElementById('image-preview').innerHTML = `<img src="${ev.target.result}" style="max-width:200px;" loading="lazy"> Selected: ${file.name}`;
+            const image = document.createElement('img');
+            image.src = ev.target.result;
+            image.alt = `Selected image preview: ${file.name}`;
+            image.style.maxWidth = '200px';
+            image.loading = 'lazy';
+            const preview = document.getElementById('image-preview');
+            preview.replaceChildren(image, document.createTextNode(` Selected: ${file.name}`));
         };
         reader.readAsDataURL(file);
     }

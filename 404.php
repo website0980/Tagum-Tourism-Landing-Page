@@ -10,6 +10,7 @@ http_response_code(404);
     <meta name="robots" content="noindex,follow">
     <link rel="icon" type="image/png" sizes="128x128" href="/images/favicon.png">
     <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/accessibility-contrast.css">
 </head>
 <body>
 <?php include __DIR__ . '/navbar.php'; ?>

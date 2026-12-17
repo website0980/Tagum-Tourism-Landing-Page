@@ -432,13 +432,14 @@ if ($hotel) {
                                 ensureHotelGalleryTable();
 
                                 $db = new SQLite3(appDatabasePath());
-                                $stmt = $db->prepare('SELECT image FROM hotel_gallery WHERE hotel_id = ? ORDER BY sort_order ASC, id ASC');
+                                $stmt = $db->prepare('SELECT image, caption FROM hotel_gallery WHERE hotel_id = ? ORDER BY sort_order ASC, id ASC');
                                 $stmt->bindValue(1, (int)$hotel['id'], SQLITE3_INTEGER);
                                 $result = $stmt->execute();
                                 while ($row = $result->fetchArray(SQLITE3_ASSOC)) {
                                     if (!empty($row['image'])) {
                                         $galleryImages[] = [
                                             'image' => $row['image'],
+                                            'caption' => $row['caption'] ?? '',
                                         ];
                                     }
                                 }
@@ -459,6 +460,10 @@ if ($hotel) {
                                 <?php foreach ($galleryImages as $idx => $g): ?>
                                     <?php
                                         $imgPath = $g['image'];
+                                        $photoAlt = trim((string) ($g['caption'] ?? ''));
+                                        if ($photoAlt === '') {
+                                            $photoAlt = $hotel['name'] . ' gallery photo ' . ((int) $idx + 1);
+                                        }
                                         // Fix image path for Hotel Module subdirectory
                                         if (strpos($imgPath, 'images/') === 0) {
                                             $imgPath = '../' . $imgPath;
@@ -472,9 +477,10 @@ if ($hotel) {
                                         role="button"
                                         tabindex="0"
                                         data-src="<?php echo htmlspecialchars($imgPath); ?>"
+                                        data-alt="<?php echo htmlspecialchars($photoAlt, ENT_QUOTES, 'UTF-8'); ?>"
                                         data-index="<?php echo (int)$idx; ?>"
                                         aria-label="Open photo">
-                                        <img src="<?php echo htmlspecialchars($imgPath); ?>" alt="Hotel photo" loading="lazy">
+                                        <img src="<?php echo htmlspecialchars($imgPath); ?>" alt="<?php echo htmlspecialchars($photoAlt, ENT_QUOTES, 'UTF-8'); ?>" loading="lazy">
                                     </div>
                                 <?php endforeach; ?>
                             </div>
@@ -492,7 +498,7 @@ if ($hotel) {
                             </div>
                             <div class="hotel-photo-modal-body">
                                 <button type="button" class="hotel-photo-modal-nav prev" id="hotelPhotoPrev" aria-label="Previous photo">‹</button>
-                                <img id="hotelPhotoModalImg" src="" alt="Hotel photo preview"/>
+                                <img id="hotelPhotoModalImg" src="" alt="<?php echo htmlspecialchars($hotel['name'] . ' photo', ENT_QUOTES, 'UTF-8'); ?>"/>
                                 <button type="button" class="hotel-photo-modal-nav next" id="hotelPhotoNext" aria-label="Next photo">›</button>
                             </div>
                         </div>
@@ -548,13 +554,15 @@ if ($hotel) {
 
                 currentIndex = parseInt(thumb.getAttribute('data-index') || '-1', 10);
                 modalImg.src = src;
+                modalImg.alt = thumb.getAttribute('data-alt') || modalImg.alt;
                 modal.classList.add('active');
                 modal.setAttribute('aria-hidden', 'false');
 
                 // Keep gallery array synced if needed
                 if (!Array.isArray(gallery) || gallery.length === 0) {
                     gallery = Array.from(document.querySelectorAll('.hotel-photo-thumb')).map(t => ({
-                        src: t.getAttribute('data-src') || ''
+                        src: t.getAttribute('data-src') || '',
+                        alt: t.getAttribute('data-alt') || ''
                     }));
                 }
             }
@@ -570,6 +578,7 @@ if ($hotel) {
 
                 currentIndex = index;
                 modalImg.src = item.src;
+                modalImg.alt = item.alt || modalImg.alt;
             }
 
             function nextPhoto() {

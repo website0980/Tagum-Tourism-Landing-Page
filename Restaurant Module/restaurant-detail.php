@@ -425,13 +425,14 @@ if ($restaurant) {
                                 ensureRestaurantGalleryTable();
 
                                 $db = new SQLite3(appDatabasePath());
-                                $stmt = $db->prepare('SELECT image FROM restaurant_gallery WHERE restaurant_id = ? ORDER BY sort_order ASC, id ASC');
+                                $stmt = $db->prepare('SELECT image, caption FROM restaurant_gallery WHERE restaurant_id = ? ORDER BY sort_order ASC, id ASC');
                                 $stmt->bindValue(1, (int)$restaurant['id'], SQLITE3_INTEGER);
                                 $result = $stmt->execute();
                                 while ($row = $result->fetchArray(SQLITE3_ASSOC)) {
                                     if (!empty($row['image'])) {
                                         $galleryImages[] = [
                                             'image' => $row['image'],
+                                            'caption' => $row['caption'] ?? '',
                                         ];
                                     }
                                 }
@@ -452,6 +453,10 @@ if ($restaurant) {
                                 <?php foreach ($galleryImages as $idx => $g): ?>
                                     <?php
                                         $imgPath = $g['image'];
+                                        $photoAlt = trim((string) ($g['caption'] ?? ''));
+                                        if ($photoAlt === '') {
+                                            $photoAlt = $restaurant['name'] . ' gallery photo ' . ((int) $idx + 1);
+                                        }
                                         // Fix image path for Restaurant Module subdirectory
                                         if (strpos($imgPath, 'images/') === 0) {
                                             $imgPath = '../' . $imgPath;
@@ -465,9 +470,10 @@ if ($restaurant) {
                                         role="button"
                                         tabindex="0"
                                         data-src="<?php echo htmlspecialchars($imgPath); ?>"
+                                        data-alt="<?php echo htmlspecialchars($photoAlt, ENT_QUOTES, 'UTF-8'); ?>"
                                         data-index="<?php echo (int)$idx; ?>"
                                         aria-label="Open photo">
-                                        <img src="<?php echo htmlspecialchars($imgPath); ?>" alt="Restaurant photo" loading="lazy">
+                                        <img src="<?php echo htmlspecialchars($imgPath); ?>" alt="<?php echo htmlspecialchars($photoAlt, ENT_QUOTES, 'UTF-8'); ?>" loading="lazy">
                                     </div>
                                 <?php endforeach; ?>
                             </div>
@@ -485,7 +491,7 @@ if ($restaurant) {
                             </div>
                             <div class="restaurant-photo-modal-body">
                                 <button type="button" class="restaurant-photo-modal-nav prev" id="restaurantPhotoPrev" aria-label="Previous photo">‹</button>
-                                <img id="restaurantPhotoModalImg" src="" alt="Restaurant photo preview"/>
+                                <img id="restaurantPhotoModalImg" src="" alt="<?php echo htmlspecialchars($restaurant['name'] . ' photo', ENT_QUOTES, 'UTF-8'); ?>"/>
                                 <button type="button" class="restaurant-photo-modal-nav next" id="restaurantPhotoNext" aria-label="Next photo">›</button>
                             </div>
                         </div>
@@ -541,13 +547,15 @@ if ($restaurant) {
 
                 currentIndex = parseInt(thumb.getAttribute('data-index') || '-1', 10);
                 modalImg.src = src;
+                modalImg.alt = thumb.getAttribute('data-alt') || modalImg.alt;
                 modal.classList.add('active');
                 modal.setAttribute('aria-hidden', 'false');
 
                 // Keep gallery array synced if needed
                 if (!Array.isArray(gallery) || gallery.length === 0) {
                     gallery = Array.from(document.querySelectorAll('.restaurant-photo-thumb')).map(t => ({
-                        src: t.getAttribute('data-src') || ''
+                        src: t.getAttribute('data-src') || '',
+                        alt: t.getAttribute('data-alt') || ''
                     }));
                 }
             }
@@ -563,6 +571,7 @@ if ($restaurant) {
 
                 currentIndex = index;
                 modalImg.src = item.src;
+                modalImg.alt = item.alt || modalImg.alt;
             }
 
             function nextPhoto() {

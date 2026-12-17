@@ -294,9 +294,9 @@ $gallery = loadGalleryForRestaurant($restaurantId);
                     <div class="empty-state"><p>📭 No gallery photos yet.</p></div>
                 <?php else: ?>
                     <div class="restaurant-gallery-grid">
-                        <?php foreach ($gallery as $item): ?>
+                        <?php foreach ($gallery as $imageIndex => $item): ?>
                             <div class="gallery-card">
-                                <img src="<?php echo htmlspecialchars($item['image']); ?>" alt="Restaurant photo" loading="lazy">
+                                <img src="<?php echo htmlspecialchars($item['image']); ?>" alt="<?php echo htmlspecialchars(trim((string) ($item['caption'] ?? '')) ?: $restaurantName . ' gallery photo ' . ($imageIndex + 1), ENT_QUOTES, 'UTF-8'); ?>" loading="lazy">
                                 <div class="gallery-meta">
                                     <div class="caption"><?php echo htmlspecialchars($item['caption'] ?? ''); ?></div>
                                 </div>

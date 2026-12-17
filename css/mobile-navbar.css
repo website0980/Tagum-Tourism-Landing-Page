@@ -36,7 +36,7 @@
 }
 
 /* MOBILE/TABLET VIEWPORT - FORCE HAMBURGER + COLLAPSE NAV */
-@media (max-width: 991px) {
+@media (max-width: 1200px) {
     /* ULTRA SPECIFIC HAMBURGER SHOW */
     button.hamburger,
     .logo button.hamburger,
@@ -219,7 +219,7 @@
 
 
 /* LANDSCAPE MOBILE/TABLET - COMPACT */
-@media (max-width: 991px) and (orientation: landscape) {
+@media (max-width: 1200px) and (orientation: landscape) {
     .logo {
         width: auto !important;
         justify-content: flex-start !important;
@@ -273,7 +273,7 @@
 }
 
 /* DESKTOP - HORIZONTAL NAV */
-@media (min-width: 992px) {
+@media (min-width: 1201px) {
     .logo {
         width: auto !important;
     }
@@ -317,7 +317,7 @@
 }
 
 /* MOBILE TAP TARGET SAFETY */
-@media (max-width: 991px) {
+@media (max-width: 1200px) {
     .hamburger {
         min-height: 44px !important;
         min-width: 44px !important;
